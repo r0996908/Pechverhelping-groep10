@@ -11,6 +11,7 @@ use RuntimeException;
 class Db
 {
     private static ?PDO $connection = null;
+    private static bool $environmentLoaded = false;
 
     private function __construct()
     {
@@ -19,6 +20,8 @@ class Db
     public static function connection(): PDO
     {
         if (self::$connection === null) {
+            self::loadEnvironment();
+
             $host = getenv('DB_HOST') ?: '127.0.0.1';
             $port = getenv('DB_PORT') ?: '3306';
             $name = getenv('DB_NAME');
@@ -38,5 +41,56 @@ class Db
         }
 
         return self::$connection;
+    }
+
+    private static function loadEnvironment(): void
+    {
+        if (self::$environmentLoaded) {
+            return;
+        }
+
+        self::$environmentLoaded = true;
+        $file = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env';
+
+        if (!is_file($file)) {
+            return;
+        }
+
+        $lines = file($file, FILE_IGNORE_NEW_LINES);
+
+        if ($lines === false) {
+            throw new RuntimeException('Database environment file could not be read.');
+        }
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+
+            if ($line === '' || $line[0] === '#') {
+                continue;
+            }
+
+            $separator = strpos($line, '=');
+
+            if ($separator === false) {
+                continue;
+            }
+
+            $key = trim(substr($line, 0, $separator));
+            $value = trim(substr($line, $separator + 1));
+
+            if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $key) || getenv($key) !== false) {
+                continue;
+            }
+
+            if (
+                strlen($value) >= 2
+                && (($value[0] === '"' && substr($value, -1) === '"')
+                    || ($value[0] === "'" && substr($value, -1) === "'"))
+            ) {
+                $value = substr($value, 1, -1);
+            }
+
+            putenv($key . '=' . $value);
+        }
     }
 }
