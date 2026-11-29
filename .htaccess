@@ -1,0 +1,6 @@
+# Blokkeer verborgen bestanden (zoals .env met het DB-wachtwoord) en gevoelige mappen.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(.*/)?(src|vendor)/
+RedirectMatch 404 ^/(.*/)?(bootstrap\.php|composer\.(json|lock))$

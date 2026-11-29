@@ -1,0 +1,41 @@
+# Zet de code automatisch op Combell bij elke push naar main.
+name: Deploy naar Combell
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # .env staat niet in git: we maken hem hier aan uit GitHub Secrets.
+      - name: .env aanmaken voor Combell
+        run: |
+          cat > .env <<'ENV'
+          DB_HOST=ID497918_eindproject.db.webhosting.be
+          DB_PORT=3306
+          DB_NAME=ID497918_eindproject
+          DB_USER=ID497918_eindproject
+          DB_PASS="${{ secrets.DB_PASS }}"
+          ENV
+
+      - name: Upload via FTP naar Combell
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          # Eigen map voor ons project, NIET de map van WordPress (bv. /www/pech/)
+          server-dir: ${{ secrets.FTP_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/*.sql
+            **/*.md
+            .env.example
