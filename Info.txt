@@ -1,0 +1,11 @@
+Extra info over inloggeg database pechverhelping
+
+link: host ID497918_eindproject.db.webhosting.be
+
+Voorlopig connectie naar huidige lokale database, straks aanpassen naar de database van de serve
+
+
+---------------------------------------------------------------------------------------------------------------
+Login/Signup klant GELUKT
+- Alleen een klant kan een nieuwe account aanmaken met geg(email, username, (voor)naam & wachtwoord). Daarna ook facturatieadres meegeven (zie database user & customers om alle info hierond raa te plegen).
+- Depanneur en technicien kan GEEN account aanmaken, alleen de admin doet dat!!

@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Composer-autoloader maken
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
       # .env staat niet in git: we maken hem hier aan uit GitHub Secrets.
       - name: .env aanmaken voor Combell
         run: |
