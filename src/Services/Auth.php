@@ -83,6 +83,15 @@ final class Auth
             && hash_equals($role, (string) $_SESSION['role']);
     }
 
+    public static function getUserId(): int
+    {
+        if (!self::isLoggedIn()) {
+            throw new RuntimeException('An authenticated user ID is required.');
+        }
+
+        return $_SESSION['user_id'];
+    }
+
     public static function requireRole(string $role): void
     {
         if (!isset(self::DASHBOARD_PATHS[$role])) {

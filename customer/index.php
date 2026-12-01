@@ -1,10 +1,16 @@
 <?php
 
+use App\Models\Customer;
 use App\Services\Auth;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 Auth::requireRole('customer');
+if (!Customer::hasBillingAddress(Auth::getUserId())) {
+    header('Location: ../billing-address.php', true, 303);
+    exit;
+}
+
 $csrfToken = Auth::getCsrfToken();
 ?>
 <!DOCTYPE html>

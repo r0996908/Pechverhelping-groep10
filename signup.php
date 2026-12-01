@@ -67,7 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     User::createCustomer($username, $email, $passwordHash, $firstName, $lastName, $phone);
                     if (Auth::login($email, $password, 'customer')) {
-                        Auth::redirectToDashboard();
+                        header('Location: billing-address.php', true, 303);
+                        exit;
                     }
 
                     $error = 'Je account is aangemaakt, maar automatisch inloggen is niet gelukt. Log in via de loginpagina.';
