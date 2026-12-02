@@ -32,7 +32,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           # Eigen map voor ons project, NIET de map van WordPress (bv. /www/pech/)
           server-dir: ${{ secrets.FTP_DIR }}
           exclude: |
@@ -42,3 +42,5 @@ jobs:
             **/*.sql
             **/*.md
             .env.example
+            Info.txt
+            test-db.php
