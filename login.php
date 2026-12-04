@@ -45,6 +45,7 @@ $csrfToken = Auth::getCsrfToken();
 <body>
     <main>
         <h1>Inloggen</h1>
+        <p>Snel geholpen bij pech – live via GitHub Actions 🚀</p>
 
         <?php if ($error !== ''): ?>
             <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
