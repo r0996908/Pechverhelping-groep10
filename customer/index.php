@@ -23,6 +23,7 @@ $csrfToken = Auth::getCsrfToken();
 <body>
     <main>
         <h1>Klantenpagina</h1>
+        <p><a href="vehicles.php">Mijn voertuigen</a></p>
         <form method="post" action="../logout.php">
             <input
                 type="hidden"
