@@ -76,30 +76,31 @@ final class Db
         ]);
     }
 
+    /**
+     * Zoekt een instelling in deze volgorde:
+     * 1. omgevingsvariabelen van de server (bv. "Environment variables" op Combell)
+     * 2. het lokale .env-bestand (eigen XAMPP-database van elke ontwikkelaar)
+     * 3. de standaardwaarde
+     */
     private function getConfigValue(
         array $fileConfig,
         string $key,
         ?string $alias = null,
         ?string $default = null
     ): string {
-        $value = getenv($key);
-        if ($value !== false) {
-            return $value;
-        }
+        $keys = $alias === null ? [$key] : [$key, $alias];
 
-        if ($alias !== null) {
-            $value = getenv($alias);
-            if ($value !== false) {
+        foreach ($keys as $name) {
+            $value = $this->getEnvironmentValue($name);
+            if ($value !== null) {
                 return $value;
             }
         }
 
-        if (array_key_exists($key, $fileConfig)) {
-            return (string) $fileConfig[$key];
-        }
-
-        if ($alias !== null && array_key_exists($alias, $fileConfig)) {
-            return (string) $fileConfig[$alias];
+        foreach ($keys as $name) {
+            if (array_key_exists($name, $fileConfig)) {
+                return (string) $fileConfig[$name];
+            }
         }
 
         if ($default !== null) {
@@ -107,5 +108,22 @@ final class Db
         }
 
         throw new RuntimeException(sprintf('The %s database setting is missing.', $key));
+    }
+
+    private function getEnvironmentValue(string $name): ?string
+    {
+        $value = getenv($name);
+        if ($value !== false) {
+            return $value;
+        }
+
+        // Apache / PHP-FPM geven variabelen soms alleen via $_SERVER of $_ENV door.
+        foreach ([$_SERVER, $_ENV] as $source) {
+            if (isset($source[$name]) && is_string($source[$name])) {
+                return $source[$name];
+            }
+        }
+
+        return null;
     }
 }
