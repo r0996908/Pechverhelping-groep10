@@ -29,3 +29,33 @@ Een webapplicatie waarmee klanten pechverhelping kunnen aanvragen wanneer ze met
 
 - Database: MariaDB (10 tabellen: users, customers, technicians, regions, region_postal_codes, vehicles, memberships, breakdown_calls, payments, call_status_history)
 - Ontwikkeld in VS Code
+
+## Database-instellingen (.env en Combell)
+
+De app leest de databasegegevens in deze volgorde: eerst de **omgevingsvariabelen van de server**, daarna het **lokale `.env`-bestand**. Zo gebruikt Combell zijn eigen instellingen en werkt iedereen lokaal op zijn eigen database.
+
+> Programmeer nooit tegen de live database van Combell. Gebruik lokaal altijd je eigen XAMPP-database.
+
+### Lokaal (elke ontwikkelaar)
+
+1. Start Apache en MySQL in XAMPP.
+2. Maak in phpMyAdmin (http://localhost/phpmyadmin) een database `pechverhelping` en importeer `database/pechverhelping.sql`.
+3. Kopieer `.env.example` naar `.env` in de hoofdmap van het project.
+4. Pas `.env` aan naar je eigen localhost (standaard XAMPP: gebruiker `root`, geen wachtwoord).
+5. Test met `php test-db.php` → "Databaseverbinding geslaagd."
+
+`.env` staat in `.gitignore`: commit hem nooit.
+
+### Combell (live)
+
+Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment variables" (enkel voor Node.js). Daarom maakt de deploy (`.github/workflows/deploy.yml`) bij elke push naar `main` een `.env` op de server met deze waarden:
+
+| Naam | Waarde |
+|---|---|
+| `DB_HOST` | `ID497918_eindproject.db.webhosting.be` |
+| `DB_PORT` | `3306` |
+| `DB_NAME` | `ID497918_eindproject` |
+| `DB_USER` | `ID497918_eindproject` |
+| `DB_PASS` | uit het GitHub-secret `DB_PASS` (staat niet in git) |
+
+`.htaccess` blokkeert alle bestanden die met een punt beginnen, dus die `.env` is niet via de browser op te vragen. Een lokale `.env` wordt nooit mee geüpload: de deploy maakt er zelf een.
