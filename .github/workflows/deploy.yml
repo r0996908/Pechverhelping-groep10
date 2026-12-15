@@ -15,8 +15,16 @@ jobs:
       - name: Composer-autoloader maken
         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      # Geen .env op de server: de DB-gegevens staan bij
-      # "Environment variables" in het Combell-beheerpaneel.
+      # .env staat niet in git: we maken hem hier aan uit GitHub Secrets.
+      - name: .env aanmaken voor Combell
+        run: |
+          cat > .env <<'ENV'
+          DB_HOST=ID497918_eindproject.db.webhosting.be
+          DB_PORT=3306
+          DB_NAME=ID497918_eindproject
+          DB_USER=ID497918_eindproject
+          DB_PASS="${{ secrets.DB_PASS }}"
+          ENV
 
       - name: Upload via FTP naar Combell
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -33,8 +41,6 @@ jobs:
             .github/**
             **/*.sql
             **/*.md
-            .env
-            .env.*
-            **/.env
+            .env.example
             Info.txt
             test-db.php

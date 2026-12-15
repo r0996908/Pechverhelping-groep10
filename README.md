@@ -48,7 +48,7 @@ De app leest de databasegegevens in deze volgorde: eerst de **omgevingsvariabele
 
 ### Combell (live)
 
-Op Combell staat geen `.env`. De deploy zet er ook geen meer neer. Vul de gegevens in bij **Environment variables** in het Combell-beheerpaneel (my.combell.com → webhosting van alimaosmaeva.be):
+Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment variables" (enkel voor Node.js). Daarom maakt de deploy (`.github/workflows/deploy.yml`) bij elke push naar `main` een `.env` op de server met deze waarden:
 
 | Naam | Waarde |
 |---|---|
@@ -56,4 +56,6 @@ Op Combell staat geen `.env`. De deploy zet er ook geen meer neer. Vul de gegeve
 | `DB_PORT` | `3306` |
 | `DB_NAME` | `ID497918_eindproject` |
 | `DB_USER` | `ID497918_eindproject` |
-| `DB_PASSWORD` | het wachtwoord van de database (staat niet in git) |
+| `DB_PASS` | uit het GitHub-secret `DB_PASS` (staat niet in git) |
+
+`.htaccess` blokkeert alle bestanden die met een punt beginnen, dus die `.env` is niet via de browser op te vragen. Een lokale `.env` wordt nooit mee geüpload: de deploy maakt er zelf een.
