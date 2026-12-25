@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Models;
+
+use App\Database\Db;
+
+final class Membership
+{
+    public static function findByCustomer(int $customerId): array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT m.id,
+                    m.customer_id,
+                    m.vehicle_id,
+                    m.start_date,
+                    m.end_date,
+                    m.status,
+                    m.free_calls,
+                    v.license_plate,
+                    v.brand,
+                    v.model
+             FROM memberships m
+             INNER JOIN vehicles v ON v.id = m.vehicle_id
+             WHERE m.customer_id = :customer_id
+             ORDER BY m.end_date DESC, m.id DESC'
+        );
+        $statement->execute(['customer_id' => $customerId]);
+
+        return $statement->fetchAll();
+    }
+
+    public static function usedCalls(int $membershipId): int
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT COUNT(*)
+             FROM breakdown_calls
+             WHERE membership_id = :membership_id
+               AND status <> :cancelled_status'
+        );
+        $statement->execute([
+            'membership_id' => $membershipId,
+            'cancelled_status' => 'cancelled',
+        ]);
+
+        return (int) $statement->fetchColumn();
+    }
+
+    public static function expireOutdated(): void
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'UPDATE memberships
+             SET status = :expired_status
+             WHERE end_date < CURDATE()
+               AND status IN (:active_status, :pending_status)'
+        );
+        $statement->execute([
+            'expired_status' => 'expired',
+            'active_status' => 'active',
+            'pending_status' => 'pending',
+        ]);
+    }
+}
