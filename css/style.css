@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Pechverhelping - het enige stylesheet van de app.
+   Volgorde: variabelen, basis, lay-out, componenten, grotere schermen.
+   Mobile-first: de basisregels zijn voor een gsm (vanaf 360 px).
+   ========================================================================== */
+
+:root {
+    /* Kleuren */
+    --color-bg: #f3f4f1;
+    --color-surface: #ffffff;
+    --color-text: #1d2125;
+    --color-text-muted: #555d65;
+    --color-border: #d5d8d3;
+    --color-border-input: #7b838b;
+    --color-asphalt: #23282d;
+    --color-on-asphalt: #ffffff;
+    --color-signal: #ffc61a;
+    --color-signal-dark: #f0b400;
+    --color-link: #0b5394;
+    --color-focus: #0b5394;
+    --color-plate: #a3182a;
+
+    /* Meldingen en statussen: tekst op achtergrond, telkens minstens 4,5:1 */
+    --color-error: #96141f;
+    --color-error-bg: #fdeced;
+    --color-success: #14593a;
+    --color-success-bg: #e4f4ea;
+    --color-warning: #6b4700;
+    --color-warning-bg: #fff2cc;
+    --color-info: #0b4a83;
+    --color-info-bg: #e5f0fa;
+    --color-neutral: #454c53;
+    --color-neutral-bg: #e8eae7;
+
+    /* Typografie */
+    --font-base: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-size-small: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-h2: 1.25rem;
+    --font-size-h1: 1.75rem;
+    --line-height: 1.5;
+
+    /* Afstanden */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2.5rem;
+
+    /* Vormen en maten */
+    --radius: 6px;
+    --tap-size: 2.75rem; /* 44 px: groot genoeg om aan te tikken */
+    --width-page: 64rem;
+    --width-form: 28rem;
+}
+
+/* Basis ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height);
+    overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+    margin: 0 0 var(--space-3);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+p {
+    margin: 0 0 var(--space-4);
+}
+
+a {
+    color: var(--color-link);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* Lay-out: header, inhoud, footer ---------------------------------------- */
+
+.site-header {
+    border-bottom: 4px solid var(--color-signal);
+    background: var(--color-asphalt);
+    color: var(--color-on-asphalt);
+}
+
+.site-header :focus-visible {
+    outline-color: var(--color-signal);
+}
+
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--space-2) var(--space-4);
+}
+
+.site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    color: var(--color-on-asphalt);
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-4);
+}
+
+.site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    border-bottom: 3px solid transparent;
+    color: var(--color-on-asphalt);
+    text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+    border-bottom-color: var(--color-signal);
+}
+
+.site-nav__logout {
+    margin: 0;
+}
+
+.page {
+    flex: 1;
+    width: 100%;
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.page--narrow {
+    max-width: calc(var(--width-form) + 2 * var(--space-4));
+}
+
+.site-footer {
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-size);
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid var(--color-signal);
+    border-radius: var(--radius);
+    background: var(--color-signal);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    border-color: var(--color-signal-dark);
+    background: var(--color-signal-dark);
+}
+
+.btn:disabled {
+    border-color: var(--color-neutral-bg);
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral);
+    cursor: not-allowed;
+}
+
+.btn--secondary {
+    border-color: var(--color-border-input);
+    background: var(--color-surface);
+}
+
+.btn--secondary:hover {
+    border-color: var(--color-text);
+    background: var(--color-bg);
+}
+
+.btn--on-dark {
+    padding-right: 0;
+    padding-left: 0;
+    border-width: 0 0 3px;
+    border-color: transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-on-asphalt);
+}
+
+.btn--on-dark:hover {
+    border-color: var(--color-signal);
+    background: transparent;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* Formulieren ------------------------------------------------------------ */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-5);
+}
+
+.form label {
+    margin-bottom: var(--space-1);
+    font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    min-height: var(--tap-size);
+    margin-bottom: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit; /* 16 px: zo zoomt een iPhone niet in bij het invullen */
+}
+
+.form input[type="checkbox"],
+.form input[type="radio"] {
+    width: 1.25rem;
+    min-height: 1.25rem;
+    padding: 0;
+}
+
+.form input:focus-visible,
+.form select:focus-visible,
+.form textarea:focus-visible {
+    border-color: var(--color-focus);
+    outline-offset: 0;
+}
+
+.form .btn {
+    margin-top: var(--space-2);
+}
+
+/* Kaarten ---------------------------------------------------------------- */
+
+.card {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.card > :last-child {
+    margin-bottom: 0;
+}
+
+.card-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.card__title {
+    display: block;
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-h2);
+}
+
+/* Nummerplaat in de Belgische kleuren */
+.plate {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border: 2px solid var(--color-plate);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-plate);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* Tabellen: zet elke tabel in <div class="table-wrap" tabindex="0"> ------ */
+
+.table-wrap {
+    margin-bottom: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.table th {
+    background: var(--color-neutral-bg);
+    font-size: var(--font-size-small);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Meldingen -------------------------------------------------------------- */
+
+.alert {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+}
+
+.alert--error {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+.alert--success {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+/* Statusbadges ----------------------------------------------------------- */
+
+.badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Oproepen: open, accepted, en_route, arrived, completed, cancelled
+   Lidmaatschappen: pending, active, expired, cancelled */
+.badge--open,
+.badge--pending {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.badge--accepted,
+.badge--en_route {
+    background: var(--color-info-bg);
+    color: var(--color-info);
+}
+
+.badge--arrived {
+    background: var(--color-info);
+    color: var(--color-surface);
+}
+
+.badge--completed,
+.badge--active {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.badge--cancelled {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+/* Grotere schermen ------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+    :root {
+        --font-size-h1: 2.25rem;
+    }
+
+    .page {
+        padding-top: var(--space-6);
+    }
+
+    .card-list {
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+}
