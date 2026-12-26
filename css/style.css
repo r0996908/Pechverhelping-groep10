@@ -756,7 +756,7 @@ a:hover {
     width: 100%;
     height: 62%;
     object-fit: cover;
-    object-position: 52% 50%;
+    object-position: 62% 60%;
 }
 
 .hero__content {
@@ -907,17 +907,18 @@ a:hover {
 }
 
 .safety__photo {
-    position: absolute;
+    display: block;
     width: 100%;
-    height: 100%;
+    height: 17rem;
     object-fit: cover;
-    object-position: 60% 62%;
+    object-position: 40% 52%;
 }
 
 .safety__text {
     position: relative;
-    padding: 4rem var(--gutter) 4rem;
-    background: linear-gradient(rgb(13 25 45 / 0.88), rgb(13 25 45 / 0.72));
+    margin-top: -6rem;
+    padding: 6rem var(--gutter) 4rem;
+    background: linear-gradient(transparent, var(--color-navy) 6rem);
 }
 
 .safety ul {
@@ -1107,12 +1108,12 @@ a:hover {
     .hero picture::after {
         background:
             linear-gradient(rgb(13 25 45 / 0.75), transparent 10rem),
-            linear-gradient(transparent 40%, rgb(13 25 45 / 0.92) 72%, var(--color-navy));
+            linear-gradient(transparent 30%, rgb(13 25 45 / 0.9) 62%, var(--color-navy) 76%);
     }
 
     .hero__photo {
-        height: 100%;
-        object-position: 68% 30%;
+        height: 76%;
+        object-position: 60% 40%;
     }
 
     .hero__text {
@@ -1192,10 +1193,12 @@ a:hover {
         grid-column: 2 / span 6;
     }
 
+    .safety__photo {
+        height: 30rem;
+    }
+
     .safety__text {
-        padding-top: 14rem;
-        padding-right: 30%;
-        background: linear-gradient(80deg, rgb(13 25 45 / 0.9) 25%, rgb(13 25 45 / 0.55) 50%, transparent 75%);
+        padding-bottom: 5rem;
     }
 
     .safety li {
@@ -1243,18 +1246,14 @@ a:hover {
     }
 
     .site-footer__inner {
-        display: grid;
-        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: var(--column-gap);
     }
 
-    .site-footer__inner > div {
-        grid-column: 1 / span 5;
-    }
-
-    .site-footer__inner > p {
-        grid-column: 6 / -1;
-        padding-top: 0.6rem;
+    .site-footer__links {
+        margin-bottom: 0;
     }
 }
 
@@ -1292,17 +1291,20 @@ a:hover {
 
     .hero picture::after {
         background:
-            linear-gradient(rgb(13 25 45 / 0.75), transparent 10rem),
-            linear-gradient(transparent 45%, rgb(13 25 45 / 0.75) 75%, rgb(13 25 45 / 0.9)),
-            linear-gradient(80deg, rgb(13 25 45 / 0.92) 15%, rgb(13 25 45 / 0.6) 45%, transparent 66%);
+            linear-gradient(rgb(13 25 45 / 0.85), transparent 11rem),
+            linear-gradient(transparent 70%, rgb(13 25 45 / 0.75)),
+            linear-gradient(90deg, var(--color-navy) 24%, rgb(13 25 45 / 0.8) max(38%, 29rem), transparent max(62%, 44rem));
     }
 
     .hero__photo {
-        object-position: 100% 30%;
+        width: 76%;
+        height: 100%;
+        margin-left: 24%;
+        object-position: 50% 62%;
     }
 
     .hero__text {
-        grid-column: 1 / span 7;
+        grid-column: 1 / span 6;
     }
 
     /* Drie rijen die telkens op een andere kolom breken */
@@ -1360,14 +1362,20 @@ a:hover {
         grid-column: 9 / -1;
     }
 
+    /* Foto links, tekst rechts vanaf kolom 8: het spiegelbeeld van de hero */
     .safety__photo {
-        filter: brightness(1.35);
+        position: absolute;
+        width: 64%;
+        height: 100%;
+        object-position: 50% 50%;
     }
 
     .safety__text {
-        padding-top: 18rem;
-        padding-right: 52%;
-        padding-bottom: 5rem;
+        margin-top: 0;
+        padding-top: 10rem;
+        padding-bottom: 10rem;
+        padding-left: calc(var(--gutter) + (100% - 2 * var(--gutter) + var(--column-gap)) * 7 / 12);
+        background: linear-gradient(90deg, transparent 38%, rgb(13 25 45 / 0.9) 56%, var(--color-navy) 64%);
     }
 
     .faq__lead {
@@ -1381,14 +1389,6 @@ a:hover {
 
     .faq__more {
         grid-column: 8 / -1;
-    }
-
-    .site-footer__inner > div {
-        grid-column: 1 / span 8;
-    }
-
-    .site-footer__inner > p {
-        grid-column: 9 / -1;
     }
 
     /* Formulier op kolom 1, foto vanaf kolom 5 */
@@ -1407,12 +1407,12 @@ a:hover {
         right: 0;
         bottom: 0;
         left: max(var(--gutter) + 26rem, (100% + var(--gutter) + var(--column-gap)) / 3);
-        background: var(--color-navy) url("../images/mountain-road.jpg") 50% 70% / cover;
+        background: var(--color-navy) url("../images/tow-night.jpg") 50% 45% / cover;
     }
 
     .page--login::after {
-        background-image: linear-gradient(rgb(13 25 45 / 0.2), rgb(13 25 45 / 0.2)), url("../images/mirror.jpg");
-        background-position: 0 0, 60% 50%;
+        background-image: url("../images/tow-sunset.jpg");
+        background-position: 60% 60%;
     }
 }
 

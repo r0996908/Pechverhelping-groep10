@@ -9,8 +9,7 @@ require __DIR__ . '/includes/header.php';
 ?>
         <section class="hero on-dark">
             <picture>
-                <source media="(min-width: 48rem)" srcset="images/mirror-wide.jpg">
-                <img class="hero__photo" src="images/mirror.jpg" alt="In de buitenspiegel van een auto nadert bij zonsondergang een andere auto met brandende koplampen">
+                <img class="hero__photo" src="images/tow-sunset.jpg" alt="Een zilveren auto staat vastgemaakt op een takelwagen bij zonsondergang">
             </picture>
             <div class="hero__content grid">
                 <div class="hero__text">
@@ -73,7 +72,7 @@ require __DIR__ . '/includes/header.php';
         </section>
 
         <section class="safety on-dark">
-            <img class="safety__photo" src="images/mountain-road.jpg" width="1400" height="1051" loading="lazy" alt="">
+            <img class="safety__photo" src="images/tow-fog.jpg" width="1152" height="1140" loading="lazy" alt="">
             <div class="safety__text">
                 <h2>Veilig wachten</h2>
                 <ul>
