@@ -10,7 +10,6 @@
  * $activePage bestand van de huidige pagina, vanaf de hoofdmap
  * $showLogout true toont de knop Uitloggen (de pagina moet dan $csrfToken hebben)
  * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: inloggen)
- * $hasHero   true voor een pagina met een hero: de header toont "Pechhulp" pas voorbij de hero
  * $pageClass  extra klasse voor <main>, bv. 'page--narrow' voor formulieren
  */
 
@@ -21,7 +20,6 @@ $activePage = $activePage ?? '';
 $showLogout = $showLogout ?? false;
 $pageClass = $pageClass ?? '';
 $assistanceUrl = $assistanceUrl ?? $basePath . 'login.php';
-$hasHero = $hasHero ?? false;
 $hasAppNav = $showLogout && $navItems !== [];
 ?>
 <!DOCTYPE html>
@@ -34,7 +32,7 @@ $hasAppNav = $showLogout && $navItems !== [];
     <script src="<?= $basePath ?>js/menu.js" defer></script>
     <meta name="theme-color" content="#202124">
 </head>
-<body class="<?= $hasAppNav ? 'has-app-nav' : '' ?><?= $hasHero ? 'has-hero' : '' ?>">
+<body class="<?= $hasAppNav ? 'has-app-nav' : '' ?>">
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>
 
     <header class="site-header">
@@ -44,31 +42,33 @@ $hasAppNav = $showLogout && $navItems !== [];
             </a>
 
             <?php if ($showLogout): ?>
-                <nav class="site-nav <?= $hasAppNav ? 'site-nav--app' : '' ?>" aria-label="Hoofdnavigatie">
-                    <?php foreach ($navItems as $file => $label): ?>
-                        <a
-                            class="site-nav__link"
-                            href="<?= $basePath . $file ?>"
-                            <?= $file === $activePage ? 'aria-current="page"' : '' ?>
-                        ><?= htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a>
-                    <?php endforeach; ?>
+                <?php if ($hasAppNav): ?>
+                    <nav class="site-nav site-nav--app" aria-label="Hoofdnavigatie">
+                        <?php foreach ($navItems as $file => $label): ?>
+                            <a
+                                class="site-nav__link"
+                                href="<?= $basePath . $file ?>"
+                                <?= $file === $activePage ? 'aria-current="page"' : '' ?>
+                            ><?= htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a>
+                        <?php endforeach; ?>
+                    </nav>
+                <?php endif; ?>
 
-                    <form class="site-nav__logout" method="post" action="<?= $basePath ?>logout.php">
-                        <input
-                            type="hidden"
-                            name="csrf_token"
-                            value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
-                        >
-                        <button class="btn btn--text" type="submit">Uitloggen</button>
-                    </form>
-                </nav>
+                <form class="site-header__logout" method="post" action="<?= $basePath ?>logout.php">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                    >
+                    <button class="btn btn--text" type="submit">Uitloggen</button>
+                </form>
             <?php else: ?>
                 <nav class="site-nav site-nav--desktop" aria-label="Hoofdnavigatie">
                     <?php require __DIR__ . '/public-nav.php'; ?>
                 </nav>
 
                 <div class="site-header__actions">
-                    <a class="btn btn--urgent site-header__help" href="<?= $assistanceUrl ?>">Pechhulp</a>
+                    <a class="btn btn--outline site-header__help" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
 
                     <details class="site-menu">
                         <summary>Menu</summary>

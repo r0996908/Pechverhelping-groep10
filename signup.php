@@ -85,7 +85,7 @@ $csrfToken = Auth::getCsrfToken();
 
 $pageTitle = 'Klant registreren';
 $activePage = 'signup.php';
-$pageClass = 'page--narrow';
+$pageClass = 'page--narrow page--signup';
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -109,11 +109,16 @@ require __DIR__ . '/includes/header.php';
             <label for="password">Wachtwoord (minimaal 8 tekens)</label>
             <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
 
-            <label for="first_name">Voornaam</label>
-            <input id="first_name" name="first_name" autocomplete="given-name" required>
-
-            <label for="last_name">Achternaam</label>
-            <input id="last_name" name="last_name" autocomplete="family-name" required>
+            <div class="form__row">
+                <div>
+                    <label for="first_name">Voornaam</label>
+                    <input id="first_name" name="first_name" autocomplete="given-name" required>
+                </div>
+                <div>
+                    <label for="last_name">Achternaam</label>
+                    <input id="last_name" name="last_name" autocomplete="family-name" required>
+                </div>
+            </div>
 
             <label for="phone">Telefoonnummer</label>
             <input id="phone" name="phone" type="tel" autocomplete="tel" required>
@@ -128,7 +133,7 @@ require __DIR__ . '/includes/header.php';
                 required
             >
 
-            <button class="btn" type="submit">Account aanmaken</button>
+            <button class="btn btn--primary" type="submit">Account aanmaken</button>
         </form>
 
         <p>Heb je al een account? <a href="login.php">Log in</a>.</p>

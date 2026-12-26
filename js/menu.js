@@ -15,15 +15,3 @@ if (menu) {
         }
     });
 }
-
-// Startpagina: zodra de hero uit beeld schuift, toont de header de amberkleurige hulpknop.
-const hero = document.querySelector('.has-hero .hero');
-
-if (hero) {
-    const header = document.querySelector('.site-header');
-
-    new IntersectionObserver(
-        ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
-        { rootMargin: '-80px 0px 0px' },
-    ).observe(hero);
-}

@@ -15,6 +15,8 @@ $showLogout = true;
 
 require dirname(__DIR__) . '/includes/header.php';
 ?>
-        <h1>Admin-dashboard</h1>
+        <div class="page__head">
+            <h1>Admin-dashboard</h1>
+        </div>
 
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>

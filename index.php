@@ -3,88 +3,80 @@
 $pageTitle = 'Pechverhelping: hulp bij autopech';
 $activePage = 'index.php';
 $pageClass = 'page--home';
-$hasHero = true;
 
 require __DIR__ . '/includes/header.php';
 ?>
-        <section class="hero on-dark">
-            <picture>
-                <img class="hero__photo" src="images/tow-sunset.jpg" alt="Een zilveren auto staat vastgemaakt op een takelwagen bij zonsondergang">
-            </picture>
-            <div class="hero__content grid">
-                <div class="hero__text">
-                    <h1>Hulp bij autopech, op de plek waar je stilstaat</h1>
-                    <p>Meld online waar je bent. Een pechverhelper uit jouw regio komt naar je toe.</p>
-                    <a class="btn btn--urgent" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
-                </div>
+        <section class="hero">
+            <img class="hero__photo" src="images/hero-night.jpg" width="1058" height="820" alt="Een zwarte auto staat 's nachts op een takelwagen">
+            <div class="hero__text">
+                <h1>Hulp bij autopech, op de plek waar je stilstaat</h1>
+                <p>Meld online waar je bent. Een pechverhelper uit jouw regio komt naar je toe.</p>
+                <a class="btn btn--primary" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
             </div>
         </section>
 
         <section class="breakdown" id="pechhulp">
             <h2>Wat is er aan de hand?</h2>
-            <ul class="situations grid">
-                <li class="situation situation--tyre on-dark">
-                    <a href="<?= $assistanceUrl ?>">
+            <ul class="tiles tiles--breakdown">
+                <li>
+                    <a class="tile tile--large" href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#tyre"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
-                        <span class="situation__name">Lekke band</span>
-                        <span class="situation__hint">De band is plat of beschadigd</span>
+                        <span class="tile__name">Lekke band</span>
+                        <span class="tile__hint">De band is plat of beschadigd</span>
                     </a>
                 </li>
-                <li class="situation situation--battery">
-                    <a href="<?= $assistanceUrl ?>">
+                <li>
+                    <a class="tile" href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#battery"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
-                        <span class="situation__name">Platte batterij</span>
-                        <span class="situation__hint">De auto start niet meer</span>
+                        <span class="tile__name">Platte batterij</span>
+                        <span class="tile__hint">De auto start niet meer</span>
                     </a>
                 </li>
-                <li class="situation situation--engine on-dark">
-                    <a href="<?= $assistanceUrl ?>">
+                <li>
+                    <a class="tile" href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#engine"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
-                        <span class="situation__name">Motorpech</span>
-                        <span class="situation__hint">De motor valt uit of rookt</span>
+                        <span class="tile__name">Motorpech</span>
+                        <span class="tile__hint">De motor valt uit of rookt</span>
                     </a>
                 </li>
-                <li class="situation situation--key on-dark">
-                    <a href="<?= $assistanceUrl ?>">
+                <li>
+                    <a class="tile" href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#key"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
-                        <span class="situation__name">Sleutels kwijt</span>
-                        <span class="situation__hint">Je raakt de auto niet meer in</span>
+                        <span class="tile__name">Sleutels kwijt</span>
+                        <span class="tile__hint">Je raakt de auto niet meer in</span>
                     </a>
                 </li>
-                <li class="situation situation--tow">
-                    <a href="<?= $assistanceUrl ?>">
+                <li>
+                    <a class="tile" href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#tow"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
-                        <span class="situation__name">Takelen</span>
-                        <span class="situation__hint">Je kunt niet meer verder rijden</span>
+                        <span class="tile__name">Takelen</span>
+                        <span class="tile__hint">Je kunt niet meer verder rijden</span>
                     </a>
                 </li>
             </ul>
         </section>
 
-        <section class="emergency on-dark" id="noodgeval">
+        <section class="emergency" id="noodgeval">
             <h2>Gewonden of direct gevaar?</h2>
             <a class="emergency__call" href="tel:112">Bel 112</a>
         </section>
 
-        <section class="safety on-dark">
-            <img class="safety__photo" src="images/tow-fog.jpg" width="1120" height="1152" loading="lazy" alt="">
-            <div class="safety__text">
-                <h2>Veilig wachten</h2>
-                <ul>
-                    <li>Zet je vier richtingaanwijzers aan.</li>
-                    <li>Trek een fluohesje aan voor je uitstapt.</li>
-                    <li>Wacht achter de vangrail, weg van het verkeer.</li>
-                </ul>
-            </div>
+        <section class="safety">
+            <h2>Veilig wachten</h2>
+            <ol class="safety__steps">
+                <li>Zet je vier richtingaanwijzers aan.</li>
+                <li>Trek een fluohesje aan voor je uitstapt.</li>
+                <li>Wacht achter de vangrail, weg van het verkeer.</li>
+            </ol>
         </section>
 
-        <section class="process grid">
-            <img class="process__truck" src="images/tow-truck.webp" width="1400" height="980" loading="lazy" alt="Een takelwagen met een auto op de laadvloer">
+        <section class="process">
+            <img class="process__truck" src="images/tow-truck.webp" width="1400" height="945" loading="lazy" alt="Een takelwagen met een auto op de laadvloer">
             <div class="process__text">
                 <h2>Van melding tot weer onderweg</h2>
                 <ol class="steps">
@@ -104,29 +96,33 @@ require __DIR__ . '/includes/header.php';
             </div>
         </section>
 
-        <section class="coverage on-dark" id="dekking">
-            <h2>Eén lidmaatschap per voertuig</h2>
-            <p class="price"><span class="price__amount">€ 200</span> per jaar, excl. btw</p>
-            <dl class="terms">
+        <section class="coverage" id="dekking">
+            <div class="coverage__panel">
                 <div>
-                    <dt>Inbegrepen</dt>
-                    <dd>3 oproepen per jaar</dd>
+                    <h2>Eén lidmaatschap per voertuig</h2>
+                    <p class="price"><span class="price__amount">€ 200</span> per jaar, excl. btw</p>
+                    <a class="btn btn--primary" href="signup.php">Word lid</a>
                 </div>
-                <div>
-                    <dt>Vanaf de vierde oproep</dt>
-                    <dd>€ 80 per oproep</dd>
-                </div>
-                <div>
-                    <dt>Elk extra voertuig</dt>
-                    <dd>€ 170 per jaar, excl. btw</dd>
-                </div>
-            </dl>
-            <a class="btn btn--light" href="signup.php">Word lid</a>
+                <dl class="terms">
+                    <div>
+                        <dt>Inbegrepen</dt>
+                        <dd>3 oproepen per jaar</dd>
+                    </div>
+                    <div>
+                        <dt>Vanaf de vierde oproep</dt>
+                        <dd>€ 80 per oproep</dd>
+                    </div>
+                    <div>
+                        <dt>Elk extra voertuig</dt>
+                        <dd>€ 170 per jaar, excl. btw</dd>
+                    </div>
+                </dl>
+            </div>
         </section>
 
         <section class="faq" id="faq">
             <h2>Veelgestelde vragen</h2>
-            <div class="grid">
+            <div class="faq__columns">
                 <div class="faq__lead">
                     <h3>Wie kan pechhulp vragen?</h3>
                     <p>Iedereen met een actief lidmaatschap voor het voertuig in panne. We controleren dat aan de hand van je nummerplaat.</p>

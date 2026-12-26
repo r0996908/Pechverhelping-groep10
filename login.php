@@ -59,7 +59,7 @@ require __DIR__ . '/includes/header.php';
             <label for="password">Wachtwoord</label>
             <input id="password" name="password" type="password" autocomplete="current-password" required>
 
-            <button class="btn" type="submit">Inloggen</button>
+            <button class="btn btn--primary" type="submit">Inloggen</button>
         </form>
 
         <p>Wil je klant worden? <a href="signup.php">Registreer je hier</a>.</p>

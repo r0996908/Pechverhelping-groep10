@@ -21,7 +21,20 @@ $showLogout = true;
 
 require dirname(__DIR__) . '/includes/header.php';
 ?>
-        <h1>Klantenpagina</h1>
-        <p><a class="btn" href="memberships.php">Mijn lidmaatschappen</a></p>
+        <div class="page__head">
+            <h1>Klantenpagina</h1>
+            <p>Alles over je voertuigen en oproepen.</p>
+        </div>
+
+        <ul class="tiles">
+            <li>
+                <a class="tile" href="memberships.php">
+                    <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#battery"></use></svg>
+                    <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>
+                    <span class="tile__name">Mijn lidmaatschappen</span>
+                    <span class="tile__hint">Je voertuigen, einddatum en oproepen</span>
+                </a>
+            </li>
+        </ul>
 
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>
