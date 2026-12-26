@@ -59,3 +59,37 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 | `DB_PASS` | uit het GitHub-secret `DB_PASS` (staat niet in git) |
 
 `.htaccess` blokkeert alle bestanden die met een punt beginnen, dus die `.env` is niet via de browser op te vragen. Een lokale `.env` wordt nooit mee geüpload: de deploy maakt er zelf een.
+
+## Opmaak (CSS)
+
+Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
+
+Elke pagina gebruikt de gedeelde bestanden in `includes/`:
+
+- `header.php`: de head met de link naar `style.css`, de navigatie en de knop Uitloggen
+- `alert.php`: toont `$error` als foutmelding
+- `footer.php`: sluit de pagina af
+
+Een nieuwe pagina in `admin/`, `customer/` of `mechanic/` begint na de PHP-logica zo:
+
+```php
+$pageTitle = 'Mijn pagina';
+$basePath = '../'; // weglaten voor een pagina in de hoofdmap
+$navItems = ['customer/index.php' => 'Overzicht'];
+$activePage = 'customer/index.php';
+$showLogout = true; // heeft $csrfToken nodig
+
+require dirname(__DIR__) . '/includes/header.php';
+```
+
+en eindigt met `<?php require dirname(__DIR__) . '/includes/footer.php'; ?>`.
+
+| Onderdeel | Klassen |
+|---|---|
+| Knop | `btn`, `btn btn--secondary` |
+| Formulier | `form` op het `<form>`, met een `<label>` per veld |
+| Kaart | `card`, in een lijst `card-list` |
+| Tabel | `<div class="table-wrap" tabindex="0">` rond `<table class="table">` |
+| Melding | `alert alert--error`, `alert alert--success` |
+| Status | `badge badge--open`, met de statusnaam uit de database |
+| Nummerplaat | `plate` |
