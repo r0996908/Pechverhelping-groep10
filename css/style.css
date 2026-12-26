@@ -908,6 +908,11 @@ a:hover {
     margin-top: var(--space-5);
 }
 
+.questions div {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
 .questions p {
     margin: 0;
 }
@@ -948,13 +953,6 @@ a:hover {
 .emergency li {
     padding: var(--space-3) 0;
     border-top: 1px solid var(--color-navy-light);
-}
-
-/* Eigen rij: tekst en knop horen bij elkaar */
-.emergency__help {
-    margin-top: var(--space-5);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-slate);
 }
 
 /* Grotere schermen: een raster van 12 kolommen ----------------------------
@@ -1048,12 +1046,9 @@ a:hover {
         gap: var(--column-gap);
     }
 
-    .coverage__main {
-        grid-column: 1 / span 6;
-    }
-
-    .coverage__main > p {
-        max-width: 28rem;
+    .coverage__intro {
+        grid-column: 1 / -1;
+        margin-bottom: var(--space-5);
     }
 
     .price__amount {
@@ -1071,7 +1066,9 @@ a:hover {
     }
 
     .price {
-        margin-bottom: 0;
+        grid-column: 1 / span 6;
+        align-self: center;
+        margin: 0;
     }
 
     .coverage__join {
@@ -1079,23 +1076,20 @@ a:hover {
         margin-top: 4rem;
     }
 
-    .questions-title {
-        grid-column: 1 / span 4;
+    .questions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6) var(--column-gap);
     }
 
-    .questions {
-        grid-column: 5 / -1;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 3.5rem var(--column-gap);
-        margin-top: 0.625rem;
+    .questions p {
+        max-width: 34rem;
     }
 
     .emergency__photo {
         height: 20rem;
     }
 
-    .emergency__text,
-    .emergency__help {
+    .emergency__text {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: var(--column-gap);
@@ -1104,21 +1098,6 @@ a:hover {
     .emergency__call {
         margin: 0;
         font-size: 5rem;
-    }
-
-    .emergency__help {
-        grid-column: 1 / -1;
-        align-items: center;
-        margin-top: var(--space-6);
-        padding-top: var(--space-6);
-    }
-
-    .emergency__help p {
-        margin: 0;
-    }
-
-    .emergency__help .btn {
-        justify-self: start;
     }
 
     .site-footer {
@@ -1176,7 +1155,7 @@ a:hover {
         grid-template-columns: 3.5rem 1fr calc((200% - var(--column-gap)) / 3 - 2.5rem) 1.5rem;
     }
 
-    .coverage__main {
+    .price {
         grid-column: 1 / span 4;
     }
 
@@ -1216,11 +1195,12 @@ a:hover {
         padding: var(--space-5) var(--gutter) 6rem 0;
     }
 
-    /* Tekst op kolom 1 en 5, foto vanaf kolom 9 tot de rechterrand */
+    /* Spiegelbeeld van het verloop: tekst links, foto tot de rechterrand */
     .emergency {
         display: grid;
-        grid-template-columns: 1fr calc((100% - 2 * var(--gutter) - 2 * var(--column-gap)) / 3 + var(--gutter));
-        column-gap: var(--column-gap);
+        grid-template-columns: calc((100% - 2 * var(--gutter) - 2 * var(--column-gap)) / 3 + var(--gutter)) 1fr;
+        column-gap: 4rem;
+        min-height: 40rem;
     }
 
     .emergency__photo {
@@ -1231,7 +1211,13 @@ a:hover {
     }
 
     .emergency__text {
+        display: block;
+        align-self: center;
         padding: 6rem 0 6rem var(--gutter);
+    }
+
+    .emergency__call {
+        margin-bottom: 3.5rem;
     }
 
     /* Formulier op kolom 1, foto vanaf kolom 5 */

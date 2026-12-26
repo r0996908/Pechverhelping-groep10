@@ -87,11 +87,11 @@ require __DIR__ . '/includes/header.php';
         </section>
 
         <section class="section grid" id="dekking">
-            <div class="coverage__main">
+            <div class="coverage__intro">
                 <h2>Eén lidmaatschap per voertuig</h2>
                 <p>Je bent een jaar lang gedekt, met drie oproepen inbegrepen.</p>
-                <p class="price"><span class="price__amount">€ 200</span> per jaar, excl. btw</p>
             </div>
+            <p class="price"><span class="price__amount">€ 200</span> per jaar, excl. btw</p>
             <dl class="terms">
                 <div>
                     <dt>Inbegrepen</dt>
@@ -109,8 +109,8 @@ require __DIR__ . '/includes/header.php';
             <a class="btn btn--secondary coverage__join" href="signup.php">Word lid</a>
         </section>
 
-        <section class="section section--white grid" id="faq">
-            <h2 class="questions-title">Veelgestelde vragen</h2>
+        <section class="section section--white" id="faq">
+            <h2>Veelgestelde vragen</h2>
             <div class="questions">
                 <div>
                     <h3>Wie kan pechhulp vragen?</h3>
@@ -145,13 +145,6 @@ require __DIR__ . '/includes/header.php';
                         <li>Trek een fluohesje aan voor je uitstapt.</li>
                         <li>Wacht achter de vangrail, weg van het verkeer.</li>
                     </ul>
-                </div>
-                <div class="emergency__help">
-                    <div>
-                        <h3>Iedereen veilig?</h3>
-                        <p>Meld je pech, dan sturen we iemand naar je toe.</p>
-                    </div>
-                    <a class="btn btn--urgent" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
                 </div>
             </div>
         </section>
