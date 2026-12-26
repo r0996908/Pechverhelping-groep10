@@ -10,6 +10,7 @@
  * $activePage bestand van de huidige pagina, vanaf de hoofdmap
  * $showLogout true toont de knop Uitloggen (de pagina moet dan $csrfToken hebben)
  * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: inloggen)
+ * $hasHero   true legt de header over de foto bovenaan (startpagina)
  * $pageClass  extra klasse voor <main>, bv. 'page--narrow' voor formulieren
  */
 
@@ -20,6 +21,7 @@ $activePage = $activePage ?? '';
 $showLogout = $showLogout ?? false;
 $pageClass = $pageClass ?? '';
 $assistanceUrl = $assistanceUrl ?? $basePath . 'login.php';
+$hasHero = $hasHero ?? false;
 $hasAppNav = $showLogout && $navItems !== [];
 ?>
 <!DOCTYPE html>
@@ -30,15 +32,14 @@ $hasAppNav = $showLogout && $navItems !== [];
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $basePath ?>css/style.css">
     <script src="<?= $basePath ?>js/menu.js" defer></script>
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f5f4f0">
 </head>
-<body<?= $hasAppNav ? ' class="has-app-nav"' : '' ?>>
+<body class="<?= $hasAppNav ? 'has-app-nav' : '' ?><?= $hasHero ? 'has-hero' : '' ?>">
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>
 
     <header class="site-header">
         <div class="site-header__inner">
             <a class="site-header__brand" href="<?= $basePath ?>index.php">
-                <svg class="icon" aria-hidden="true"><use href="<?= $basePath ?>images/icons.svg#logo"></use></svg>
                 Pechverhelping
             </a>
 
@@ -66,12 +67,16 @@ $hasAppNav = $showLogout && $navItems !== [];
                     <?php require __DIR__ . '/public-nav.php'; ?>
                 </nav>
 
-                <details class="site-menu">
-                    <summary>Menu</summary>
-                    <nav class="site-nav" aria-label="Menu">
-                        <?php require __DIR__ . '/public-nav.php'; ?>
-                    </nav>
-                </details>
+                <div class="site-header__actions">
+                    <a class="btn btn--urgent site-header__help" href="<?= $assistanceUrl ?>">Pechhulp</a>
+
+                    <details class="site-menu">
+                        <summary>Menu</summary>
+                        <nav class="site-nav" aria-label="Menu">
+                            <?php require __DIR__ . '/public-nav.php'; ?>
+                        </nav>
+                    </details>
+                </div>
             <?php endif; ?>
         </div>
     </header>

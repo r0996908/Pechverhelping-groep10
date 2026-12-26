@@ -13,22 +13,22 @@
 
 :root {
     /* Kleuren */
-    --color-navy: #14233c;    /* hoofdkleur: knoppen, titels, noodgeval */
-    --color-purple: #302440;  /* tweede kleur: diepte, dekking */
-    --color-grey: #f3f4f6;    /* achtergrond van secties */
-    --color-white: #ffffff;   /* achtergrond van de pagina */
-    --color-gold: #c99a32;    /* enkel voor pechhulp vragen, waarschuwingen en meldingen */
-    --color-charcoal: #24262d; /* tekst */
+    --color-navy: #18263b;      /* titels, knoppen, het ene donkere vlak */
+    --color-slate: #8996a8;     /* lijnen en details, nooit voor tekst op licht */
+    --color-ivory: #f5f4f0;     /* achtergrond van de pagina */
+    --color-white: #ffffff;     /* achtergrond van afwisselende secties */
+    --color-graphite: #292d33;  /* tekst */
+    --color-champagne: #b5a078; /* fijne accentlijnen, nooit voor tekst op licht */
+    --color-amber: #dba545;     /* enkel voor dringende hulp en waarschuwingen */
 
-    /* Afgeleide tinten. Goud nooit als tekstkleur op wit: te weinig contrast. */
-    --color-gold-dark: #b98a24;
-    --color-gold-tint: #f8f0de;
-    --color-navy-light: #20365a;
-    --color-text-muted: #565a66;
-    --color-on-dark-muted: #d2d6de;
-    --color-border: #d9dce2;
-    --color-border-dark: #4a4060;
-    --color-border-input: #767b88;
+    /* Afgeleide tinten */
+    --color-navy-light: #2a3c57;
+    --color-amber-dark: #cb9434;
+    --color-amber-tint: #f7ecd6;
+    --color-text-muted: #59616d;
+    --color-on-dark-muted: #cdd3dc;
+    --color-border: #dcdad3;
+    --color-border-input: #767e8a;
 
     /* Typografie */
     --font-base: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -37,9 +37,8 @@
     --font-size-lead: 1.125rem;
     --font-size-h3: 1.125rem;
     --font-size-h2: 1.75rem;
-    --font-size-h1: 2rem;
-    --font-size-hero: 2.375rem;
-    --line-height: 1.6;
+    --font-size-h1: 2.125rem;
+    --line-height: 1.65;
 
     /* Afstanden */
     --space-1: 0.25rem;
@@ -48,13 +47,13 @@
     --space-4: 1rem;
     --space-5: 1.5rem;
     --space-6: 2.5rem;
-    --space-7: 4rem;
+    --space-7: 4.5rem;
 
     /* Vormen en maten */
-    --radius: 4px;
+    --radius: 2px;
     --tap-size: 3rem; /* 48 px: groot genoeg om aan te tikken */
-    --width-page: 72rem;
-    --width-form: 28rem;
+    --width-page: 78rem;
+    --width-form: 26rem;
     --gutter: max(1.25rem, calc((100vw - var(--width-page)) / 2));
 }
 
@@ -76,8 +75,8 @@ body {
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
-    background: var(--color-white);
-    color: var(--color-charcoal);
+    background: var(--color-ivory);
+    color: var(--color-graphite);
     font-family: var(--font-base);
     font-size: var(--font-size-base);
     line-height: var(--line-height);
@@ -89,9 +88,9 @@ h2,
 h3 {
     margin: 0 0 var(--space-4);
     color: var(--color-navy);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-weight: 450;
+    line-height: 1.15;
+    letter-spacing: -0.028em;
     text-wrap: balance;
 }
 
@@ -105,11 +104,13 @@ h2 {
 
 h3 {
     font-size: var(--font-size-h3);
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.012em;
 }
 
 p {
     margin: 0 0 var(--space-4);
+    text-wrap: pretty;
 }
 
 img {
@@ -119,7 +120,8 @@ img {
 
 a {
     color: var(--color-navy);
-    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }
 
 a:hover {
@@ -156,6 +158,11 @@ a:hover {
     height: 2rem;
 }
 
+.icon--arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
 /* Header en navigatie ---------------------------------------------------- */
 
 .site-header {
@@ -163,7 +170,7 @@ a:hover {
     top: 0;
     z-index: 2;
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-white);
+    background: var(--color-ivory);
 }
 
 .site-header__inner {
@@ -178,18 +185,12 @@ a:hover {
 .site-header__brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
     min-height: var(--tap-size);
     color: var(--color-navy);
-    font-size: var(--font-size-lead);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
     text-decoration: none;
-}
-
-.site-header__brand .icon {
-    width: 1.75rem;
-    height: 1.75rem;
 }
 
 .site-nav {
@@ -202,9 +203,11 @@ a:hover {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-size);
-    border-bottom: 2px solid transparent;
-    color: var(--color-charcoal);
-    font-weight: 600;
+    border: solid transparent;
+    border-width: 0 0 1px;
+    color: var(--color-graphite);
+    font-size: 0.9375rem;
+    font-weight: 500;
     text-decoration: none;
 }
 
@@ -221,14 +224,27 @@ a:hover {
 .site-menu > summary {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-3);
     min-height: var(--tap-size);
-    padding: 0 var(--space-4);
-    border: 1px solid var(--color-border-input);
-    border-radius: var(--radius);
     color: var(--color-navy);
-    font-weight: 700;
+    font-size: 0.9375rem;
+    font-weight: 600;
     list-style: none;
     cursor: pointer;
+}
+
+/* Twee fijne lijnen die een kruis worden als het menu open is */
+.site-menu > summary::after {
+    content: "";
+    width: 1.5rem;
+    height: 0.5rem;
+    border: solid var(--color-navy);
+    border-width: 1px 0;
+}
+
+.site-menu[open] > summary::after {
+    height: 0;
+    border-width: 1px 0 0;
 }
 
 .site-menu > summary::-webkit-details-marker {
@@ -245,7 +261,7 @@ a:hover {
     gap: 0;
     padding: var(--space-3) var(--gutter) var(--space-5);
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-white);
+    background: var(--color-ivory);
 }
 
 .site-menu .site-nav__link {
@@ -260,6 +276,79 @@ a:hover {
 
 .site-nav--desktop {
     display: none;
+}
+
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.site-header .site-header__help {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.9375rem;
+}
+
+@media (max-width: 26rem) {
+    .site-header__actions {
+        gap: var(--space-3);
+    }
+
+    .site-header .site-header__help {
+        padding-inline: var(--space-3);
+    }
+
+    .site-header__help:not(.has-hero .site-header:not(.is-scrolled) *) + .site-menu > summary::after {
+        display: none;
+    }
+}
+
+/* Startpagina: de header ligt over de foto. Na het scrollen zet js/menu.js
+   .is-scrolled en blijft hij als lichte balk staan. */
+.has-hero .site-header:not(.is-scrolled) {
+    position: absolute;
+    right: 0;
+    left: 0;
+    border-color: transparent;
+    background: transparent;
+}
+
+.has-hero .site-header.is-scrolled {
+    position: fixed;
+    right: 0;
+    left: 0;
+}
+
+.has-hero .site-header:not(.is-scrolled) .site-header__help {
+    display: none;
+}
+
+.has-hero .site-header:not(.is-scrolled) .site-header__brand,
+.has-hero .site-header:not(.is-scrolled) .site-nav--desktop .site-nav__link,
+.has-hero .site-header:not(.is-scrolled) summary {
+    color: var(--color-white);
+}
+
+.has-hero .site-header:not(.is-scrolled) summary::after,
+.has-hero .site-header:not(.is-scrolled) .site-nav--desktop .site-nav__link:hover {
+    border-color: var(--color-white);
+}
+
+.has-hero .site-header:not(.is-scrolled) .site-nav--desktop .btn {
+    border-color: var(--color-white);
+    background: transparent;
+}
+
+.has-hero .site-header:not(.is-scrolled) .site-nav--desktop .btn:hover {
+    background: var(--color-white);
+    color: var(--color-navy);
+}
+
+.has-hero .site-header:not(.is-scrolled) .site-nav--desktop :focus-visible,
+.has-hero .site-header:not(.is-scrolled) .site-header__brand:focus-visible,
+.has-hero .site-header:not(.is-scrolled) summary:focus-visible {
+    outline-color: var(--color-white);
 }
 
 /* Ingelogd op een gsm: navigatie onderaan, binnen bereik van de duim */
@@ -277,7 +366,7 @@ a:hover {
         gap: var(--space-2);
         padding: var(--space-1) var(--space-3);
         border-top: 1px solid var(--color-border);
-        background: var(--color-white);
+        background: var(--color-ivory);
     }
 
     .site-nav--app .site-nav__link,
@@ -351,7 +440,7 @@ a:hover {
     background: var(--color-navy);
     color: var(--color-white);
     font: inherit;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
     text-align: center;
     text-decoration: none;
@@ -365,7 +454,7 @@ a:hover {
 
 .btn:disabled {
     border-color: var(--color-border);
-    background: var(--color-grey);
+    background: var(--color-ivory);
     color: var(--color-text-muted);
     cursor: not-allowed;
 }
@@ -373,15 +462,16 @@ a:hover {
 /* Enkel voor pechhulp vragen */
 .btn--urgent {
     min-height: 3.5rem;
-    border-color: var(--color-gold);
-    background: var(--color-gold);
+    padding-right: 1.75rem;
+    padding-left: 1.75rem;
+    border-color: var(--color-amber);
+    background: var(--color-amber);
     color: var(--color-navy);
-    font-size: var(--font-size-lead);
 }
 
 .btn--urgent:hover {
-    border-color: var(--color-gold-dark);
-    background: var(--color-gold-dark);
+    border-color: var(--color-amber-dark);
+    background: var(--color-amber-dark);
 }
 
 .btn--secondary {
@@ -390,7 +480,8 @@ a:hover {
 }
 
 .btn--secondary:hover {
-    background: var(--color-grey);
+    background: var(--color-navy);
+    color: var(--color-white);
 }
 
 .on-dark .btn--secondary {
@@ -407,12 +498,13 @@ a:hover {
 .btn--text {
     padding-right: 0;
     padding-left: 0;
-    border-width: 0 0 2px;
+    border-width: 0 0 1px;
     border-color: transparent;
     border-radius: 0;
     background: transparent;
-    color: var(--color-charcoal);
-    font-weight: 600;
+    color: var(--color-graphite);
+    font-size: 0.9375rem;
+    font-weight: 500;
 }
 
 .btn--text:hover {
@@ -436,7 +528,7 @@ a:hover {
 
 .form label {
     margin-bottom: var(--space-2);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .form input,
@@ -449,7 +541,7 @@ a:hover {
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius);
     background: var(--color-white);
-    color: var(--color-charcoal);
+    color: var(--color-graphite);
     font: inherit; /* 16 px: zo zoomt een iPhone niet in bij het invullen */
 }
 
@@ -550,18 +642,18 @@ a:hover {
 .alert {
     margin-bottom: var(--space-5);
     padding: var(--space-3) var(--space-4);
-    border-left: 4px solid;
+    border-left: 3px solid;
     font-weight: 600;
 }
 
 .alert--error {
-    border-color: var(--color-gold);
-    background: var(--color-gold-tint);
+    border-color: var(--color-amber);
+    background: var(--color-amber-tint);
 }
 
 .alert--success {
     border-color: var(--color-navy);
-    background: var(--color-grey);
+    background: var(--color-white);
 }
 
 /* Statusbadges ----------------------------------------------------------- */
@@ -574,22 +666,24 @@ a:hover {
     background: var(--color-white);
     color: var(--color-text-muted);
     font-size: var(--font-size-small);
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 /* Oproepen: open, accepted, en_route, arrived, completed, cancelled
    Lidmaatschappen: pending, active, expired, cancelled
-   Goud vraagt aandacht, donkerblauw is bezig, paars is in orde. */
+   Amber vraagt aandacht, een blauwe lijn is bezig of in orde. */
 .badge--open,
 .badge--pending {
-    border-color: var(--color-gold);
-    background: var(--color-gold);
+    border-color: var(--color-amber);
+    background: var(--color-amber);
     color: var(--color-navy);
 }
 
 .badge--accepted,
-.badge--en_route {
+.badge--en_route,
+.badge--completed,
+.badge--active {
     border-color: var(--color-navy);
     color: var(--color-navy);
 }
@@ -600,233 +694,246 @@ a:hover {
     color: var(--color-white);
 }
 
-.badge--completed,
-.badge--active {
-    border-color: var(--color-purple);
-    background: var(--color-purple);
-    color: var(--color-white);
-}
-
 /* Startpagina ------------------------------------------------------------ */
 
 .on-dark {
     color: var(--color-on-dark-muted);
 }
 
-.on-dark h1,
 .on-dark h2,
 .on-dark h3,
-.on-dark strong,
 .on-dark a:not(.btn) {
     color: var(--color-white);
-}
-
-.hero {
-    background: var(--color-navy);
-}
-
-.hero__text {
-    padding: var(--space-6) var(--gutter);
-    font-size: var(--font-size-lead);
-}
-
-.hero h1 {
-    font-size: var(--font-size-hero);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-}
-
-.hero p {
-    max-width: 30rem;
-    margin-bottom: var(--space-5);
-}
-
-.hero__photo {
-    width: 100%;
-    height: 15rem;
-    object-fit: cover;
-    object-position: 55% 85%;
 }
 
 .section {
     padding: var(--space-7) var(--gutter);
 }
 
-.section--grey {
-    background: var(--color-grey);
+.section--white {
+    background: var(--color-white);
 }
 
-.section--purple {
-    background: var(--color-purple);
-}
-
-.section--navy {
+/* Hero: foto over het hele scherm. Op een gsm staat de tekst onder de spiegel. */
+.hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
     background: var(--color-navy);
 }
 
-.section__intro {
-    max-width: 34rem;
+.hero picture {
+    position: relative;
+    flex: 1 1 16rem;
+    min-height: 16rem;
 }
 
+.hero picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(24 38 59 / 0.75), transparent 6rem 65%, var(--color-navy));
+}
+
+.hero__photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 52% 50%;
+}
+
+.hero__text {
+    position: relative;
+    padding: var(--space-4) var(--gutter) var(--space-6);
+    font-size: var(--font-size-lead);
+}
+
+.hero h1 {
+    color: var(--color-white);
+}
+
+.hero p {
+    max-width: 27rem;
+    margin-bottom: var(--space-5);
+}
+
+/* Soorten pech: een index, geen kaarten */
 .situations {
     margin: var(--space-5) 0 0;
     padding: 0;
-    border-top: 1px solid var(--color-border);
     list-style: none;
 }
 
 .situations a {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 2.25rem 1fr auto;
     gap: 0 var(--space-4);
     align-items: center;
-    height: 100%;
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--color-border);
+    padding: 1.125rem 0;
+    border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
     text-decoration: none;
 }
 
-.situations .icon {
-    grid-row: span 2;
-    width: 2.5rem;
-    height: 2.5rem;
+.situations li:last-child a {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.situations a:hover {
+    border-top-color: var(--color-navy);
+}
+
+.situations .icon,
+.situations__name {
     color: var(--color-navy);
 }
 
-.situations strong {
-    color: var(--color-navy);
-    font-size: var(--font-size-lead);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+.situations__name {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
 
-.situations a:hover strong {
-    text-decoration-thickness: 2px;
+.situations__hint {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 0.9375rem;
+}
+
+.situations .icon--arrow {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+}
+
+.situations .icon:first-child {
+    grid-row: 1 / span 2;
+}
+
+/* Verloop: brede foto links, titel ernaast, stappen eronder */
+.process {
+    background: var(--color-white);
+}
+
+.process__photo {
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    object-position: 50% 60%;
+}
+
+.process__title {
+    padding: var(--space-6) var(--gutter) 0;
 }
 
 .steps {
-    margin: var(--space-5) 0 0;
-    padding: 0;
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    margin: 0;
+    padding: var(--space-5) var(--gutter) var(--space-7);
     list-style: none;
     counter-reset: step;
 }
 
 .steps li {
-    display: grid;
-    grid-template-columns: 3rem 1fr;
-    padding: var(--space-5) 0;
-    border-top: 1px solid var(--color-border-input);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-champagne);
     counter-increment: step;
 }
 
-.steps li::before {
-    content: counter(step);
-    grid-row: span 2;
-    color: var(--color-navy);
-    font-size: 2rem;
-    font-weight: 300;
-    line-height: 1;
+.steps h3 {
+    margin-bottom: var(--space-2);
+    font-size: 1.25rem;
+    font-weight: 500;
 }
 
-.steps h3,
+.steps h3::before {
+    content: counter(step) ".\2002";
+}
+
 .steps p {
-    margin-bottom: var(--space-1);
-}
-
-.steps__photo {
-    width: 100%;
-    height: auto;
-    margin-bottom: var(--space-6);
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-}
-
-.prices {
-    margin: var(--space-6) 0 0;
-}
-
-.prices div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 var(--space-5);
-    padding: var(--space-4) 0;
-    border-top: 1px solid var(--color-border-dark);
-}
-
-.prices dt {
-    color: var(--color-white);
-    font-size: var(--font-size-lead);
-    font-weight: 700;
-}
-
-.prices dd {
     margin: 0;
 }
 
-.prices strong {
-    margin-right: var(--space-1);
-    font-size: 1.75rem;
-    letter-spacing: -0.02em;
+/* Dekking */
+.price {
+    margin: var(--space-6) 0 var(--space-5);
+    color: var(--color-navy);
 }
 
-.faq details {
-    border-bottom: 1px solid var(--color-border);
+.price__amount {
+    display: block;
+    font-size: 4.5rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.055em;
 }
 
-.faq details:first-of-type {
+.terms {
+    margin: var(--space-6) 0 0;
+}
+
+.terms div {
+    padding: var(--space-4) 0;
     border-top: 1px solid var(--color-border);
 }
 
-.faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 4rem;
-    padding: var(--space-3) 0;
+.terms div:last-child {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.terms dt {
+    color: var(--color-text-muted);
+}
+
+.terms dd {
+    margin: 0;
     color: var(--color-navy);
-    font-size: var(--font-size-lead);
-    font-weight: 700;
-    list-style: none;
-    cursor: pointer;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
 
-.faq summary::-webkit-details-marker {
-    display: none;
+/* Vragen: de antwoorden staan open, dat scheelt klikken */
+.questions {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-5);
 }
 
-.faq summary::after {
-    content: "+";
-    font-size: 1.75rem;
-    font-weight: 400;
-    line-height: 1;
+.questions p {
+    margin: 0;
 }
 
-.faq details[open] summary::after {
-    content: "\2212";
+/* Noodgeval: het enige donkere vlak */
+.emergency {
+    background: var(--color-navy);
 }
 
-.faq details p {
-    max-width: 38rem;
-    padding-bottom: var(--space-3);
+.emergency__photo {
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    object-position: 50% 80%;
+}
+
+.emergency__text {
+    padding: var(--space-6) var(--gutter) var(--space-7);
 }
 
 .emergency__call {
     display: block;
     width: fit-content;
-    margin-bottom: var(--space-3);
-    font-size: 4rem;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    margin-bottom: var(--space-6);
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    text-underline-offset: 0.14em;
 }
 
 .emergency ul {
-    margin: 0 0 var(--space-5);
+    margin: 0 0 var(--space-6);
     padding: 0;
     list-style: none;
 }
@@ -836,18 +943,19 @@ a:hover {
     border-top: 1px solid var(--color-navy-light);
 }
 
-/* Grotere schermen ------------------------------------------------------- */
+/* Grotere schermen: een raster van 12 kolommen ---------------------------- */
 
 @media (min-width: 48rem) {
     :root {
-        --font-size-h1: 2.5rem;
-        --font-size-h2: 2.25rem;
-        --font-size-hero: 3.5rem;
-        --space-7: 6rem;
+        --font-size-h1: 3.25rem;
+        --font-size-h2: 2.375rem;
+        --space-7: 8rem;
+        --gutter: max(2.5rem, calc((100vw - var(--width-page)) / 2));
+        --column-gap: 2rem;
     }
 
     .page {
-        padding-top: var(--space-7);
+        padding-top: 5rem;
     }
 
     .page--home {
@@ -858,77 +966,152 @@ a:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hero {
+    .grid {
         display: grid;
-        grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
-        min-height: 36rem;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 0 var(--column-gap);
     }
 
-    .hero__text {
-        align-self: center;
-        padding-right: var(--space-6);
+    .hero {
+        position: relative;
+        justify-content: flex-end;
+        max-height: 62rem;
+    }
+
+    .hero picture {
+        position: absolute;
+        inset: 0;
+    }
+
+    .hero picture::after {
+        background:
+            linear-gradient(rgb(24 38 59 / 0.75), transparent 10rem),
+            linear-gradient(transparent 45%, rgb(24 38 59 / 0.92) 75%, var(--color-navy));
     }
 
     .hero__photo {
-        position: relative;
-        height: 100%;
-        min-height: 0;
+        object-position: 68% 30%;
+    }
+
+    .hero__text {
+        padding-bottom: 5.5rem;
+    }
+
+    .hero h1 {
+        max-width: 11em;
+    }
+
+    .situations-title {
+        grid-column: 1 / span 4;
     }
 
     .situations {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        border-bottom: 1px solid var(--color-border);
-    }
-
-    .situations li + li {
-        border-left: 1px solid var(--color-border);
+        grid-column: 5 / -1;
+        margin: 0;
     }
 
     .situations a {
-        display: block;
-        padding: var(--space-5) var(--space-4);
-        border-bottom: 0;
+        grid-template-columns: 3.5rem 5fr 6fr auto;
+        padding: 1.625rem 0;
     }
 
-    .situations li:first-child a {
-        padding-left: 0;
+    .situations__name {
+        font-size: 1.5rem;
     }
 
-    .situations a:hover {
-        background: var(--color-grey);
+    .situations__hint {
+        grid-row: 1;
+        grid-column: 3;
+        font-size: var(--font-size-base);
+    }
+
+    .situations .icon--arrow {
+        grid-column: 4;
     }
 
     .situations .icon {
-        display: block;
-        margin-bottom: var(--space-5);
+        grid-row: 1;
     }
 
-    .situations strong {
-        display: block;
-        margin-bottom: var(--space-1);
-    }
-
-    .split {
+    .process {
         display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-        gap: var(--space-7);
-        align-items: start;
+        grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+        align-items: end;
     }
 
-    .split--reverse {
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    .process__photo {
+        height: 34rem;
     }
 
-    .steps__photo {
-        margin-bottom: 0;
-        aspect-ratio: 1;
-        object-position: 40% 50%;
+    .process__title {
+        padding: 0 var(--gutter) 0 4rem;
     }
 
-    .prices,
+    .process__title h2 {
+        margin: 0;
+    }
+
     .steps {
-        margin-top: 0;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--column-gap);
+        padding-top: 4rem;
+    }
+
+    .coverage__main {
+        grid-column: 1 / span 6;
+    }
+
+    .coverage__main > p {
+        max-width: 28rem;
+    }
+
+    .price__amount {
+        font-size: 7.5rem;
+    }
+
+    .terms {
+        grid-column: 8 / -1;
+        align-self: end;
+        margin: 0;
+    }
+
+    .questions-title {
+        grid-column: 1 / span 4;
+    }
+
+    .questions {
+        grid-column: 5 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3.5rem 4rem;
+        margin-top: var(--space-2);
+    }
+
+    .emergency {
+        display: grid;
+        grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    }
+
+    .emergency__photo {
+        order: 2;
+        height: 100%;
+        min-height: 0;
+        position: relative;
+    }
+
+    .emergency__text {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+        padding-right: 5rem;
+    }
+
+    .emergency__call {
+        font-size: 5rem;
+    }
+
+    .site-footer {
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-6);
     }
 
     .site-footer__inner {
@@ -950,7 +1133,18 @@ a:hover {
         min-height: 5rem;
     }
 
-    .site-menu {
+    .hero picture::after {
+        background:
+            linear-gradient(rgb(24 38 59 / 0.75), transparent 10rem),
+            linear-gradient(transparent 60%, rgb(24 38 59 / 0.8)),
+            linear-gradient(80deg, rgb(24 38 59 / 0.92) 15%, rgb(24 38 59 / 0.55) 42%, transparent 62%);
+    }
+
+    .hero__photo {
+        object-position: 100% 30%;
+    }
+
+    .site-header__actions {
         display: none;
     }
 
@@ -959,9 +1153,10 @@ a:hover {
         gap: var(--space-6);
     }
 
-    .site-nav .btn--urgent {
-        min-height: var(--tap-size);
-        font-size: var(--font-size-base);
+    .emergency__columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
     }
 
     /* Foto naast het formulier */
@@ -971,9 +1166,9 @@ a:hover {
         top: 0;
         right: 0;
         bottom: 0;
-        width: 46%;
+        width: 42%;
         max-width: none;
-        background: var(--color-navy) url("../images/road-rain.jpg") 55% 80% / cover;
+        background: var(--color-navy) url("../images/mountain-road.jpg") 35% 60% / cover;
     }
 }
 

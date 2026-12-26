@@ -15,3 +15,15 @@ if (menu) {
         }
     });
 }
+
+// Startpagina: zodra de foto uit beeld schuift, wordt de header een vaste lichte balk.
+const hero = document.querySelector('.has-hero .hero');
+
+if (hero) {
+    const header = document.querySelector('.site-header');
+
+    new IntersectionObserver(
+        ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
+        { rootMargin: '-80px 0px 0px' },
+    ).observe(hero);
+}

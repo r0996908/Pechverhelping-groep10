@@ -62,7 +62,7 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 
 ## Opmaak (CSS)
 
-Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. Donkerblauw (`--color-navy`) is de hoofdkleur, donkerpaars (`--color-purple`) geeft diepte en goud (`--color-gold`) is enkel voor pechhulp vragen, waarschuwingen en meldingen. Gebruik goud nooit als tekstkleur op wit. Het lettertype Manrope staat in `fonts/`, de foto's en iconen in `images/`. De foto's hebben een CC BY-licentie: laat de naamsvermelding in de footer staan. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
+Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. De pagina's zijn licht (`--color-ivory` en `--color-white`), met donkerblauw (`--color-navy`) voor titels, knoppen en contrast en champagne (`--color-champagne`) voor dunne lijnen. Amber (`--color-amber`) is enkel voor dringende pechhulp en waarschuwingen. Gebruik champagne en amber nooit als tekstkleur op een lichte achtergrond. Het lettertype Manrope staat in `fonts/`, de foto's en iconen in `images/`. De foto's hebben een CC BY-licentie: laat de naamsvermelding in de footer staan. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
 
 Elke pagina gebruikt de gedeelde bestanden in `includes/`:
 
