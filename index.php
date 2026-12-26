@@ -16,11 +16,8 @@ require __DIR__ . '/includes/header.php';
                 <div class="hero__text">
                     <h1>Hulp bij autopech, op de plek waar je stilstaat</h1>
                     <p>Meld online waar je bent. Een pechverhelper uit jouw regio komt naar je toe.</p>
+                    <a class="btn btn--urgent" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
                 </div>
-                <a class="hero__help" href="<?= $assistanceUrl ?>">
-                    Vraag pechhulp
-                    <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
-                </a>
             </div>
         </section>
 

@@ -54,6 +54,7 @@
     --columns: 4;
     --column-gap: 1rem;
     --radius: 2px;
+    --radius-button: 0.5rem;
     --tap-size: 3rem; /* 48 px: groot genoeg om aan te tikken */
     --width-page: 78rem;
     --width-form: 26rem;
@@ -452,7 +453,7 @@ a:hover {
     min-height: var(--tap-size);
     padding: var(--space-3) var(--space-5);
     border: 1px solid var(--color-navy);
-    border-radius: var(--radius);
+    border-radius: var(--radius-button);
     background: var(--color-navy);
     color: var(--color-white);
     font: inherit;
@@ -730,7 +731,7 @@ a:hover {
     column-gap: var(--column-gap);
 }
 
-/* 1. Hero: foto over het hele scherm, de knop steekt over de onderrand */
+/* 1. Hero: foto over het hele scherm, tekst en knop linksonder */
 .hero {
     position: relative;
     display: flex;
@@ -767,9 +768,9 @@ a:hover {
     padding: 0 var(--gutter);
 }
 
-.hero__text,
-.hero__help {
+.hero__text {
     grid-column: 1 / -1;
+    padding-bottom: 2.5rem;
 }
 
 .hero h1 {
@@ -778,34 +779,13 @@ a:hover {
 
 .hero__text p {
     max-width: 27rem;
+    margin-bottom: var(--space-5);
     font-size: var(--font-size-lead);
-}
-
-.hero__help {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 5rem;
-    margin: var(--space-4) 0 -2rem;
-    padding: 0 1.5rem;
-    background: var(--color-amber);
-    font-size: 1.375rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-}
-
-.on-dark .hero__help:not(.btn) {
-    color: var(--color-navy);
-}
-
-.hero__help:hover {
-    background: var(--color-amber-dark);
 }
 
 /* 2. Soorten pech: modulair raster met vlakken van verschillende maat */
 .breakdown {
-    padding: 5rem var(--gutter) 4rem;
+    padding: 4rem var(--gutter);
 }
 
 .breakdown h2 {
@@ -868,13 +848,8 @@ a:hover {
 }
 
 /* De focusrand valt binnen het vlak, want de vlakken sluiten op elkaar aan */
-.situation a:focus-visible,
-.hero__help:focus-visible {
+.situation a:focus-visible {
     outline-offset: -0.5rem;
-}
-
-.on-dark .hero__help:focus-visible {
-    outline-color: var(--color-navy);
 }
 
 .situation--tyre {
@@ -1142,13 +1117,7 @@ a:hover {
 
     .hero__text {
         grid-column: 1 / span 5;
-        padding-bottom: 3rem;
-    }
-
-    .hero__help {
-        grid-column: 6 / -1;
-        min-height: 8rem;
-        margin: 0 0 -4rem;
+        padding-bottom: 4rem;
     }
 
     .breakdown {
@@ -1295,7 +1264,7 @@ a:hover {
     :root {
         --columns: 12;
         --column-gap: 2rem;
-        --font-size-h1: 4rem;
+        --font-size-h1: 3.5rem;
         --font-size-h2: 2.75rem;
     }
 
@@ -1317,10 +1286,14 @@ a:hover {
         column-gap: var(--column-gap);
     }
 
+    .hero {
+        min-height: 100svh;
+    }
+
     .hero picture::after {
         background:
             linear-gradient(rgb(24 38 59 / 0.75), transparent 10rem),
-            linear-gradient(transparent 60%, rgb(24 38 59 / 0.8)),
+            linear-gradient(transparent 45%, rgb(24 38 59 / 0.75) 75%, rgb(24 38 59 / 0.9)),
             linear-gradient(80deg, rgb(24 38 59 / 0.92) 15%, rgb(24 38 59 / 0.6) 45%, transparent 66%);
     }
 
@@ -1330,12 +1303,6 @@ a:hover {
 
     .hero__text {
         grid-column: 1 / span 7;
-    }
-
-    .hero__help {
-        grid-column: 9 / -1;
-        padding: 0 2rem;
-        font-size: 1.625rem;
     }
 
     /* Drie rijen die telkens op een andere kolom breken */
