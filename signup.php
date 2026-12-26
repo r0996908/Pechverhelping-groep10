@@ -84,7 +84,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $csrfToken = Auth::getCsrfToken();
 
 $pageTitle = 'Klant registreren';
-$navItems = ['login.php' => 'Inloggen', 'signup.php' => 'Registreren'];
 $activePage = 'signup.php';
 $pageClass = 'page--narrow';
 

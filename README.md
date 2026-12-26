@@ -62,11 +62,11 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 
 ## Opmaak (CSS)
 
-Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. De hoofdkleuren zijn donkerblauw (`--color-navy`, header en titelbalk) en donkerpaars (`--color-purple`, knoppen en links). Het lettertype Figtree staat in `fonts/`, de tekening op de startpagina in `images/`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
+Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. Donkerblauw (`--color-navy`) is de hoofdkleur, donkerpaars (`--color-purple`) geeft diepte en goud (`--color-gold`) is enkel voor pechhulp vragen, waarschuwingen en meldingen. Gebruik goud nooit als tekstkleur op wit. Het lettertype Manrope staat in `fonts/`, de foto's en iconen in `images/`. De foto's hebben een CC BY-licentie: laat de naamsvermelding in de footer staan. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
 
 Elke pagina gebruikt de gedeelde bestanden in `includes/`:
 
-- `header.php`: de head met de link naar `style.css`, de navigatie en de knop Uitloggen
+- `header.php`: de head met de link naar `style.css` en de navigatie. Zonder `$showLogout` toont hij de links voor bezoekers uit `public-nav.php`, met `$showLogout` de links uit `$navItems` en de knop Uitloggen
 - `alert.php`: toont `$error` als foutmelding
 - `footer.php`: sluit de pagina af
 
@@ -86,9 +86,11 @@ Op een gsm staat de navigatie van een ingelogde gebruiker onderaan het scherm. H
 
 De pagina eindigt met `<?php require dirname(__DIR__) . '/includes/footer.php'; ?>`.
 
+Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de loginpagina). Pas het daar aan zodra het oproepformulier bestaat.
+
 | Onderdeel | Klassen |
 |---|---|
-| Knop | `btn`, `btn btn--secondary` |
+| Knop | `btn`, `btn btn--secondary`, `btn btn--urgent` (enkel voor pechhulp vragen) |
 | Formulier | `form` op het `<form>`, met een `<label>` per veld |
 | Kaart | `card`, in een lijst `card-list` |
 | Tabel | `<div class="table-wrap" tabindex="0">` rond `<table class="table">` |

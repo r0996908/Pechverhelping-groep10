@@ -5,9 +5,11 @@
  *
  * $pageTitle  titel in het browsertabblad
  * $basePath   pad naar de hoofdmap: '' in de hoofdmap, '../' in admin/, customer/ en mechanic/
- * $navItems   links in de navigatie: [bestand vanaf de hoofdmap => tekst]
+ * $navItems   links in de navigatie: [bestand vanaf de hoofdmap => tekst].
+ *             Zonder $showLogout toont de header de navigatie voor bezoekers.
  * $activePage bestand van de huidige pagina, vanaf de hoofdmap
  * $showLogout true toont de knop Uitloggen (de pagina moet dan $csrfToken hebben)
+ * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: inloggen)
  * $pageClass  extra klasse voor <main>, bv. 'page--narrow' voor formulieren
  */
 
@@ -17,6 +19,7 @@ $navItems = $navItems ?? [];
 $activePage = $activePage ?? '';
 $showLogout = $showLogout ?? false;
 $pageClass = $pageClass ?? '';
+$assistanceUrl = $assistanceUrl ?? $basePath . 'login.php';
 $hasAppNav = $showLogout && $navItems !== [];
 ?>
 <!DOCTYPE html>
@@ -26,34 +29,51 @@ $hasAppNav = $showLogout && $navItems !== [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $basePath ?>css/style.css">
-    <meta name="theme-color" content="#12173f">
+    <script src="<?= $basePath ?>js/menu.js" defer></script>
+    <meta name="theme-color" content="#ffffff">
 </head>
-<body class="<?= $hasAppNav ? 'has-app-nav' : '' ?>">
+<body<?= $hasAppNav ? ' class="has-app-nav"' : '' ?>>
+    <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="site-header__brand" href="<?= $basePath ?>index.php">Pechverhelping</a>
+            <a class="site-header__brand" href="<?= $basePath ?>index.php">
+                <svg class="icon" aria-hidden="true"><use href="<?= $basePath ?>images/icons.svg#logo"></use></svg>
+                Pechverhelping
+            </a>
 
-            <nav class="site-nav <?= $hasAppNav ? 'site-nav--app' : '' ?>" aria-label="Hoofdnavigatie">
-                <?php foreach ($navItems as $file => $label): ?>
-                    <a
-                        class="site-nav__link"
-                        href="<?= $basePath . $file ?>"
-                        <?= $file === $activePage ? 'aria-current="page"' : '' ?>
-                    ><?= htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a>
-                <?php endforeach; ?>
+            <?php if ($showLogout): ?>
+                <nav class="site-nav <?= $hasAppNav ? 'site-nav--app' : '' ?>" aria-label="Hoofdnavigatie">
+                    <?php foreach ($navItems as $file => $label): ?>
+                        <a
+                            class="site-nav__link"
+                            href="<?= $basePath . $file ?>"
+                            <?= $file === $activePage ? 'aria-current="page"' : '' ?>
+                        ><?= htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a>
+                    <?php endforeach; ?>
 
-                <?php if ($showLogout): ?>
                     <form class="site-nav__logout" method="post" action="<?= $basePath ?>logout.php">
                         <input
                             type="hidden"
                             name="csrf_token"
                             value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
                         >
-                        <button class="btn btn--on-dark" type="submit">Uitloggen</button>
+                        <button class="btn btn--text" type="submit">Uitloggen</button>
                     </form>
-                <?php endif; ?>
-            </nav>
+                </nav>
+            <?php else: ?>
+                <nav class="site-nav site-nav--desktop" aria-label="Hoofdnavigatie">
+                    <?php require __DIR__ . '/public-nav.php'; ?>
+                </nav>
+
+                <details class="site-menu">
+                    <summary>Menu</summary>
+                    <nav class="site-nav" aria-label="Menu">
+                        <?php require __DIR__ . '/public-nav.php'; ?>
+                    </nav>
+                </details>
+            <?php endif; ?>
         </div>
     </header>
 
-    <main class="page <?= $pageClass ?>">
+    <main id="inhoud" class="page <?= $pageClass ?>">

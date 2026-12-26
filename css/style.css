@@ -1,54 +1,45 @@
 /* ==========================================================================
    Pechverhelping - het enige stylesheet van de app.
-   Volgorde: variabelen, basis, lay-out, componenten, grotere schermen.
-   Mobile-first: de basisregels zijn voor een gsm (vanaf 360 px).
+   Volgorde: variabelen, basis, header en footer, componenten, startpagina,
+   grotere schermen. Mobile-first: de basisregels zijn voor een gsm (360 px).
    ========================================================================== */
 
 @font-face {
-    font-family: "Figtree";
-    src: url("../fonts/figtree.woff2") format("woff2");
-    font-weight: 300 900;
+    font-family: "Manrope";
+    src: url("../fonts/manrope.woff2") format("woff2");
+    font-weight: 200 800;
     font-display: swap;
 }
 
 :root {
-    /* Kleuren: donkerblauw draagt de pagina, donkerpaars is voor acties */
-    --color-navy: #12173f;
-    --color-purple: #4a1d8f;
-    --color-purple-dark: #371470;
-    --color-lavender: #cbbcff; /* accent op donkerblauw */
-    --color-on-dark: #ffffff;
-    --color-on-dark-muted: #d3d6ec;
-    --color-bg: #ffffff;
-    --color-surface: #ffffff;
-    --color-tint: #f2f1fa;
-    --color-text: #171b38;
-    --color-text-muted: #565b78;
-    --color-border: #dcdbea;
-    --color-border-input: #7c809c;
-    --color-link: #4a1d8f;
-    --color-focus: #4a1d8f;
+    /* Kleuren */
+    --color-navy: #14233c;    /* hoofdkleur: knoppen, titels, noodgeval */
+    --color-purple: #302440;  /* tweede kleur: diepte, dekking */
+    --color-grey: #f3f4f6;    /* achtergrond van secties */
+    --color-white: #ffffff;   /* achtergrond van de pagina */
+    --color-gold: #c99a32;    /* enkel voor pechhulp vragen, waarschuwingen en meldingen */
+    --color-charcoal: #24262d; /* tekst */
 
-    /* Meldingen en statussen: tekst op achtergrond, telkens minstens 4,5:1 */
-    --color-error: #96141f;
-    --color-error-bg: #fdeced;
-    --color-success: #14593a;
-    --color-success-bg: #e4f4ea;
-    --color-warning: #6b4700;
-    --color-warning-bg: #fff2cc;
-    --color-info: #0b4a83;
-    --color-info-bg: #e5f0fa;
-    --color-neutral: #454c53;
-    --color-neutral-bg: #e8eae7;
+    /* Afgeleide tinten. Goud nooit als tekstkleur op wit: te weinig contrast. */
+    --color-gold-dark: #b98a24;
+    --color-gold-tint: #f8f0de;
+    --color-navy-light: #20365a;
+    --color-text-muted: #565a66;
+    --color-on-dark-muted: #d2d6de;
+    --color-border: #d9dce2;
+    --color-border-dark: #4a4060;
+    --color-border-input: #767b88;
 
     /* Typografie */
-    --font-base: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-base: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --font-size-small: 0.875rem;
     --font-size-base: 1rem;
-    --font-size-h2: 1.25rem;
+    --font-size-lead: 1.125rem;
+    --font-size-h3: 1.125rem;
+    --font-size-h2: 1.75rem;
     --font-size-h1: 2rem;
-    --font-size-hero: 2.75rem;
-    --line-height: 1.5;
+    --font-size-hero: 2.375rem;
+    --line-height: 1.6;
 
     /* Afstanden */
     --space-1: 0.25rem;
@@ -57,12 +48,14 @@
     --space-4: 1rem;
     --space-5: 1.5rem;
     --space-6: 2.5rem;
+    --space-7: 4rem;
 
     /* Vormen en maten */
-    --radius: 12px;
+    --radius: 4px;
     --tap-size: 3rem; /* 48 px: groot genoeg om aan te tikken */
-    --width-page: 64rem;
+    --width-page: 72rem;
     --width-form: 28rem;
+    --gutter: max(1.25rem, calc((100vw - var(--width-page)) / 2));
 }
 
 /* Basis ------------------------------------------------------------------ */
@@ -74,8 +67,8 @@
 }
 
 html {
-    /* Houdt een veld met focus vrij van de vaste navigatie onderaan */
-    scroll-padding-bottom: 6rem;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -83,8 +76,8 @@ body {
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
-    background: var(--color-bg);
-    color: var(--color-text);
+    background: var(--color-white);
+    color: var(--color-charcoal);
     font-family: var(--font-base);
     font-size: var(--font-size-base);
     line-height: var(--line-height);
@@ -92,209 +85,199 @@ body {
 }
 
 h1,
-h2 {
-    margin: 0 0 var(--space-3);
-    line-height: 1.15;
+h2,
+h3 {
+    margin: 0 0 var(--space-4);
+    color: var(--color-navy);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
 h1 {
     font-size: var(--font-size-h1);
-    font-weight: 800;
-    letter-spacing: -0.02em;
 }
 
 h2 {
     font-size: var(--font-size-h2);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+    letter-spacing: -0.01em;
 }
 
 p {
     margin: 0 0 var(--space-4);
 }
 
+img {
+    display: block;
+    max-width: 100%;
+}
+
 a {
-    color: var(--color-link);
+    color: var(--color-navy);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
 }
 
-/* Lay-out: header, inhoud, footer ---------------------------------------- */
+.on-dark :focus-visible {
+    outline-color: var(--color-white);
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: var(--space-4);
+    z-index: 3;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-navy);
+    color: var(--color-white);
+    transform: translateY(-110%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.icon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+}
+
+/* Header en navigatie ---------------------------------------------------- */
 
 .site-header {
-    background: var(--color-navy);
-    color: var(--color-on-dark);
-}
-
-.site-header :focus-visible {
-    outline-color: var(--color-lavender);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-white);
 }
 
 .site-header__inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0 var(--space-4);
-    max-width: var(--width-page);
-    margin: 0 auto;
-    padding: var(--space-2) var(--space-4);
+    gap: var(--space-4);
+    min-height: 4rem;
+    padding: 0 var(--gutter);
 }
 
 .site-header__brand {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-height: var(--tap-size);
-    color: var(--color-on-dark);
-    font-size: var(--font-size-h2);
+    color: var(--color-navy);
+    font-size: var(--font-size-lead);
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     text-decoration: none;
+}
+
+.site-header__brand .icon {
+    width: 1.75rem;
+    height: 1.75rem;
 }
 
 .site-nav {
     display: flex;
     align-items: center;
-    gap: 0 var(--space-4);
+    gap: var(--space-5);
 }
 
 .site-nav__link {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-size);
-    border-bottom: 3px solid transparent;
-    color: var(--color-on-dark);
-    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    color: var(--color-charcoal);
+    font-weight: 600;
     text-decoration: none;
 }
 
 .site-nav__link:hover,
 .site-nav__link[aria-current="page"] {
-    border-bottom-color: var(--color-lavender);
+    border-bottom-color: var(--color-navy);
 }
 
 .site-nav__logout {
     margin: 0;
 }
 
-.page {
-    flex: 1;
-    width: 100%;
-    max-width: var(--width-page);
-    margin: 0 auto;
-    padding: 0 var(--space-4) var(--space-6);
-}
-
-.page--narrow {
-    max-width: calc(var(--width-form) + 2 * var(--space-4));
-}
-
-/* De paginatitel staat in een donkerblauwe band over de volle breedte:
-   de schaduw kleurt de zijkanten, clip-path houdt boven en onder recht. */
-.page > h1 {
-    margin-bottom: var(--space-5);
-    padding: var(--space-4) 0 var(--space-5);
-    background: var(--color-navy);
-    box-shadow: 0 0 0 100vmax var(--color-navy);
-    clip-path: inset(0 -100vmax);
-    color: var(--color-on-dark);
-}
-
-/* Startpagina */
-.hero {
-    padding: var(--space-5) 0 15rem;
-    background: var(--color-navy) url("../images/tow-truck.svg") no-repeat center bottom 1.5rem / min(100%, 20rem);
-    box-shadow: 0 0 0 100vmax var(--color-navy);
-    clip-path: inset(0 -100vmax);
-    color: var(--color-on-dark-muted);
-    font-size: 1.125rem;
-}
-
-.hero h1 {
-    color: var(--color-on-dark);
-    font-size: var(--font-size-hero);
-    line-height: 1.05;
-}
-
-.hero p {
-    max-width: 32rem;
-    margin-bottom: var(--space-5);
-}
-
-.hero :focus-visible {
-    outline-color: var(--color-lavender);
-}
-
-.steps {
-    display: grid;
-    gap: var(--space-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-}
-
-.steps li {
-    padding-left: 3.5rem;
-    position: relative;
-    counter-increment: step;
-}
-
-.steps li::before {
-    content: counter(step);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2.5rem;
-    border-radius: 50%;
-    background: var(--color-purple);
-    color: var(--color-on-dark);
+/* Menu op een gsm voor bezoekers: <details>, werkt zonder JavaScript */
+.site-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius);
+    color: var(--color-navy);
     font-weight: 700;
-    line-height: 2.5rem;
-    text-align: center;
+    list-style: none;
+    cursor: pointer;
 }
 
-.steps strong {
-    display: block;
-    font-size: 1.125rem;
+.site-menu > summary::-webkit-details-marker {
+    display: none;
 }
 
-.section {
-    padding-top: var(--space-6);
+.site-menu .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-3) var(--gutter) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-white);
 }
 
-.section h2 {
-    margin-bottom: var(--space-5);
-    font-size: 1.5rem;
+.site-menu .site-nav__link {
+    min-height: 3.5rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-lead);
 }
 
-.site-footer {
-    padding: var(--space-4);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
-    text-align: center;
+.site-menu .btn {
+    margin-top: var(--space-4);
 }
 
-.site-footer p {
-    margin: 0;
+.site-nav--desktop {
+    display: none;
 }
 
-/* Op een gsm staat de navigatie van een ingelogde gebruiker onderaan,
-   binnen bereik van de duim. */
+/* Ingelogd op een gsm: navigatie onderaan, binnen bereik van de duim */
 @media (max-width: 47.99rem) {
+    .has-app-nav {
+        padding-bottom: 4rem;
+    }
+
     .site-nav--app {
         position: fixed;
         right: 0;
         bottom: 0;
         left: 0;
-        z-index: 1;
         justify-content: space-around;
         gap: var(--space-2);
         padding: var(--space-1) var(--space-3);
-        background: var(--color-navy);
+        border-top: 1px solid var(--color-border);
+        background: var(--color-white);
     }
 
     .site-nav--app .site-nav__link,
@@ -302,87 +285,138 @@ a {
         font-size: var(--font-size-small);
         text-align: center;
     }
-
-    .has-app-nav .site-footer {
-        padding-bottom: 5rem;
-    }
 }
 
-/* Buttons ---------------------------------------------------------------- */
+/* Pagina en footer ------------------------------------------------------- */
+
+.page {
+    flex: 1;
+    width: 100%;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+}
+
+.page > h1 {
+    margin-bottom: var(--space-5);
+}
+
+.page--home {
+    padding: 0;
+}
+
+.page--narrow {
+    position: relative;
+}
+
+.page--narrow > * {
+    max-width: var(--width-form);
+}
+
+.site-footer {
+    padding: var(--space-5) var(--gutter);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+}
+
+/* Knoppen ---------------------------------------------------------------- */
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: var(--tap-size);
-    padding: var(--space-2) var(--space-4);
-    border: 2px solid var(--color-purple);
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--color-navy);
     border-radius: var(--radius);
-    background: var(--color-purple);
-    color: var(--color-on-dark);
+    background: var(--color-navy);
+    color: var(--color-white);
     font: inherit;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.3;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
 }
 
 .btn:hover {
-    border-color: var(--color-purple-dark);
-    background: var(--color-purple-dark);
+    border-color: var(--color-navy-light);
+    background: var(--color-navy-light);
 }
 
 .btn:disabled {
-    border-color: var(--color-neutral-bg);
-    background: var(--color-neutral-bg);
-    color: var(--color-neutral);
+    border-color: var(--color-border);
+    background: var(--color-grey);
+    color: var(--color-text-muted);
     cursor: not-allowed;
 }
 
+/* Enkel voor pechhulp vragen */
+.btn--urgent {
+    min-height: 3.5rem;
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-size: var(--font-size-lead);
+}
+
+.btn--urgent:hover {
+    border-color: var(--color-gold-dark);
+    background: var(--color-gold-dark);
+}
+
 .btn--secondary {
-    border-color: var(--color-purple);
-    background: var(--color-surface);
-    color: var(--color-purple);
+    background: transparent;
+    color: var(--color-navy);
 }
 
 .btn--secondary:hover {
-    border-color: var(--color-purple-dark);
-    background: var(--color-tint);
+    background: var(--color-grey);
 }
 
-/* Knoppen in de donkerblauwe hero */
-.hero .btn {
-    border-color: var(--color-on-dark);
-    background: var(--color-on-dark);
+.on-dark .btn--secondary {
+    border-color: var(--color-white);
+    color: var(--color-white);
+}
+
+.on-dark .btn--secondary:hover {
+    background: var(--color-white);
     color: var(--color-navy);
 }
 
-.hero .btn:hover {
-    border-color: var(--color-lavender);
-    background: var(--color-lavender);
-}
-
-.hero .btn--secondary {
-    background: var(--color-navy);
-    color: var(--color-on-dark);
-}
-
-.hero .btn--secondary:hover {
-    color: var(--color-navy);
-}
-
-.btn--on-dark {
+/* Knop die eruitziet als een link in de navigatie */
+.btn--text {
     padding-right: 0;
     padding-left: 0;
-    border-width: 0 0 3px;
+    border-width: 0 0 2px;
     border-color: transparent;
     border-radius: 0;
     background: transparent;
-    color: var(--color-on-dark);
+    color: var(--color-charcoal);
+    font-weight: 600;
 }
 
-.btn--on-dark:hover {
-    border-color: var(--color-lavender);
+.btn--text:hover {
+    border-color: var(--color-navy);
     background: transparent;
 }
 
@@ -401,8 +435,8 @@ a {
 }
 
 .form label {
-    margin-bottom: var(--space-1);
-    font-weight: 600;
+    margin-bottom: var(--space-2);
+    font-weight: 700;
 }
 
 .form input,
@@ -410,26 +444,26 @@ a {
 .form textarea {
     width: 100%;
     min-height: var(--tap-size);
-    margin-bottom: var(--space-4);
+    margin-bottom: 1.25rem;
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius);
-    background: var(--color-surface);
-    color: var(--color-text);
+    background: var(--color-white);
+    color: var(--color-charcoal);
     font: inherit; /* 16 px: zo zoomt een iPhone niet in bij het invullen */
 }
 
 .form input[type="checkbox"],
 .form input[type="radio"] {
-    width: 1.25rem;
-    min-height: 1.25rem;
+    width: 1.5rem;
+    min-height: 1.5rem;
     padding: 0;
 }
 
 .form input:focus-visible,
 .form select:focus-visible,
 .form textarea:focus-visible {
-    border-color: var(--color-focus);
+    border-color: var(--color-navy);
     outline-offset: 0;
 }
 
@@ -440,9 +474,8 @@ a {
 /* Kaarten ---------------------------------------------------------------- */
 
 .card {
-    padding: 1.25rem;
-    border-radius: var(--radius);
-    background: var(--color-tint);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-border);
 }
 
 .card > :last-child {
@@ -451,7 +484,7 @@ a {
 
 .card-list {
     display: grid;
-    gap: var(--space-4);
+    gap: 0 var(--space-6);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -463,22 +496,23 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
 }
 
 .card__title {
     display: block;
-    margin-bottom: var(--space-3);
-    font-size: var(--font-size-h2);
+    margin-bottom: var(--space-2);
+    color: var(--color-navy);
+    font-size: 1.25rem;
 }
 
 /* Nummerplaat */
 .plate {
     display: inline-block;
     padding: 0 var(--space-2);
-    border: 2px solid var(--color-navy);
-    border-radius: 6px;
-    background: var(--color-surface);
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius);
+    background: var(--color-white);
     color: var(--color-navy);
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -489,9 +523,7 @@ a {
 
 .table-wrap {
     margin-bottom: var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
+    border-top: 2px solid var(--color-navy);
     overflow-x: auto;
 }
 
@@ -502,119 +534,452 @@ a {
 
 .table th,
 .table td {
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-5) var(--space-3) 0;
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     white-space: nowrap;
 }
 
 .table th {
-    background: var(--color-tint);
+    color: var(--color-navy);
     font-size: var(--font-size-small);
-}
-
-.table tbody tr:last-child td {
-    border-bottom: 0;
 }
 
 /* Meldingen -------------------------------------------------------------- */
 
 .alert {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
     padding: var(--space-3) var(--space-4);
-    border: 1px solid currentColor;
-    border-radius: var(--radius);
+    border-left: 4px solid;
+    font-weight: 600;
 }
 
 .alert--error {
-    background: var(--color-error-bg);
-    color: var(--color-error);
+    border-color: var(--color-gold);
+    background: var(--color-gold-tint);
 }
 
 .alert--success {
-    background: var(--color-success-bg);
-    color: var(--color-success);
+    border-color: var(--color-navy);
+    background: var(--color-grey);
 }
 
 /* Statusbadges ----------------------------------------------------------- */
 
 .badge {
     display: inline-block;
-    padding: var(--space-1) var(--space-3);
-    border-radius: 999px;
-    background: var(--color-neutral-bg);
-    color: var(--color-neutral);
+    padding: 0.125rem var(--space-2);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-text-muted);
     font-size: var(--font-size-small);
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 /* Oproepen: open, accepted, en_route, arrived, completed, cancelled
-   Lidmaatschappen: pending, active, expired, cancelled */
+   Lidmaatschappen: pending, active, expired, cancelled
+   Goud vraagt aandacht, donkerblauw is bezig, paars is in orde. */
 .badge--open,
 .badge--pending {
-    background: var(--color-warning-bg);
-    color: var(--color-warning);
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-navy);
 }
 
 .badge--accepted,
 .badge--en_route {
-    background: var(--color-info-bg);
-    color: var(--color-info);
+    border-color: var(--color-navy);
+    color: var(--color-navy);
 }
 
 .badge--arrived {
-    background: var(--color-info);
-    color: var(--color-surface);
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: var(--color-white);
 }
 
 .badge--completed,
 .badge--active {
-    background: var(--color-success-bg);
-    color: var(--color-success);
+    border-color: var(--color-purple);
+    background: var(--color-purple);
+    color: var(--color-white);
 }
 
-.badge--cancelled {
-    background: var(--color-error-bg);
-    color: var(--color-error);
+/* Startpagina ------------------------------------------------------------ */
+
+.on-dark {
+    color: var(--color-on-dark-muted);
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark strong,
+.on-dark a:not(.btn) {
+    color: var(--color-white);
+}
+
+.hero {
+    background: var(--color-navy);
+}
+
+.hero__text {
+    padding: var(--space-6) var(--gutter);
+    font-size: var(--font-size-lead);
+}
+
+.hero h1 {
+    font-size: var(--font-size-hero);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.hero p {
+    max-width: 30rem;
+    margin-bottom: var(--space-5);
+}
+
+.hero__photo {
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+    object-position: 55% 85%;
+}
+
+.section {
+    padding: var(--space-7) var(--gutter);
+}
+
+.section--grey {
+    background: var(--color-grey);
+}
+
+.section--purple {
+    background: var(--color-purple);
+}
+
+.section--navy {
+    background: var(--color-navy);
+}
+
+.section__intro {
+    max-width: 34rem;
+}
+
+.situations {
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+}
+
+.situations a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--space-4);
+    align-items: center;
+    height: 100%;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.situations .icon {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-navy);
+}
+
+.situations strong {
+    color: var(--color-navy);
+    font-size: var(--font-size-lead);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.situations a:hover strong {
+    text-decoration-thickness: 2px;
+}
+
+.steps {
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-border-input);
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    color: var(--color-navy);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.steps h3,
+.steps p {
+    margin-bottom: var(--space-1);
+}
+
+.steps__photo {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-6);
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.prices {
+    margin: var(--space-6) 0 0;
+}
+
+.prices div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-5);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--color-border-dark);
+}
+
+.prices dt {
+    color: var(--color-white);
+    font-size: var(--font-size-lead);
+    font-weight: 700;
+}
+
+.prices dd {
+    margin: 0;
+}
+
+.prices strong {
+    margin-right: var(--space-1);
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.faq details {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.faq details:first-of-type {
+    border-top: 1px solid var(--color-border);
+}
+
+.faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4rem;
+    padding: var(--space-3) 0;
+    color: var(--color-navy);
+    font-size: var(--font-size-lead);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.faq details[open] summary::after {
+    content: "\2212";
+}
+
+.faq details p {
+    max-width: 38rem;
+    padding-bottom: var(--space-3);
+}
+
+.emergency__call {
+    display: block;
+    width: fit-content;
+    margin-bottom: var(--space-3);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.emergency ul {
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.emergency li {
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-navy-light);
 }
 
 /* Grotere schermen ------------------------------------------------------- */
 
 @media (min-width: 48rem) {
     :root {
-        --font-size-h1: 2.75rem;
-        --font-size-hero: 4.5rem;
+        --font-size-h1: 2.5rem;
+        --font-size-h2: 2.25rem;
+        --font-size-hero: 3.5rem;
+        --space-7: 6rem;
     }
 
-    .page > h1 {
-        margin-bottom: var(--space-6);
-        padding: var(--space-5) 0 var(--space-6);
+    .page {
+        padding-top: var(--space-7);
     }
 
-    .hero {
-        padding: 6rem 0;
-        background-position: right center;
-        background-size: 50%;
-    }
-
-    .hero h1 {
-        max-width: 9ch;
-    }
-
-    .hero p {
-        max-width: 26rem;
-    }
-
-    .site-nav {
-        gap: 0 var(--space-5);
-    }
-
-    .steps {
-        grid-template-columns: repeat(3, 1fr);
+    .page--home {
+        padding: 0;
     }
 
     .card-list {
-        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+        min-height: 36rem;
+    }
+
+    .hero__text {
+        align-self: center;
+        padding-right: var(--space-6);
+    }
+
+    .hero__photo {
+        position: relative;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .situations {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .situations li + li {
+        border-left: 1px solid var(--color-border);
+    }
+
+    .situations a {
+        display: block;
+        padding: var(--space-5) var(--space-4);
+        border-bottom: 0;
+    }
+
+    .situations li:first-child a {
+        padding-left: 0;
+    }
+
+    .situations a:hover {
+        background: var(--color-grey);
+    }
+
+    .situations .icon {
+        display: block;
+        margin-bottom: var(--space-5);
+    }
+
+    .situations strong {
+        display: block;
+        margin-bottom: var(--space-1);
+    }
+
+    .split {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: var(--space-7);
+        align-items: start;
+    }
+
+    .split--reverse {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .steps__photo {
+        margin-bottom: 0;
+        aspect-ratio: 1;
+        object-position: 40% 50%;
+    }
+
+    .prices,
+    .steps {
+        margin-top: 0;
+    }
+
+    .site-footer__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: var(--space-6);
+    }
+
+    .site-footer__inner > p {
+        max-width: 26rem;
+        padding-top: 0.6rem;
+        text-align: right;
+    }
+}
+
+@media (min-width: 64rem) {
+    .site-header__inner {
+        min-height: 5rem;
+    }
+
+    .site-menu {
+        display: none;
+    }
+
+    .site-nav--desktop {
+        display: flex;
+        gap: var(--space-6);
+    }
+
+    .site-nav .btn--urgent {
+        min-height: var(--tap-size);
+        font-size: var(--font-size-base);
+    }
+
+    /* Foto naast het formulier */
+    .page--narrow::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 46%;
+        max-width: none;
+        background: var(--color-navy) url("../images/road-rain.jpg") 55% 80% / cover;
+    }
+}
+
+/* Vloeiend scrollen, behalve voor wie minder beweging wil */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
     }
 }

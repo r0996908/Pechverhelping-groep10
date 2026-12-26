@@ -36,14 +36,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $csrfToken = Auth::getCsrfToken();
 
 $pageTitle = 'Inloggen';
-$navItems = ['login.php' => 'Inloggen', 'signup.php' => 'Registreren'];
 $activePage = 'login.php';
 $pageClass = 'page--narrow';
 
 require __DIR__ . '/includes/header.php';
 ?>
         <h1>Inloggen</h1>
-        <p>Snel geholpen bij pech – live via GitHub Actions 🚀 (Versie 1.1)</p>
+        <p>Log in om pechhulp te vragen of je lidmaatschap te bekijken.</p>
 
         <?php require __DIR__ . '/includes/alert.php'; ?>
 
