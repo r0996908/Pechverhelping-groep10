@@ -82,23 +82,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $csrfToken = Auth::getCsrfToken();
+
+$pageTitle = 'Klant registreren';
+$navItems = ['login.php' => 'Inloggen', 'signup.php' => 'Registreren'];
+$activePage = 'signup.php';
+$pageClass = 'page--narrow';
+
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klant registreren</title>
-</head>
-<body>
-    <main>
         <h1>Klant worden</h1>
 
-        <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <?php require __DIR__ . '/includes/alert.php'; ?>
 
-        <form method="post" action="signup.php">
+        <form class="form" method="post" action="signup.php">
             <input
                 type="hidden"
                 name="csrf_token"
@@ -133,10 +129,9 @@ $csrfToken = Auth::getCsrfToken();
                 required
             >
 
-            <button type="submit">Account aanmaken</button>
+            <button class="btn" type="submit">Account aanmaken</button>
         </form>
 
         <p>Heb je al een account? <a href="login.php">Log in</a>.</p>
-    </main>
-</body>
-</html>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

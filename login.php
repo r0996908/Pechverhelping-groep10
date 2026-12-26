@@ -34,24 +34,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $csrfToken = Auth::getCsrfToken();
+
+$pageTitle = 'Inloggen';
+$navItems = ['login.php' => 'Inloggen', 'signup.php' => 'Registreren'];
+$activePage = 'login.php';
+$pageClass = 'page--narrow';
+
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inloggen</title>
-</head>
-<body>
-    <main>
         <h1>Inloggen</h1>
         <p>Snel geholpen bij pech – live via GitHub Actions 🚀 (Versie 1.1)</p>
 
-        <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <?php require __DIR__ . '/includes/alert.php'; ?>
 
-        <form method="post" action="login.php">
+        <form class="form" method="post" action="login.php">
             <input
                 type="hidden"
                 name="csrf_token"
@@ -64,10 +60,9 @@ $csrfToken = Auth::getCsrfToken();
             <label for="password">Wachtwoord</label>
             <input id="password" name="password" type="password" autocomplete="current-password" required>
 
-            <button type="submit">Inloggen</button>
+            <button class="btn" type="submit">Inloggen</button>
         </form>
 
         <p>Wil je klant worden? <a href="signup.php">Registreer je hier</a>.</p>
-    </main>
-</body>
-</html>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>
