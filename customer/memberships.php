@@ -26,39 +26,39 @@ try {
 }
 
 $csrfToken = Auth::getCsrfToken();
+
+$pageTitle = 'Mijn lidmaatschappen';
+$basePath = '../';
+$navItems = ['customer/index.php' => 'Overzicht', 'customer/memberships.php' => 'Mijn lidmaatschappen'];
+$activePage = 'customer/memberships.php';
+$showLogout = true;
+
+require dirname(__DIR__) . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mijn lidmaatschappen</title>
-</head>
-<body>
-    <main>
         <h1>Mijn lidmaatschappen</h1>
         <p><a href="index.php">Terug naar het klantenpaneel</a></p>
 
         <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+            <?php require dirname(__DIR__) . '/includes/alert.php'; ?>
         <?php elseif ($memberships === []): ?>
             <p>Je hebt nog geen lidmaatschap.</p>
         <?php else: ?>
-            <ul>
+            <ul class="card-list">
                 <?php foreach ($memberships as $membership): ?>
                     <?php
                     $usedCalls = Membership::usedCalls((int) $membership['id']);
                     $freeCalls = (int) $membership['free_calls'];
                     $status = (string) $membership['status'];
                     ?>
-                    <li>
-                        <strong>
-                            <?= htmlspecialchars((string) $membership['license_plate'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-                            -
+                    <li class="card">
+                        <div class="card__header">
+                            <span class="plate"><?= htmlspecialchars((string) $membership['license_plate'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+                            <span class="badge badge--<?= htmlspecialchars($status, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"><?= htmlspecialchars($status, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+                        </div>
+                        <strong class="card__title">
                             <?= htmlspecialchars((string) $membership['brand'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                             <?= htmlspecialchars((string) $membership['model'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-                        </strong><br>
-                        Status: <?= htmlspecialchars($status, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?><br>
+                        </strong>
                         Einddatum: <?= htmlspecialchars((string) $membership['end_date'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?><br>
                         <?= $usedCalls ?> van <?= $freeCalls ?> oproepen gebruikt
                     </li>
@@ -66,14 +66,4 @@ $csrfToken = Auth::getCsrfToken();
             </ul>
         <?php endif; ?>
 
-        <form method="post" action="../logout.php">
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
-            >
-            <button type="submit">Uitloggen</button>
-        </form>
-    </main>
-</body>
-</html>
+<?php require dirname(__DIR__) . '/includes/footer.php'; ?>
