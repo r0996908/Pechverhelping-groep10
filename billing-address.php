@@ -60,24 +60,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $csrfToken = Auth::getCsrfToken();
+
+$pageTitle = 'Facturatieadres';
+$showLogout = true;
+$pageClass = 'page--narrow page--billing';
+
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Facturatieadres</title>
-</head>
-<body>
-    <main>
         <h1>Facturatieadres</h1>
         <p>Vul je facturatieadres in om je klantaccount af te ronden.</p>
 
-        <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <?php require __DIR__ . '/includes/alert.php'; ?>
 
-        <form method="post" action="billing-address.php">
+        <form class="form" method="post" action="billing-address.php">
             <input
                 type="hidden"
                 name="csrf_token"
@@ -87,11 +82,16 @@ $csrfToken = Auth::getCsrfToken();
             <label for="billing_street">Straat</label>
             <input id="billing_street" name="billing_street" autocomplete="address-line1" required>
 
-            <label for="billing_number">Huisnummer</label>
-            <input id="billing_number" name="billing_number" required>
-
-            <label for="billing_postal_code">Postcode</label>
-            <input id="billing_postal_code" name="billing_postal_code" autocomplete="postal-code" required>
+            <div class="form__row">
+                <div>
+                    <label for="billing_number">Huisnummer</label>
+                    <input id="billing_number" name="billing_number" required>
+                </div>
+                <div>
+                    <label for="billing_postal_code">Postcode</label>
+                    <input id="billing_postal_code" name="billing_postal_code" autocomplete="postal-code" required>
+                </div>
+            </div>
 
             <label for="billing_city">Plaats</label>
             <input id="billing_city" name="billing_city" autocomplete="address-level2" required>
@@ -99,8 +99,7 @@ $csrfToken = Auth::getCsrfToken();
             <label for="billing_country">Land</label>
             <input id="billing_country" name="billing_country" autocomplete="country-name" required>
 
-            <button type="submit">Facturatieadres opslaan</button>
+            <button class="btn btn--primary" type="submit">Facturatieadres opslaan</button>
         </form>
-    </main>
-</body>
-</html>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

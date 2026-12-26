@@ -82,23 +82,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $csrfToken = Auth::getCsrfToken();
+
+$pageTitle = 'Klant registreren';
+$activePage = 'signup.php';
+$pageClass = 'page--narrow page--signup';
+
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klant registreren</title>
-</head>
-<body>
-    <main>
         <h1>Klant worden</h1>
 
-        <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <?php require __DIR__ . '/includes/alert.php'; ?>
 
-        <form method="post" action="signup.php">
+        <form class="form" method="post" action="signup.php">
             <input
                 type="hidden"
                 name="csrf_token"
@@ -114,11 +109,16 @@ $csrfToken = Auth::getCsrfToken();
             <label for="password">Wachtwoord (minimaal 8 tekens)</label>
             <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
 
-            <label for="first_name">Voornaam</label>
-            <input id="first_name" name="first_name" autocomplete="given-name" required>
-
-            <label for="last_name">Achternaam</label>
-            <input id="last_name" name="last_name" autocomplete="family-name" required>
+            <div class="form__row">
+                <div>
+                    <label for="first_name">Voornaam</label>
+                    <input id="first_name" name="first_name" autocomplete="given-name" required>
+                </div>
+                <div>
+                    <label for="last_name">Achternaam</label>
+                    <input id="last_name" name="last_name" autocomplete="family-name" required>
+                </div>
+            </div>
 
             <label for="phone">Telefoonnummer</label>
             <input id="phone" name="phone" type="tel" autocomplete="tel" required>
@@ -133,10 +133,9 @@ $csrfToken = Auth::getCsrfToken();
                 required
             >
 
-            <button type="submit">Account aanmaken</button>
+            <button class="btn btn--primary" type="submit">Account aanmaken</button>
         </form>
 
         <p>Heb je al een account? <a href="login.php">Log in</a>.</p>
-    </main>
-</body>
-</html>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

@@ -12,26 +12,29 @@ if (!Customer::hasBillingAddress(Auth::getUserId())) {
 }
 
 $csrfToken = Auth::getCsrfToken();
+
+$pageTitle = 'Klant';
+$basePath = '../';
+$navItems = ['customer/index.php' => 'Overzicht', 'customer/memberships.php' => 'Mijn lidmaatschappen'];
+$activePage = 'customer/index.php';
+$showLogout = true;
+
+require dirname(__DIR__) . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klant</title>
-</head>
-<body>
-    <main>
-        <h1>Klantenpagina</h1>
-        <p><a href="memberships.php">Mijn lidmaatschappen</a></p>
-        <form method="post" action="../logout.php">
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
-            >
-            <button type="submit">Uitloggen</button>
-        </form>
-    </main>
-</body>
-</html>
+        <div class="page__head">
+            <h1>Klantenpagina</h1>
+            <p>Alles over je voertuigen en oproepen.</p>
+        </div>
+
+        <ul class="tiles">
+            <li>
+                <a class="tile" href="memberships.php">
+                    <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#battery"></use></svg>
+                    <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>
+                    <span class="tile__name">Mijn lidmaatschappen</span>
+                    <span class="tile__hint">Je voertuigen, einddatum en oproepen</span>
+                </a>
+            </li>
+        </ul>
+
+<?php require dirname(__DIR__) . '/includes/footer.php'; ?>

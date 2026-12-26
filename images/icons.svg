@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs><style>symbol{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+<symbol id="tyre" viewBox="0 0 32 32"><path d="M7.500 25.500A12 12 0 1 1 24.500 25.500z"/><circle cx="16" cy="16.500" r="5.500"/><path d="M16 11v3M21 15l-2.800.9M19.200 21l-1.700-2.400M12.800 21l1.700-2.400M11 15l2.800.9M3 29h26"/></symbol>
+<symbol id="battery" viewBox="0 0 32 32"><path d="M4 10h24v16H4zM8 10V6h4v4M20 10V6h4v4M8 18h5M19 18h5M21.500 15.500v5"/></symbol>
+<symbol id="engine" viewBox="0 0 32 32"><path d="M9 11h11l3 4h3v-2h3v11h-3v-2h-3l-3 4H11l-3-4H6V15h3zM12 7h7M15.500 7v4M3 14v9M3 18.500h3"/></symbol>
+<symbol id="key" viewBox="0 0 32 32"><circle cx="10" cy="22" r="6"/><path d="M14.300 17.700L27 5M22 10l4 4M18.500 13.500l2.500 2.500"/></symbol>
+<symbol id="tow" viewBox="0 0 32 32"><path d="M8 24H3v-5h15V9h6l5 7v8h-3M13 24h7M18 16h11M5 19L15 7M5 19v-4"/><circle cx="10.500" cy="24.500" r="2.500"/><circle cx="23.500" cy="24.500" r="2.500"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+</svg>

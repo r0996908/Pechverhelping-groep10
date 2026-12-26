@@ -59,3 +59,57 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 | `DB_PASS` | uit het GitHub-secret `DB_PASS` (staat niet in git) |
 
 `.htaccess` blokkeert alle bestanden die met een punt beginnen, dus die `.env` is niet via de browser op te vragen. Een lokale `.env` wordt nooit mee geüpload: de deploy maakt er zelf een.
+
+## Opmaak (CSS)
+
+Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. Elke kleur heeft een taak:
+
+| Variabele | Gebruik |
+|---|---|
+| `--color-carbon` | achtergrond van elke pagina, tekst op licht |
+| `--color-navy` | donkerblauwe kaarten, knoppen op een lichte kaart |
+| `--color-offwhite` | tekst op donker, lichte kaarten, invoervelden |
+| `--color-concrete` | tweede tekstkleur op donker, lijnen op licht |
+| `--color-graphite` | fijne randen op donker, tweede tekstkleur op licht |
+| `--color-amber` | hoofdknoppen, cijfers en waarschuwingen, nooit als tekst op een lichte achtergrond |
+
+Het ontwerp staat in [Figma](https://www.figma.com/design/gYNRKasZvNCLtjO09xqhwS), met een versie voor computer, tablet en gsm. De overgangen in de CSS zijn 768 px (tablet) en 1024 px (computer). Het lettertype Manrope staat in `fonts/`, de foto's en iconen in `images/`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
+
+Elke pagina gebruikt de gedeelde bestanden in `includes/`:
+
+- `header.php`: de head met de link naar `style.css` en de navigatie. Zonder `$showLogout` toont hij de links voor bezoekers uit `public-nav.php`, met `$showLogout` de links uit `$navItems` en de knop Uitloggen
+- `alert.php`: toont `$error` als foutmelding
+- `footer.php`: sluit de pagina af
+
+Een nieuwe pagina in `admin/`, `customer/` of `mechanic/` begint na de PHP-logica zo:
+
+```php
+$pageTitle = 'Mijn pagina';
+$basePath = '../'; // weglaten voor een pagina in de hoofdmap
+$navItems = ['customer/index.php' => 'Overzicht'];
+$activePage = 'customer/index.php';
+$showLogout = true; // heeft $csrfToken nodig
+
+require dirname(__DIR__) . '/includes/header.php';
+```
+
+Op een gsm staat de navigatie van een ingelogde gebruiker onderaan het scherm. Hou het daarom bij hooguit vier korte links.
+
+De pagina eindigt met `<?php require dirname(__DIR__) . '/includes/footer.php'; ?>`.
+
+Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de loginpagina). Pas het daar aan zodra het oproepformulier bestaat.
+
+| Onderdeel | Klassen |
+|---|---|
+| Titel van de pagina | `page__head` rond de `<h1>` en een korte zin |
+| Knop | `btn` (op een lichte kaart), `btn btn--primary` (hoofdknop, amber), `btn btn--outline` (navigatie) |
+| Formulier | `form` op het `<form>`, met een `<label>` per veld; `form__row` zet twee velden naast elkaar |
+| Lichte kaart | `card`, in een lijst `card-list`; `card__header`, `card__title` en `card__row` voor de inhoud |
+| Donkerblauwe kaart | `panel` |
+| Cijfer op een dashboard | `panel stat` met het cijfer in `<strong>`, samen in `stats` |
+| Tegel met link | `tile`, samen in `tiles` |
+| Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm |
+| Verloop van een oproep | `<ol class="timeline">`, met `is-done` of `aria-current="step"` op een `<li>` |
+| Melding | `alert alert--error`, `alert alert--success` |
+| Status | `badge badge--open`, met de statusnaam uit de database |
+| Nummerplaat | `plate` |
