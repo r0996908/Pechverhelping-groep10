@@ -1291,7 +1291,7 @@ a:hover {
         height: auto;
         /* onderaan extra donker, zodat de titel leesbaar blijft op de foto */
         background:
-            linear-gradient(transparent 35%, rgb(30 30 31 / 0.72) 62%),
+            linear-gradient(transparent 35%, rgb(30 30 31 / 0.5) 62%),
             linear-gradient(90deg, #1e1e1e, rgb(30 30 31 / 0.99) 22%, rgb(27 30 35 / 0.89) 39%, rgb(22 30 43 / 0.49) 53%, rgb(19 28 42 / 0.13) 65%, transparent 73%);
     }
 
