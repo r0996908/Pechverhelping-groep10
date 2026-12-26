@@ -37,7 +37,7 @@ $csrfToken = Auth::getCsrfToken();
 
 $pageTitle = 'Inloggen';
 $activePage = 'login.php';
-$pageClass = 'page--narrow';
+$pageClass = 'page--narrow page--login';
 
 require __DIR__ . '/includes/header.php';
 ?>
