@@ -32,7 +32,7 @@ $hasAppNav = $showLogout && $navItems !== [];
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $basePath ?>css/style.css">
     <script src="<?= $basePath ?>js/menu.js" defer></script>
-    <meta name="theme-color" content="#f5f4f0">
+    <meta name="theme-color" content="#fafafc">
 </head>
 <body class="<?= $hasAppNav ? 'has-app-nav' : '' ?><?= $hasHero ? 'has-hero' : '' ?>">
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>

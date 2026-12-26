@@ -13,23 +13,20 @@
 
 :root {
     /* Kleuren */
-    --color-navy: #18263b;      /* titels, knoppen, het ene donkere vlak */
-    --color-slate: #8996a8;     /* lijnen en details, nooit voor tekst op licht */
-    --color-ivory: #f5f4f0;     /* achtergrond van de pagina */
-    --color-white: #ffffff;     /* achtergrond van afwisselende secties */
-    --color-graphite: #292d33;  /* tekst */
-    --color-champagne: #b5a078; /* fijne accentlijnen, nooit voor tekst op licht */
-    --color-amber: #dba545;     /* enkel voor dringende hulp en waarschuwingen */
+    --color-navy: #0d192d;      /* tekst, titels, knoppen, donkerste vlak */
+    --color-purple: #302440;    /* tweede donkere vlak */
+    --color-violet: #51466b;    /* middentoon voor vlakken en details */
+    --color-mist: #e8e9ef;      /* zachte vlakken */
+    --color-white: #fafafc;     /* achtergrond van de pagina */
+    --color-gold: #d4ad60;      /* enkel dringende hulp en waarschuwingen, nooit voor tekst op licht */
 
     /* Afgeleide tinten */
-    --color-navy-light: #2a3c57;
-    --color-amber-dark: #cb9434;
-    --color-champagne-light: #dcd2bd;
-    --color-amber-tint: #f7ecd6;
-    --color-text-muted: #59616d;
-    --color-on-dark-muted: #cdd3dc;
-    --color-border: #dcdad3;
-    --color-border-input: #767e8a;
+    --color-gold-dark: #c29848;
+    --color-gold-tint: #f6eedc;
+    --color-text-muted: #565a6c;
+    --color-on-dark-muted: #d3d5e0;
+    --color-border: #d6d8e2;
+    --color-border-input: #75788b;
 
     /* Typografie */
     --font-base: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -79,8 +76,8 @@ body {
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
-    background: var(--color-ivory);
-    color: var(--color-graphite);
+    background: var(--color-white);
+    color: var(--color-navy);
     font-family: var(--font-base);
     font-size: var(--font-size-base);
     line-height: var(--line-height);
@@ -175,7 +172,7 @@ a:hover {
     top: 0;
     z-index: 2;
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-ivory);
+    background: var(--color-white);
 }
 
 .site-header__inner {
@@ -210,7 +207,7 @@ a:hover {
     min-height: var(--tap-size);
     border: solid transparent;
     border-width: 0 0 1px;
-    color: var(--color-graphite);
+    color: var(--color-navy);
     font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
@@ -266,7 +263,7 @@ a:hover {
     gap: 0;
     padding: var(--space-3) var(--gutter) var(--space-5);
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-ivory);
+    background: var(--color-white);
 }
 
 .site-menu .site-nav__link {
@@ -371,7 +368,7 @@ a:hover {
         gap: var(--space-2);
         padding: var(--space-1) var(--space-3);
         border-top: 1px solid var(--color-border);
-        background: var(--color-ivory);
+        background: var(--color-white);
     }
 
     .site-nav--app .site-nav__link,
@@ -465,13 +462,13 @@ a:hover {
 }
 
 .btn:hover {
-    border-color: var(--color-navy-light);
-    background: var(--color-navy-light);
+    border-color: var(--color-purple);
+    background: var(--color-purple);
 }
 
 .btn:disabled {
     border-color: var(--color-border);
-    background: var(--color-ivory);
+    background: var(--color-white);
     color: var(--color-text-muted);
     cursor: not-allowed;
 }
@@ -481,14 +478,14 @@ a:hover {
     min-height: 3.5rem;
     padding-right: 1.75rem;
     padding-left: 1.75rem;
-    border-color: var(--color-amber);
-    background: var(--color-amber);
+    border-color: var(--color-gold);
+    background: var(--color-gold);
     color: var(--color-navy);
 }
 
 .btn--urgent:hover {
-    border-color: var(--color-amber-dark);
-    background: var(--color-amber-dark);
+    border-color: var(--color-gold-dark);
+    background: var(--color-gold-dark);
 }
 
 .btn--secondary {
@@ -519,7 +516,7 @@ a:hover {
     border-color: transparent;
     border-radius: 0;
     background: transparent;
-    color: var(--color-graphite);
+    color: var(--color-navy);
     font-size: 0.9375rem;
     font-weight: 500;
 }
@@ -558,7 +555,7 @@ a:hover {
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius);
     background: var(--color-white);
-    color: var(--color-graphite);
+    color: var(--color-navy);
     font: inherit; /* 16 px: zo zoomt een iPhone niet in bij het invullen */
 }
 
@@ -664,8 +661,8 @@ a:hover {
 }
 
 .alert--error {
-    border-color: var(--color-amber);
-    background: var(--color-amber-tint);
+    border-color: var(--color-gold);
+    background: var(--color-gold-tint);
 }
 
 .alert--success {
@@ -692,8 +689,8 @@ a:hover {
    Amber vraagt aandacht, een blauwe lijn is bezig of in orde. */
 .badge--open,
 .badge--pending {
-    border-color: var(--color-amber);
-    background: var(--color-amber);
+    border-color: var(--color-gold);
+    background: var(--color-gold);
     color: var(--color-navy);
 }
 
@@ -751,8 +748,8 @@ a:hover {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(rgb(24 38 59 / 0.75), transparent 8rem),
-        linear-gradient(transparent 25%, rgb(24 38 59 / 0.85) 50%, var(--color-navy) 61%);
+        linear-gradient(rgb(13 25 45 / 0.75), transparent 8rem),
+        linear-gradient(transparent 25%, rgb(13 25 45 / 0.85) 50%, var(--color-navy) 61%);
 }
 
 .hero__photo {
@@ -802,7 +799,7 @@ a:hover {
 
 .situation {
     grid-column: span 2;
-    background: var(--color-white);
+    background: var(--color-mist);
 }
 
 .situation a {
@@ -855,7 +852,7 @@ a:hover {
 .situation--tyre {
     grid-column: 1 / -1;
     background:
-        linear-gradient(rgb(24 38 59 / 0.35), rgb(24 38 59 / 0.1) 40%, rgb(24 38 59 / 0.92)),
+        linear-gradient(rgb(13 25 45 / 0.35), rgb(13 25 45 / 0.1) 40%, rgb(13 25 45 / 0.92)),
         var(--color-navy) url("../images/wheel.jpg") 50% 30% / cover;
 }
 
@@ -868,15 +865,17 @@ a:hover {
 }
 
 .situation--engine {
-    background: var(--color-slate);
+    background: var(--color-violet);
 }
 
 .situation--key {
-    background: var(--color-champagne);
+    background: var(--color-purple);
 }
 
 .situation--tow {
-    background: var(--color-navy-light);
+    background:
+        linear-gradient(rgb(13 25 45 / 0.75), rgb(13 25 45 / 0.4) 35%, rgb(13 25 45 / 0.8) 60%, rgb(13 25 45 / 0.95)),
+        var(--color-navy) url("../images/towing.jpg") 60% 40% / cover;
 }
 
 /* 3. Noodgeval: smalle strook, 112 is het enige accent */
@@ -892,7 +891,7 @@ a:hover {
 .on-dark .emergency__call:not(.btn),
 .emergency .emergency__call:not(.btn) {
     display: inline-block;
-    color: var(--color-amber);
+    color: var(--color-gold);
     font-size: 3.5rem;
     font-weight: 300;
     line-height: 1.2;
@@ -901,13 +900,48 @@ a:hover {
     text-underline-offset: 0.14em;
 }
 
-/* 4. Verloop: de auto rijdt over de grens tussen twee vlakken */
-.process {
-    padding: 0 var(--gutter) 4rem;
-    background: linear-gradient(var(--color-slate) 10.5rem, var(--color-white) 10.5rem);
+/* 4. Veilig wachten: foto over de hele breedte met grote regels */
+.safety {
+    position: relative;
+    background: var(--color-navy);
 }
 
-.process__car {
+.safety__photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 62%;
+}
+
+.safety__text {
+    position: relative;
+    padding: 4rem var(--gutter) 4rem;
+    background: linear-gradient(rgb(13 25 45 / 0.88), rgb(13 25 45 / 0.72));
+}
+
+.safety ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.safety li {
+    padding: 1rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.35);
+    color: var(--color-white);
+    font-size: 1.25rem;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+}
+
+/* 5. Verloop: de takelwagen rijdt over de grens tussen twee vlakken */
+.process {
+    padding: 0 var(--gutter) 4rem;
+    background: linear-gradient(var(--color-violet) 10.5rem, var(--color-white) 10.5rem);
+}
+
+.process__truck {
     grid-column: 1 / -1;
     width: calc(100% + 1.5rem);
     max-width: none;
@@ -955,46 +989,10 @@ a:hover {
     margin: 0;
 }
 
-/* 5. Veilig wachten: foto over de hele breedte met grote regels */
-.safety {
-    position: relative;
-    background: var(--color-navy);
-}
-
-.safety__photo {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 60% 62%;
-}
-
-.safety__text {
-    position: relative;
-    padding: 4rem var(--gutter) 4rem;
-    background: linear-gradient(rgb(24 38 59 / 0.88), rgb(24 38 59 / 0.72));
-}
-
-.safety ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.safety li {
-    padding: 1rem 0;
-    border-top: 1px solid rgb(255 255 255 / 0.35);
-    color: var(--color-white);
-    font-size: 1.25rem;
-    line-height: 1.4;
-    letter-spacing: -0.015em;
-}
-
-/* 6. Dekking: gecentreerd, de prijs is het beeld */
+/* 6. Dekking: donker en gecentreerd, de prijs is het beeld */
 .coverage {
     padding: 4rem var(--gutter);
-    background: var(--color-champagne-light);
-    color: var(--color-navy);
+    background: var(--color-purple);
     text-align: center;
 }
 
@@ -1003,6 +1001,7 @@ a:hover {
 }
 
 .price__amount {
+    color: var(--color-white);
     display: block;
     font-size: clamp(6rem, 29vw, 17rem);
     font-weight: 200;
@@ -1012,7 +1011,7 @@ a:hover {
 
 .terms {
     margin: 0 0 2rem;
-    border-top: 1px solid var(--color-navy);
+    border-top: 1px solid var(--color-violet);
     text-align: left;
 }
 
@@ -1022,11 +1021,12 @@ a:hover {
     justify-content: space-between;
     gap: 0 1rem;
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--color-navy);
+    border-bottom: 1px solid var(--color-violet);
 }
 
 .terms dd {
     margin: 0;
+    color: var(--color-white);
     font-weight: 600;
 }
 
@@ -1106,8 +1106,8 @@ a:hover {
 
     .hero picture::after {
         background:
-            linear-gradient(rgb(24 38 59 / 0.75), transparent 10rem),
-            linear-gradient(transparent 40%, rgb(24 38 59 / 0.92) 72%, var(--color-navy));
+            linear-gradient(rgb(13 25 45 / 0.75), transparent 10rem),
+            linear-gradient(transparent 40%, rgb(13 25 45 / 0.92) 72%, var(--color-navy));
     }
 
     .hero__photo {
@@ -1179,10 +1179,10 @@ a:hover {
 
     .process {
         padding-bottom: 6rem;
-        background: linear-gradient(var(--color-slate) 20rem, var(--color-white) 20rem);
+        background: linear-gradient(var(--color-violet) 20rem, var(--color-white) 20rem);
     }
 
-    .process__car {
+    .process__truck {
         grid-column: 2 / -1;
         width: 100%;
         margin: 3rem 0 2rem;
@@ -1195,7 +1195,7 @@ a:hover {
     .safety__text {
         padding-top: 14rem;
         padding-right: 30%;
-        background: linear-gradient(80deg, rgb(24 38 59 / 0.9) 25%, rgb(24 38 59 / 0.55) 50%, transparent 75%);
+        background: linear-gradient(80deg, rgb(13 25 45 / 0.9) 25%, rgb(13 25 45 / 0.55) 50%, transparent 75%);
     }
 
     .safety li {
@@ -1211,7 +1211,7 @@ a:hover {
         display: flex;
         justify-content: space-between;
         gap: 2rem;
-        border-bottom: 1px solid var(--color-navy);
+        border-bottom: 1px solid var(--color-violet);
     }
 
     .terms div {
@@ -1292,9 +1292,9 @@ a:hover {
 
     .hero picture::after {
         background:
-            linear-gradient(rgb(24 38 59 / 0.75), transparent 10rem),
-            linear-gradient(transparent 45%, rgb(24 38 59 / 0.75) 75%, rgb(24 38 59 / 0.9)),
-            linear-gradient(80deg, rgb(24 38 59 / 0.92) 15%, rgb(24 38 59 / 0.6) 45%, transparent 66%);
+            linear-gradient(rgb(13 25 45 / 0.75), transparent 10rem),
+            linear-gradient(transparent 45%, rgb(13 25 45 / 0.75) 75%, rgb(13 25 45 / 0.9)),
+            linear-gradient(80deg, rgb(13 25 45 / 0.92) 15%, rgb(13 25 45 / 0.6) 45%, transparent 66%);
     }
 
     .hero__photo {
@@ -1347,10 +1347,10 @@ a:hover {
         align-items: center;
         padding-top: 6rem;
         padding-bottom: 6rem;
-        background: linear-gradient(90deg, var(--color-slate) 40%, var(--color-white) 40%);
+        background: linear-gradient(90deg, var(--color-violet) 40%, var(--color-white) 40%);
     }
 
-    .process__car {
+    .process__truck {
         grid-column: 1 / span 8;
         width: calc(100% + 3rem);
         margin: 0 0 0 -5rem;
@@ -1411,7 +1411,7 @@ a:hover {
     }
 
     .page--login::after {
-        background-image: linear-gradient(rgb(24 38 59 / 0.2), rgb(24 38 59 / 0.2)), url("../images/mirror.jpg");
+        background-image: linear-gradient(rgb(13 25 45 / 0.2), rgb(13 25 45 / 0.2)), url("../images/mirror.jpg");
         background-position: 0 0, 60% 50%;
     }
 }

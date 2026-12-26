@@ -40,7 +40,7 @@ require __DIR__ . '/includes/header.php';
                         <span class="situation__hint">De auto start niet meer</span>
                     </a>
                 </li>
-                <li class="situation situation--engine">
+                <li class="situation situation--engine on-dark">
                     <a href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#engine"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
@@ -48,7 +48,7 @@ require __DIR__ . '/includes/header.php';
                         <span class="situation__hint">De motor valt uit of rookt</span>
                     </a>
                 </li>
-                <li class="situation situation--key">
+                <li class="situation situation--key on-dark">
                     <a href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#key"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
@@ -72,8 +72,20 @@ require __DIR__ . '/includes/header.php';
             <a class="emergency__call" href="tel:112">Bel 112</a>
         </section>
 
+        <section class="safety on-dark">
+            <img class="safety__photo" src="images/mountain-road.jpg" width="1400" height="1051" loading="lazy" alt="">
+            <div class="safety__text">
+                <h2>Veilig wachten</h2>
+                <ul>
+                    <li>Zet je vier richtingaanwijzers aan.</li>
+                    <li>Trek een fluohesje aan voor je uitstapt.</li>
+                    <li>Wacht achter de vangrail, weg van het verkeer.</li>
+                </ul>
+            </div>
+        </section>
+
         <section class="process grid">
-            <img class="process__car" src="images/car.webp" width="1080" height="600" loading="lazy" alt="">
+            <img class="process__truck" src="images/tow-truck.webp" width="1400" height="980" loading="lazy" alt="Een takelwagen met een auto op de laadvloer">
             <div class="process__text">
                 <h2>Van melding tot weer onderweg</h2>
                 <ol class="steps">
@@ -93,19 +105,7 @@ require __DIR__ . '/includes/header.php';
             </div>
         </section>
 
-        <section class="safety on-dark">
-            <img class="safety__photo" src="images/mountain-road.jpg" width="1400" height="1051" loading="lazy" alt="">
-            <div class="safety__text">
-                <h2>Veilig wachten</h2>
-                <ul>
-                    <li>Zet je vier richtingaanwijzers aan.</li>
-                    <li>Trek een fluohesje aan voor je uitstapt.</li>
-                    <li>Wacht achter de vangrail, weg van het verkeer.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="coverage" id="dekking">
+        <section class="coverage on-dark" id="dekking">
             <h2>Eén lidmaatschap per voertuig</h2>
             <p class="price"><span class="price__amount">€ 200</span> per jaar, excl. btw</p>
             <dl class="terms">
@@ -122,7 +122,7 @@ require __DIR__ . '/includes/header.php';
                     <dd>€ 170 per jaar, excl. btw</dd>
                 </div>
             </dl>
-            <a class="btn" href="signup.php">Word lid</a>
+            <a class="btn btn--secondary" href="signup.php">Word lid</a>
         </section>
 
         <section class="faq" id="faq">
