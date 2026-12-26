@@ -24,6 +24,7 @@ $csrfToken = Auth::getCsrfToken();
     <main>
         <h1>Klantenpagina</h1>
         <p><a href="memberships.php">Mijn lidmaatschappen</a></p>
+        <p><a href="profile.php">Mijn profiel</a></p>
         <form method="post" action="../logout.php">
             <input
                 type="hidden"
