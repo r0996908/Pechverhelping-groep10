@@ -992,7 +992,6 @@ a:hover {
     height: 100%;
     object-fit: cover;
     object-position: 60% 62%;
-    filter: brightness(1.5);
 }
 
 .safety__text {
@@ -1392,6 +1391,10 @@ a:hover {
 
     .process__text {
         grid-column: 9 / -1;
+    }
+
+    .safety__photo {
+        filter: brightness(1.35);
     }
 
     .safety__text {
