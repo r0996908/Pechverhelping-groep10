@@ -134,22 +134,24 @@ require __DIR__ . '/includes/header.php';
         <section class="emergency on-dark" id="noodgeval">
             <img class="emergency__photo" src="images/mountain-road.jpg" width="1400" height="1051" loading="lazy" alt="">
             <div class="emergency__text">
-                <h2>Gewonden of direct gevaar?</h2>
-                <a class="emergency__call" href="tel:112">Bel 112</a>
-                <div class="emergency__columns">
-                    <div>
-                        <h3>Veilig wachten</h3>
-                        <ul>
-                            <li>Zet je vier richtingaanwijzers aan.</li>
-                            <li>Trek een fluohesje aan voor je uitstapt.</li>
-                            <li>Wacht achter de vangrail, weg van het verkeer.</li>
-                        </ul>
-                    </div>
+                <div>
+                    <h2>Gewonden of direct gevaar?</h2>
+                    <a class="emergency__call" href="tel:112">Bel 112</a>
+                </div>
+                <div>
+                    <h3>Veilig wachten</h3>
+                    <ul>
+                        <li>Zet je vier richtingaanwijzers aan.</li>
+                        <li>Trek een fluohesje aan voor je uitstapt.</li>
+                        <li>Wacht achter de vangrail, weg van het verkeer.</li>
+                    </ul>
+                </div>
+                <div class="emergency__help">
                     <div>
                         <h3>Iedereen veilig?</h3>
                         <p>Meld je pech, dan sturen we iemand naar je toe.</p>
-                        <a class="btn btn--urgent" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
                     </div>
+                    <a class="btn btn--urgent" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
                 </div>
             </div>
         </section>

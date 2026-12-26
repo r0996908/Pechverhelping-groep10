@@ -933,7 +933,7 @@ a:hover {
 }
 
 .emergency ul {
-    margin: 0 0 var(--space-6);
+    margin: 0;
     padding: 0;
     list-style: none;
 }
@@ -943,7 +943,15 @@ a:hover {
     border-top: 1px solid var(--color-navy-light);
 }
 
-/* Grotere schermen: een raster van 12 kolommen ---------------------------- */
+/* Eigen rij: tekst en knop horen bij elkaar */
+.emergency__help {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-slate);
+}
+
+/* Grotere schermen: een raster van 12 kolommen ----------------------------
+   Vanaf 64rem begint alles op een van drie vaste lijnen: kolom 1, 5 of 9. */
 
 @media (min-width: 48rem) {
     :root {
@@ -994,7 +1002,7 @@ a:hover {
     }
 
     .hero__text {
-        padding-bottom: 5.5rem;
+        padding-bottom: 4rem;
     }
 
     .hero h1 {
@@ -1033,29 +1041,13 @@ a:hover {
         grid-row: 1;
     }
 
-    .process {
-        display: grid;
-        grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
-        align-items: end;
-    }
-
     .process__photo {
-        height: 34rem;
-    }
-
-    .process__title {
-        padding: 0 var(--gutter) 0 4rem;
-    }
-
-    .process__title h2 {
-        margin: 0;
+        height: 26rem;
     }
 
     .steps {
-        grid-column: 1 / -1;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--column-gap);
-        padding-top: 4rem;
     }
 
     .coverage__main {
@@ -1071,9 +1063,13 @@ a:hover {
     }
 
     .terms {
-        grid-column: 8 / -1;
-        align-self: end;
+        display: grid;
+        grid-column: 7 / -1;
         margin: 0;
+    }
+
+    .terms div {
+        align-content: center;
     }
 
     .questions-title {
@@ -1083,30 +1079,39 @@ a:hover {
     .questions {
         grid-column: 5 / -1;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 3.5rem 4rem;
-        margin-top: var(--space-2);
-    }
-
-    .emergency {
-        display: grid;
-        grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+        gap: 3.5rem var(--column-gap);
+        margin-top: 0.625rem;
     }
 
     .emergency__photo {
-        order: 2;
-        height: 100%;
-        min-height: 0;
-        position: relative;
+        height: 20rem;
     }
 
-    .emergency__text {
-        padding-top: 6rem;
-        padding-bottom: 6rem;
-        padding-right: 5rem;
+    .emergency__text,
+    .emergency__help {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--column-gap);
     }
 
     .emergency__call {
+        margin: 0;
         font-size: 5rem;
+    }
+
+    .emergency__help {
+        grid-column: 1 / -1;
+        align-items: center;
+        margin-top: var(--space-6);
+        padding-top: var(--space-6);
+    }
+
+    .emergency__help p {
+        margin: 0;
+    }
+
+    .emergency__help .btn {
+        justify-self: start;
     }
 
     .site-footer {
@@ -1115,16 +1120,17 @@ a:hover {
     }
 
     .site-footer__inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: start;
-        gap: var(--space-6);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--column-gap);
+    }
+
+    .site-footer__inner > div {
+        grid-column: span 2;
     }
 
     .site-footer__inner > p {
-        max-width: 26rem;
         padding-top: 0.6rem;
-        text-align: right;
     }
 }
 
@@ -1153,22 +1159,91 @@ a:hover {
         gap: var(--space-6);
     }
 
-    .emergency__columns {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 4rem;
+    .card-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--column-gap);
     }
 
-    /* Foto naast het formulier */
+    /* Tekst en omschrijving staan op kolom 5 en 9 */
+    .situations-title {
+        padding-top: 1.375rem;
+    }
+
+    .situations a {
+        grid-template-columns: 3.5rem 1fr calc(50% - var(--column-gap) / 2 - 2.5rem) 1.5rem;
+    }
+
+    .coverage__main {
+        grid-column: 1 / span 4;
+    }
+
+    .terms {
+        grid-column: 5 / -1;
+    }
+
+    .terms div {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--column-gap);
+        align-items: center;
+    }
+
+    /* Foto tot de linkerrand, titel en stappen samen op kolom 9 */
+    .process {
+        display: grid;
+        grid-template-columns: 1fr calc((100% - 2 * var(--gutter) - 2 * var(--column-gap)) / 3 + var(--gutter));
+        grid-template-rows: auto 1fr;
+        column-gap: 4rem;
+    }
+
+    .process__photo {
+        grid-row: 1 / span 2;
+        height: 100%;
+        min-height: 40rem;
+    }
+
+    .process__title {
+        padding: 6rem var(--gutter) 0 0;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+        align-content: start;
+        padding: var(--space-5) var(--gutter) 6rem 0;
+    }
+
+    /* Tekst op kolom 1 en 5, foto vanaf kolom 9 tot de rechterrand */
+    .emergency {
+        display: grid;
+        grid-template-columns: 1fr calc((100% - 2 * var(--gutter) - 2 * var(--column-gap)) / 3 + var(--gutter));
+        column-gap: var(--column-gap);
+    }
+
+    .emergency__photo {
+        position: relative;
+        order: 2;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .emergency__text {
+        padding: 6rem 0 6rem var(--gutter);
+    }
+
+    /* Formulier op kolom 1, foto vanaf kolom 5 */
+    .page--narrow > * {
+        max-width: 22rem;
+    }
+
     .page--narrow::after {
         content: "";
         position: absolute;
         top: 0;
         right: 0;
         bottom: 0;
-        width: 42%;
-        max-width: none;
-        background: var(--color-navy) url("../images/mountain-road.jpg") 35% 60% / cover;
+        left: max(var(--gutter) + 26rem, (100% + var(--gutter) + var(--column-gap)) / 3);
+        background: var(--color-navy) url("../images/mountain-road.jpg") 50% 70% / cover;
     }
 }
 

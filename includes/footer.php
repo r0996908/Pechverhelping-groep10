@@ -15,7 +15,7 @@
                 Foto's: <a href="https://www.flickr.com/photos/56218409@N03/15507653404">Matthias Ripp</a>,
                 <a href="https://www.flickr.com/photos/draco2008/3957778567">Draco2008</a>
                 en <a href="https://www.flickr.com/photos/tyrian123/2119548749">JoshBerglund19</a>,
-                <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, kleur en uitsnede bewerkt.
+                <a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a>, kleur en uitsnede bewerkt.
             </p>
         </div>
     </footer>
