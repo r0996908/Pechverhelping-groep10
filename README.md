@@ -62,7 +62,7 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 
 ## Opmaak (CSS)
 
-Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
+Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. De hoofdkleuren zijn donkerblauw (`--color-navy`, header en titelbalk) en donkerpaars (`--color-purple`, knoppen en links). Het lettertype Figtree staat in `fonts/`, de tekening op de startpagina in `images/`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
 
 Elke pagina gebruikt de gedeelde bestanden in `includes/`:
 
@@ -82,7 +82,9 @@ $showLogout = true; // heeft $csrfToken nodig
 require dirname(__DIR__) . '/includes/header.php';
 ```
 
-en eindigt met `<?php require dirname(__DIR__) . '/includes/footer.php'; ?>`.
+Op een gsm staat de navigatie van een ingelogde gebruiker onderaan het scherm. Hou het daarom bij hooguit vier korte links.
+
+De pagina eindigt met `<?php require dirname(__DIR__) . '/includes/footer.php'; ?>`.
 
 | Onderdeel | Klassen |
 |---|---|

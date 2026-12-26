@@ -17,6 +17,7 @@ $navItems = $navItems ?? [];
 $activePage = $activePage ?? '';
 $showLogout = $showLogout ?? false;
 $pageClass = $pageClass ?? '';
+$hasAppNav = $showLogout && $navItems !== [];
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -25,13 +26,14 @@ $pageClass = $pageClass ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $basePath ?>css/style.css">
+    <meta name="theme-color" content="#12173f">
 </head>
-<body>
+<body class="<?= $hasAppNav ? 'has-app-nav' : '' ?>">
     <header class="site-header">
         <div class="site-header__inner">
             <a class="site-header__brand" href="<?= $basePath ?>index.php">Pechverhelping</a>
 
-            <nav class="site-nav" aria-label="Hoofdnavigatie">
+            <nav class="site-nav <?= $hasAppNav ? 'site-nav--app' : '' ?>" aria-label="Hoofdnavigatie">
                 <?php foreach ($navItems as $file => $label): ?>
                     <a
                         class="site-nav__link"

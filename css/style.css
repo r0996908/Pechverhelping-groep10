@@ -4,21 +4,30 @@
    Mobile-first: de basisregels zijn voor een gsm (vanaf 360 px).
    ========================================================================== */
 
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/figtree.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+}
+
 :root {
-    /* Kleuren */
-    --color-bg: #f3f4f1;
+    /* Kleuren: donkerblauw draagt de pagina, donkerpaars is voor acties */
+    --color-navy: #12173f;
+    --color-purple: #4a1d8f;
+    --color-purple-dark: #371470;
+    --color-lavender: #cbbcff; /* accent op donkerblauw */
+    --color-on-dark: #ffffff;
+    --color-on-dark-muted: #d3d6ec;
+    --color-bg: #ffffff;
     --color-surface: #ffffff;
-    --color-text: #1d2125;
-    --color-text-muted: #555d65;
-    --color-border: #d5d8d3;
-    --color-border-input: #7b838b;
-    --color-asphalt: #23282d;
-    --color-on-asphalt: #ffffff;
-    --color-signal: #ffc61a;
-    --color-signal-dark: #f0b400;
-    --color-link: #0b5394;
-    --color-focus: #0b5394;
-    --color-plate: #a3182a;
+    --color-tint: #f2f1fa;
+    --color-text: #171b38;
+    --color-text-muted: #565b78;
+    --color-border: #dcdbea;
+    --color-border-input: #7c809c;
+    --color-link: #4a1d8f;
+    --color-focus: #4a1d8f;
 
     /* Meldingen en statussen: tekst op achtergrond, telkens minstens 4,5:1 */
     --color-error: #96141f;
@@ -33,11 +42,12 @@
     --color-neutral-bg: #e8eae7;
 
     /* Typografie */
-    --font-base: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-base: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --font-size-small: 0.875rem;
     --font-size-base: 1rem;
     --font-size-h2: 1.25rem;
-    --font-size-h1: 1.75rem;
+    --font-size-h1: 2rem;
+    --font-size-hero: 2.75rem;
     --line-height: 1.5;
 
     /* Afstanden */
@@ -49,8 +59,8 @@
     --space-6: 2.5rem;
 
     /* Vormen en maten */
-    --radius: 6px;
-    --tap-size: 2.75rem; /* 44 px: groot genoeg om aan te tikken */
+    --radius: 12px;
+    --tap-size: 3rem; /* 48 px: groot genoeg om aan te tikken */
     --width-page: 64rem;
     --width-form: 28rem;
 }
@@ -61,6 +71,11 @@
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+html {
+    /* Houdt een veld met focus vrij van de vaste navigatie onderaan */
+    scroll-padding-bottom: 6rem;
 }
 
 body {
@@ -79,11 +94,14 @@ body {
 h1,
 h2 {
     margin: 0 0 var(--space-3);
-    line-height: 1.2;
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
 h1 {
     font-size: var(--font-size-h1);
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
 h2 {
@@ -106,13 +124,12 @@ a {
 /* Lay-out: header, inhoud, footer ---------------------------------------- */
 
 .site-header {
-    border-bottom: 4px solid var(--color-signal);
-    background: var(--color-asphalt);
-    color: var(--color-on-asphalt);
+    background: var(--color-navy);
+    color: var(--color-on-dark);
 }
 
 .site-header :focus-visible {
-    outline-color: var(--color-signal);
+    outline-color: var(--color-lavender);
 }
 
 .site-header__inner {
@@ -130,15 +147,15 @@ a {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-size);
-    color: var(--color-on-asphalt);
+    color: var(--color-on-dark);
     font-size: var(--font-size-h2);
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     text-decoration: none;
 }
 
 .site-nav {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0 var(--space-4);
 }
@@ -148,13 +165,14 @@ a {
     align-items: center;
     min-height: var(--tap-size);
     border-bottom: 3px solid transparent;
-    color: var(--color-on-asphalt);
+    color: var(--color-on-dark);
+    font-weight: 500;
     text-decoration: none;
 }
 
 .site-nav__link:hover,
 .site-nav__link[aria-current="page"] {
-    border-bottom-color: var(--color-signal);
+    border-bottom-color: var(--color-lavender);
 }
 
 .site-nav__logout {
@@ -166,11 +184,90 @@ a {
     width: 100%;
     max-width: var(--width-page);
     margin: 0 auto;
-    padding: var(--space-5) var(--space-4) var(--space-6);
+    padding: 0 var(--space-4) var(--space-6);
 }
 
 .page--narrow {
     max-width: calc(var(--width-form) + 2 * var(--space-4));
+}
+
+/* De paginatitel staat in een donkerblauwe band over de volle breedte:
+   de schaduw kleurt de zijkanten, clip-path houdt boven en onder recht. */
+.page > h1 {
+    margin-bottom: var(--space-5);
+    padding: var(--space-4) 0 var(--space-5);
+    background: var(--color-navy);
+    box-shadow: 0 0 0 100vmax var(--color-navy);
+    clip-path: inset(0 -100vmax);
+    color: var(--color-on-dark);
+}
+
+/* Startpagina */
+.hero {
+    padding: var(--space-5) 0 14rem;
+    background: var(--color-navy) url("../images/road.svg") no-repeat right bottom / auto 16rem;
+    box-shadow: 0 0 0 100vmax var(--color-navy);
+    clip-path: inset(0 -100vmax);
+    color: var(--color-on-dark-muted);
+    font-size: 1.125rem;
+}
+
+.hero h1 {
+    color: var(--color-on-dark);
+    font-size: var(--font-size-hero);
+    line-height: 1.05;
+}
+
+.hero p {
+    max-width: 32rem;
+    margin-bottom: var(--space-5);
+}
+
+.hero :focus-visible {
+    outline-color: var(--color-lavender);
+}
+
+.steps {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    padding-left: 3.5rem;
+    position: relative;
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.5rem;
+    border-radius: 50%;
+    background: var(--color-purple);
+    color: var(--color-on-dark);
+    font-weight: 700;
+    line-height: 2.5rem;
+    text-align: center;
+}
+
+.steps strong {
+    display: block;
+    font-size: 1.125rem;
+}
+
+.section {
+    padding-top: var(--space-6);
+}
+
+.section h2 {
+    margin-bottom: var(--space-5);
+    font-size: 1.5rem;
 }
 
 .site-footer {
@@ -185,6 +282,32 @@ a {
     margin: 0;
 }
 
+/* Op een gsm staat de navigatie van een ingelogde gebruiker onderaan,
+   binnen bereik van de duim. */
+@media (max-width: 47.99rem) {
+    .site-nav--app {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        justify-content: space-around;
+        gap: var(--space-2);
+        padding: var(--space-1) var(--space-3);
+        background: var(--color-navy);
+    }
+
+    .site-nav--app .site-nav__link,
+    .site-nav--app .btn {
+        font-size: var(--font-size-small);
+        text-align: center;
+    }
+
+    .has-app-nav .site-footer {
+        padding-bottom: 5rem;
+    }
+}
+
 /* Buttons ---------------------------------------------------------------- */
 
 .btn {
@@ -193,10 +316,10 @@ a {
     justify-content: center;
     min-height: var(--tap-size);
     padding: var(--space-2) var(--space-4);
-    border: 2px solid var(--color-signal);
+    border: 2px solid var(--color-purple);
     border-radius: var(--radius);
-    background: var(--color-signal);
-    color: var(--color-text);
+    background: var(--color-purple);
+    color: var(--color-on-dark);
     font: inherit;
     font-weight: 600;
     text-align: center;
@@ -205,8 +328,8 @@ a {
 }
 
 .btn:hover {
-    border-color: var(--color-signal-dark);
-    background: var(--color-signal-dark);
+    border-color: var(--color-purple-dark);
+    background: var(--color-purple-dark);
 }
 
 .btn:disabled {
@@ -217,13 +340,35 @@ a {
 }
 
 .btn--secondary {
-    border-color: var(--color-border-input);
+    border-color: var(--color-purple);
     background: var(--color-surface);
+    color: var(--color-purple);
 }
 
 .btn--secondary:hover {
-    border-color: var(--color-text);
-    background: var(--color-bg);
+    border-color: var(--color-purple-dark);
+    background: var(--color-tint);
+}
+
+/* Knoppen in de donkerblauwe hero */
+.hero .btn {
+    border-color: var(--color-on-dark);
+    background: var(--color-on-dark);
+    color: var(--color-navy);
+}
+
+.hero .btn:hover {
+    border-color: var(--color-lavender);
+    background: var(--color-lavender);
+}
+
+.hero .btn--secondary {
+    background: var(--color-navy);
+    color: var(--color-on-dark);
+}
+
+.hero .btn--secondary:hover {
+    color: var(--color-navy);
 }
 
 .btn--on-dark {
@@ -233,11 +378,11 @@ a {
     border-color: transparent;
     border-radius: 0;
     background: transparent;
-    color: var(--color-on-asphalt);
+    color: var(--color-on-dark);
 }
 
 .btn--on-dark:hover {
-    border-color: var(--color-signal);
+    border-color: var(--color-lavender);
     background: transparent;
 }
 
@@ -295,10 +440,9 @@ a {
 /* Kaarten ---------------------------------------------------------------- */
 
 .card {
-    padding: var(--space-4);
-    border: 1px solid var(--color-border);
+    padding: 1.25rem;
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-tint);
 }
 
 .card > :last-child {
@@ -328,14 +472,14 @@ a {
     font-size: var(--font-size-h2);
 }
 
-/* Nummerplaat in de Belgische kleuren */
+/* Nummerplaat */
 .plate {
     display: inline-block;
     padding: 0 var(--space-2);
-    border: 2px solid var(--color-plate);
-    border-radius: 4px;
+    border: 2px solid var(--color-navy);
+    border-radius: 6px;
     background: var(--color-surface);
-    color: var(--color-plate);
+    color: var(--color-navy);
     font-weight: 700;
     letter-spacing: 0.05em;
     white-space: nowrap;
@@ -365,7 +509,7 @@ a {
 }
 
 .table th {
-    background: var(--color-neutral-bg);
+    background: var(--color-tint);
     font-size: var(--font-size-small);
 }
 
@@ -439,14 +583,33 @@ a {
 
 @media (min-width: 48rem) {
     :root {
-        --font-size-h1: 2.25rem;
+        --font-size-h1: 2.75rem;
+        --font-size-hero: 4.5rem;
     }
 
-    .page {
-        padding-top: var(--space-6);
+    .page > h1 {
+        margin-bottom: var(--space-6);
+        padding: var(--space-5) 0 var(--space-6);
+    }
+
+    .hero {
+        padding: 6rem 0;
+        background-size: auto 100%;
+    }
+
+    .hero h1 {
+        max-width: 9ch;
+    }
+
+    .site-nav {
+        gap: 0 var(--space-5);
+    }
+
+    .steps {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .card-list {
-        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     }
 }
