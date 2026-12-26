@@ -894,6 +894,13 @@ a:hover {
     letter-spacing: -0.02em;
 }
 
+/* Midden in het blok, onder prijs en voorwaarden */
+.coverage__join {
+    display: flex;
+    width: fit-content;
+    margin: var(--space-6) auto 0;
+}
+
 /* Vragen: de antwoorden staan open, dat scheelt klikken */
 .questions {
     display: grid;
@@ -1061,6 +1068,15 @@ a:hover {
 
     .terms div {
         align-content: center;
+    }
+
+    .price {
+        margin-bottom: 0;
+    }
+
+    .coverage__join {
+        grid-column: 1 / -1;
+        margin-top: 4rem;
     }
 
     .questions-title {

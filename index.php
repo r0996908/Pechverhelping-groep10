@@ -91,7 +91,6 @@ require __DIR__ . '/includes/header.php';
                 <h2>Eén lidmaatschap per voertuig</h2>
                 <p>Je bent een jaar lang gedekt, met drie oproepen inbegrepen.</p>
                 <p class="price"><span class="price__amount">€ 200</span> per jaar, excl. btw</p>
-                <a class="btn btn--secondary" href="signup.php">Word lid</a>
             </div>
             <dl class="terms">
                 <div>
@@ -107,6 +106,7 @@ require __DIR__ . '/includes/header.php';
                     <dd>€ 170 per jaar, excl. btw</dd>
                 </div>
             </dl>
+            <a class="btn btn--secondary coverage__join" href="signup.php">Word lid</a>
         </section>
 
         <section class="section section--white grid" id="faq">
