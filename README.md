@@ -62,7 +62,18 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 
 ## Opmaak (CSS)
 
-Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. De pagina's zijn licht (`--color-white` en `--color-mist`), met donkerblauw (`--color-navy`), paars (`--color-purple`) en violet (`--color-violet`) voor tekst, knoppen en donkere vlakken. Goud (`--color-gold`) is enkel voor dringende pechhulp en waarschuwingen, en nooit een tekstkleur op een lichte achtergrond. Het raster (`.grid`) heeft 4 kolommen op een gsm, 8 op een tablet en 12 op een computer; op de startpagina verdeelt elke sectie die kolommen anders. Het lettertype Manrope staat in `fonts/`, de foto's en iconen in `images/`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
+Alle opmaak staat in één bestand: `css/style.css`. Kleuren, lettertypes en afstanden staan bovenaan als variabelen in `:root`. Elke kleur heeft een taak:
+
+| Variabele | Gebruik |
+|---|---|
+| `--color-offwhite` | achtergrond van de pagina, tekst op donker |
+| `--color-navy` | merkkleur: hero, dekking, titelbalken, gewone knoppen |
+| `--color-carbon` | navigatie, footer, strook voor 112, tekst op licht |
+| `--color-concrete` | lichte vlakken en lijnen |
+| `--color-graphite` | ondersteunende vlakken, tweede tekstkleur |
+| `--color-amber` | enkel pechhulp vragen, 112 en waarschuwingen, nooit als tekst op een lichte achtergrond |
+
+Het raster (`.grid`) heeft 4 kolommen op een gsm, 8 op een tablet en 12 op een computer; op de startpagina verdeelt elke sectie die kolommen anders. Het lettertype Manrope staat in `fonts/`, de foto's en iconen in `images/`. Gebruik geen inline `style="..."` en maak geen tweede stylesheet.
 
 Elke pagina gebruikt de gedeelde bestanden in `includes/`:
 
@@ -90,7 +101,7 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 
 | Onderdeel | Klassen |
 |---|---|
-| Knop | `btn`, `btn btn--secondary`, `btn btn--urgent` (enkel voor pechhulp vragen) |
+| Knop | `btn`, `btn btn--secondary`, `btn btn--light` (hoofdknop op een donker vlak), `btn btn--urgent` (enkel voor pechhulp vragen) |
 | Formulier | `form` op het `<form>`, met een `<label>` per veld |
 | Kaart | `card`, in een lijst `card-list` |
 | Tabel | `<div class="table-wrap" tabindex="0">` rond `<table class="table">` |

@@ -10,7 +10,7 @@
  * $activePage bestand van de huidige pagina, vanaf de hoofdmap
  * $showLogout true toont de knop Uitloggen (de pagina moet dan $csrfToken hebben)
  * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: inloggen)
- * $hasHero   true legt de header over de foto bovenaan (startpagina)
+ * $hasHero   true voor een pagina met een hero: de header toont "Pechhulp" pas voorbij de hero
  * $pageClass  extra klasse voor <main>, bv. 'page--narrow' voor formulieren
  */
 
@@ -32,7 +32,7 @@ $hasAppNav = $showLogout && $navItems !== [];
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $basePath ?>css/style.css">
     <script src="<?= $basePath ?>js/menu.js" defer></script>
-    <meta name="theme-color" content="#fafafc">
+    <meta name="theme-color" content="#202124">
 </head>
 <body class="<?= $hasAppNav ? 'has-app-nav' : '' ?><?= $hasHero ? 'has-hero' : '' ?>">
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>

@@ -16,7 +16,7 @@ if (menu) {
     });
 }
 
-// Startpagina: zodra de foto uit beeld schuift, wordt de header een vaste lichte balk.
+// Startpagina: zodra de hero uit beeld schuift, toont de header de amberkleurige hulpknop.
 const hero = document.querySelector('.has-hero .hero');
 
 if (hero) {

@@ -8,4 +8,4 @@
 <a class="site-nav__link" href="<?= $basePath ?>index.php#dekking">Dekking</a>
 <a class="site-nav__link" href="<?= $basePath ?>index.php#faq">FAQ</a>
 <a class="site-nav__link" href="<?= $basePath ?>login.php" <?= $activePage === 'login.php' ? 'aria-current="page"' : '' ?>>Mijn account</a>
-<a class="btn" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>
+<a class="btn btn--urgent" href="<?= $assistanceUrl ?>">Vraag pechhulp</a>

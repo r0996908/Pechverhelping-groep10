@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
                         <span class="situation__hint">Je raakt de auto niet meer in</span>
                     </a>
                 </li>
-                <li class="situation situation--tow on-dark">
+                <li class="situation situation--tow">
                     <a href="<?= $assistanceUrl ?>">
                         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#tow"></use></svg>
                         <svg class="icon icon--arrow" aria-hidden="true"><use href="images/icons.svg#arrow"></use></svg>
@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
         </section>
 
         <section class="safety on-dark">
-            <img class="safety__photo" src="images/tow-fog.jpg" width="1152" height="1140" loading="lazy" alt="">
+            <img class="safety__photo" src="images/tow-fog.jpg" width="1120" height="1152" loading="lazy" alt="">
             <div class="safety__text">
                 <h2>Veilig wachten</h2>
                 <ul>
@@ -121,7 +121,7 @@ require __DIR__ . '/includes/header.php';
                     <dd>€ 170 per jaar, excl. btw</dd>
                 </div>
             </dl>
-            <a class="btn btn--secondary" href="signup.php">Word lid</a>
+            <a class="btn btn--light" href="signup.php">Word lid</a>
         </section>
 
         <section class="faq" id="faq">
