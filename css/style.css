@@ -204,8 +204,8 @@ a {
 
 /* Startpagina */
 .hero {
-    padding: var(--space-5) 0 14rem;
-    background: var(--color-navy) url("../images/road.svg") no-repeat right bottom / auto 16rem;
+    padding: var(--space-5) 0 15rem;
+    background: var(--color-navy) url("../images/tow-truck.svg") no-repeat center bottom 1.5rem / min(100%, 20rem);
     box-shadow: 0 0 0 100vmax var(--color-navy);
     clip-path: inset(0 -100vmax);
     color: var(--color-on-dark-muted);
@@ -594,11 +594,16 @@ a {
 
     .hero {
         padding: 6rem 0;
-        background-size: auto 100%;
+        background-position: right center;
+        background-size: 50%;
     }
 
     .hero h1 {
         max-width: 9ch;
+    }
+
+    .hero p {
+        max-width: 26rem;
     }
 
     .site-nav {
