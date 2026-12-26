@@ -3,19 +3,45 @@
 namespace App\Models;
 
 use App\Database\Db;
+use App\Services\MembershipPricing;
+use InvalidArgumentException;
+use Throwable;
 
 final class Membership
 {
-    public static function hasActive(int $customerId, int $vehicleId): bool
+    public static function countForCustomer(int $customerId): int
     {
         $statement = Db::getInstance()->getConnection()->prepare(
-            'SELECT 1
+            'SELECT COUNT(*)
+             FROM memberships
+             WHERE customer_id = :customer_id'
+        );
+        $statement->execute(['customer_id' => $customerId]);
+
+        return (int) $statement->fetchColumn();
+    }
+
+    public static function findActiveByVehicle(int $customerId, int $vehicleId): ?array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT id,
+                    customer_id,
+                    vehicle_id,
+                    start_date,
+                    end_date,
+                    base_price_excl_vat,
+                    discount_percent,
+                    price_excl_vat,
+                    vat_percent,
+                    free_calls,
+                    status
              FROM memberships
              WHERE customer_id = :customer_id
                AND vehicle_id = :vehicle_id
                AND status = :active_status
                AND start_date <= CURDATE()
                AND end_date >= CURDATE()
+             ORDER BY end_date DESC, id DESC
              LIMIT 1'
         );
         $statement->execute([
@@ -23,11 +49,17 @@ final class Membership
             'vehicle_id' => $vehicleId,
             'active_status' => 'active',
         ]);
+        $row = $statement->fetch();
 
-        return $statement->fetchColumn() !== false;
+        return $row === false ? null : $row;
     }
 
-    public static function createForVehicle(int $customerId, int $vehicleId): array
+    public static function hasActive(int $customerId, int $vehicleId): bool
+    {
+        return self::findActiveByVehicle($customerId, $vehicleId) !== null;
+    }
+
+    public static function create(int $customerId, int $vehicleId): array
     {
         $connection = Db::getInstance()->getConnection();
 
@@ -43,22 +75,18 @@ final class Membership
             'customer_id' => $customerId,
         ]);
         if ($vehicleStatement->fetchColumn() === false) {
-            throw new \InvalidArgumentException('Dit voertuig hoort niet bij jouw account.');
+            throw new InvalidArgumentException('Dit voertuig hoort niet bij jouw account.');
         }
 
         if (self::hasActive($customerId, $vehicleId)) {
-            throw new \InvalidArgumentException('Dit voertuig heeft al een actief lidmaatschap.');
+            throw new InvalidArgumentException('Dit voertuig heeft al een actief lidmaatschap.');
         }
 
-        $existingStatement = $connection->prepare(
-            'SELECT COUNT(*)
-             FROM memberships
-             WHERE customer_id = :customer_id'
-        );
-        $existingStatement->execute(['customer_id' => $customerId]);
-        $discountPercent = (int) $existingStatement->fetchColumn() > 0 ? 15.00 : 0.00;
-        $basePrice = 200.00;
-        $price = $basePrice * (1 - ($discountPercent / 100));
+        $membershipNumber = self::countForCustomer($customerId) + 1;
+        $pricing = MembershipPricing::calculate($membershipNumber);
+        $discountPercent = $pricing['discount_percent'];
+        $basePrice = $pricing['base_price_excl_vat_cents'] / 100;
+        $price = $pricing['price_excl_vat_cents'] / 100;
 
         $connection->beginTransaction();
         try {
@@ -97,7 +125,7 @@ final class Membership
             ]);
             $membershipId = (int) $connection->lastInsertId();
             $connection->commit();
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             if ($connection->inTransaction()) {
                 $connection->rollBack();
             }
@@ -109,6 +137,11 @@ final class Membership
             'discount_percent' => $discountPercent,
             'price_excl_vat' => $price,
         ];
+    }
+
+    public static function createForVehicle(int $customerId, int $vehicleId): array
+    {
+        return self::create($customerId, $vehicleId);
     }
 
     public static function findByCustomer(int $customerId): array

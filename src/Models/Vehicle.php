@@ -6,6 +6,25 @@ use App\Database\Db;
 
 final class Vehicle
 {
+    public static function findByCustomer(int $customerId): array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT id,
+                    customer_id,
+                    license_plate,
+                    brand,
+                    model,
+                    build_year,
+                    color
+             FROM vehicles
+             WHERE customer_id = :customer_id
+             ORDER BY id ASC'
+        );
+        $statement->execute(['customer_id' => $customerId]);
+
+        return $statement->fetchAll();
+    }
+
     public static function findByLicensePlateForCustomer(int $customerId, string $licensePlate): ?array
     {
         $normalizedPlate = strtoupper(preg_replace('/[\s-]+/', '', trim($licensePlate)) ?? '');
