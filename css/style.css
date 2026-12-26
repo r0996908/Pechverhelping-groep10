@@ -1009,15 +1009,6 @@ a:hover {
         max-width: 11em;
     }
 
-    .situations-title {
-        grid-column: 1 / span 4;
-    }
-
-    .situations {
-        grid-column: 5 / -1;
-        margin: 0;
-    }
-
     .situations a {
         grid-template-columns: 3.5rem 5fr 6fr auto;
         padding: 1.625rem 0;
@@ -1164,13 +1155,9 @@ a:hover {
         column-gap: var(--column-gap);
     }
 
-    /* Tekst en omschrijving staan op kolom 5 en 9 */
-    .situations-title {
-        padding-top: 1.375rem;
-    }
-
+    /* De omschrijving begint op kolom 5 */
     .situations a {
-        grid-template-columns: 3.5rem 1fr calc(50% - var(--column-gap) / 2 - 2.5rem) 1.5rem;
+        grid-template-columns: 3.5rem 1fr calc((200% - var(--column-gap)) / 3 - 2.5rem) 1.5rem;
     }
 
     .coverage__main {

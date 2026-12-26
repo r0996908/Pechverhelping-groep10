@@ -19,8 +19,8 @@ require __DIR__ . '/includes/header.php';
             </div>
         </section>
 
-        <section class="section grid" id="pechhulp">
-            <h2 class="situations-title">Wat is er aan de hand?</h2>
+        <section class="section" id="pechhulp">
+            <h2>Wat is er aan de hand?</h2>
             <ul class="situations">
                 <li>
                     <a href="<?= $assistanceUrl ?>">
