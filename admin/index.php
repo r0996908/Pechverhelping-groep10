@@ -9,7 +9,7 @@ $csrfToken = Auth::getCsrfToken();
 
 $pageTitle = 'Admin';
 $basePath = '../';
-$navItems = ['admin/index.php' => 'Overzicht'];
+$navItems = ['admin/index.php' => 'Overzicht', 'admin/technicians.php' => 'Pechverhelpers'];
 $activePage = 'admin/index.php';
 $showLogout = true;
 

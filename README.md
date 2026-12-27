@@ -105,7 +105,7 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 |---|---|
 | Titel van de pagina | `page__head` rond de `<h1>` en een korte zin |
 | Knop | `btn` (op een lichte kaart), `btn btn--primary` (hoofdknop, amber), `btn btn--outline` (navigatie) |
-| Formulier | `form` op het `<form>`, met een `<label>` per veld; `form__row` zet twee velden naast elkaar |
+| Formulier | `form` op het `<form>`, met een `<label>` per veld; `form__row` zet twee velden naast elkaar; `card form` voor een formulier op een lichte kaart |
 | Lichte kaart | `card`, in een lijst `card-list`; `card__header`, `card__title` en `card__row` voor de inhoud, `card__action` voor de knop |
 | Donkerblauwe kaart | `panel`, met `panel__label` en `panel__title` voor de tekst en `panel__action` voor de knop; `panel panel--outline` zonder vulling |
 | Kaarten over de volle breedte onder elkaar | `stack` |
@@ -116,5 +116,5 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 | Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm en `table__action` op de cel met een knop |
 | Verloop van een oproep | zet `$timeline = $call->getTimeline();` en laad `includes/timeline.php` |
 | Melding | `alert alert--error`, `alert alert--success` |
-| Status | `badge badge--open`, met de statusnaam uit de database |
+| Status | `badge badge--open`, met de statusnaam of beschikbaarheid uit de database |
 | Nummerplaat | `plate` |
