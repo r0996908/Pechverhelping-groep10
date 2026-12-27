@@ -10,6 +10,7 @@
  * $activePage bestand van de huidige pagina, vanaf de hoofdmap
  * $showLogout true toont de knop Uitloggen (de pagina moet dan $csrfToken hebben)
  * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: inloggen)
+ * $pageScript JavaScript-bestand enkel voor deze pagina, vanaf de hoofdmap
  * $pageClass  extra klasse voor <main>, bv. 'page--narrow' voor formulieren
  */
 
@@ -18,6 +19,7 @@ $basePath = $basePath ?? '';
 $navItems = $navItems ?? [];
 $activePage = $activePage ?? '';
 $showLogout = $showLogout ?? false;
+$pageScript = $pageScript ?? '';
 $pageClass = $pageClass ?? '';
 $assistanceUrl = $assistanceUrl ?? $basePath . 'login.php';
 $hasAppNav = $showLogout && $navItems !== [];
@@ -30,6 +32,9 @@ $hasAppNav = $showLogout && $navItems !== [];
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $basePath ?>css/style.css">
     <script src="<?= $basePath ?>js/menu.js" defer></script>
+    <?php if ($pageScript !== ''): ?>
+        <script src="<?= $basePath . $pageScript ?>" defer></script>
+    <?php endif; ?>
     <meta name="theme-color" content="#202124">
 </head>
 <body class="<?= $hasAppNav ? 'has-app-nav' : '' ?>">

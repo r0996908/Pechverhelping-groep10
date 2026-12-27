@@ -66,6 +66,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 html {
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
@@ -546,6 +550,18 @@ a:hover {
     gap: var(--space-4);
 }
 
+/* Kaarten over de volle breedte onder elkaar */
+.stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+}
+
+/* Een lege melding neemt geen plaats in */
+.stack > :empty {
+    position: absolute;
+}
+
 .card__header,
 .card__row {
     display: flex;
@@ -585,6 +601,22 @@ a:hover {
     border: 1px solid var(--color-graphite);
     border-radius: var(--radius-panel);
     background: var(--color-navy);
+}
+
+.panel__label {
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.panel__title {
+    margin: var(--space-3) 0;
+    color: var(--color-offwhite);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
 }
 
 .panel .card__row {
@@ -644,6 +676,10 @@ a:hover {
     background: var(--color-navy);
 }
 
+.no-wrap {
+    white-space: nowrap;
+}
+
 /* Tabellen: in een .card. Zet op elke <td> data-label="kolomnaam":
    op een gsm wordt elke rij een lijstje met die naam ervoor. */
 .table {
@@ -654,7 +690,11 @@ a:hover {
 }
 
 .table thead {
+    display: block;
     position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
     clip-path: inset(50%);
 }
 
@@ -679,7 +719,13 @@ a:hover {
 }
 
 .table td:first-child {
+    font-size: var(--font-size-lead);
     font-weight: 600;
+}
+
+.table td:first-child::before,
+.table .table__action::before {
+    content: none;
 }
 
 /* Verloop van een oproep: .is-done is voorbij, aria-current="step" is bezig */
@@ -772,6 +818,11 @@ a:hover {
     border-color: var(--color-navy);
     background: var(--color-navy);
     color: var(--color-offwhite);
+}
+
+.panel .badge--en_route,
+.panel .badge--arrived {
+    border-color: var(--color-offwhite);
 }
 
 /* Tegels: soorten pech en snelkoppelingen -------------------------------- */
@@ -1211,6 +1262,10 @@ a:hover {
         padding: 2rem;
     }
 
+    .panel__title {
+        font-size: 2.375rem;
+    }
+
     .stats {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1228,6 +1283,7 @@ a:hover {
     }
 
     .table thead {
+        display: table-header-group;
         position: static;
         clip-path: none;
     }
@@ -1252,6 +1308,16 @@ a:hover {
 
     .table td::before {
         content: none;
+    }
+
+    .table td:first-child {
+        font-size: var(--font-size-base);
+        white-space: nowrap;
+    }
+
+    .table .table__action {
+        width: 1%;
+        padding-right: 0;
     }
 
     .tile {
