@@ -42,13 +42,15 @@ require dirname(__DIR__) . '/includes/header.php';
         <?php if ($calls !== []): ?>
             <div class="stack stack--spaced">
                 <?php foreach ($calls as $call): ?>
-                    <section class="panel">
+                    <section class="card">
                         <div class="card__header">
-                            <h2 class="panel__label">Jouw oproep</h2>
+                            <h2 class="card__title"><?= $call->isClosed() ? 'Laatste oproep' : 'Lopende oproep' ?></h2>
                             <span class="badge badge--<?= htmlspecialchars($call->getStatus(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"><?= htmlspecialchars($call->getStatusLabel(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
                         </div>
-                        <p class="panel__title"><?= htmlspecialchars($call->getProblem() . ', ' . $call->getAddress(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-                        <p><?= htmlspecialchars($call->getDossierNumber() . ', ' . $call->getVehicleName() . ', ' . $call->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+                        <p class="card__row">Dossier <strong><?= htmlspecialchars($call->getDossierNumber(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                        <p class="card__row">Voertuig <strong><?= htmlspecialchars($call->getVehicleName() . ', ' . $call->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                        <p class="card__row">Pechverhelper <strong><?= htmlspecialchars($call->getTechnicianName() ?? 'Nog niet toegewezen', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                        <a class="btn card__action" href="call.php?id=<?= $call->getId() ?>">Volg je oproep</a>
                     </section>
                 <?php endforeach; ?>
             </div>
