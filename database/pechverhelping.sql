@@ -53,15 +53,22 @@ CREATE TABLE region_postal_codes (
     CONSTRAINT fk_rpc_region FOREIGN KEY (region_id) REFERENCES regions (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 5. Technicians: created by the company, work in one region, paid per call
+-- 5. Technicians: created by an admin (created_by), work in one region, paid per call.
+--    availability and last_lat/last_lng are set by the mechanic (last known location, may be empty)
 CREATE TABLE technicians (
     user_id INT NOT NULL,
     region_id INT NOT NULL,
     payout_per_call DECIMAL(10,2) NOT NULL DEFAULT 100.00,
+    created_by INT NULL,
+    availability ENUM('available','busy','offline') NOT NULL DEFAULT 'available',
+    last_lat DECIMAL(9,6) NULL,
+    last_lng DECIMAL(9,6) NULL,
     PRIMARY KEY (user_id),
     KEY idx_technicians_region (region_id),
+    KEY idx_technicians_created_by (created_by),
     CONSTRAINT fk_technicians_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-    CONSTRAINT fk_technicians_region FOREIGN KEY (region_id) REFERENCES regions (id)
+    CONSTRAINT fk_technicians_region FOREIGN KEY (region_id) REFERENCES regions (id),
+    CONSTRAINT fk_technicians_created_by FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- 6. Vehicles: a customer can have several; license plate links to all info
