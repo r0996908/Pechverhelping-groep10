@@ -80,6 +80,8 @@ Elke pagina gebruikt de gedeelde bestanden in `includes/`:
 - `header.php`: de head met de link naar `style.css` en de navigatie. Zonder `$showLogout` toont hij de links voor bezoekers uit `public-nav.php`, met `$showLogout` de links uit `$navItems` en de knop Uitloggen
 - `alert.php`: toont `$error` als foutmelding
 - `footer.php`: sluit de pagina af
+- `admin-nav.php`: de links voor `$navItems` op elke adminpagina
+- `profit-report.php`: de cijfers van één jaar, voor de winstpagina en haar AJAX-bestand
 
 Een nieuwe pagina in `admin/`, `customer/` of `mechanic/` begint na de PHP-logica zo:
 
@@ -112,6 +114,7 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 | Twee kolommen op een groot scherm | `columns` |
 | Cijfer op een dashboard | `panel stat` met het cijfer in `<strong>`, samen in `stats` |
 | Knop met bevestiging | `<details class="confirm">` met een `<summary class="btn btn--outline">` en het formulier |
+| Rij filterknoppen | `filter` rond `btn btn--outline`, met `aria-current="true"` op de gekozen knop |
 | Tegel met link | `tile`, samen in `tiles` |
 | Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm en `table__action` op de cel met een knop; `table__form` op een formulier met een keuzelijst in die cel |
 | Verloop van een oproep | zet `$timeline = $call->getTimeline();` en laad `includes/timeline.php` |

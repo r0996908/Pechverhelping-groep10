@@ -84,7 +84,7 @@ $csrfToken = Auth::getCsrfToken();
 
 $pageTitle = 'Pechverhelper toevoegen';
 $basePath = '../';
-$navItems = ['admin/index.php' => 'Overzicht', 'admin/technicians.php' => 'Pechverhelpers'];
+$navItems = require dirname(__DIR__) . '/includes/admin-nav.php';
 $activePage = 'admin/technicians.php';
 $showLogout = true;
 

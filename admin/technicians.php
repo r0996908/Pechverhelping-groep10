@@ -2,6 +2,7 @@
 
 use App\Models\Technician;
 use App\Services\Auth;
+use App\Services\Money;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -21,7 +22,7 @@ try {
 
 $pageTitle = 'Pechverhelpers';
 $basePath = '../';
-$navItems = ['admin/index.php' => 'Overzicht', 'admin/technicians.php' => 'Pechverhelpers'];
+$navItems = require dirname(__DIR__) . '/includes/admin-nav.php';
 $activePage = 'admin/technicians.php';
 $showLogout = true;
 
@@ -65,7 +66,7 @@ require dirname(__DIR__) . '/includes/header.php';
                                         <td data-label="Regio"><?= htmlspecialchars($technician->getRegionName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
                                         <td data-label="Beschikbaar"><span class="badge badge--<?= htmlspecialchars($technician->getAvailability(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"><?= htmlspecialchars($technician->getAvailabilityLabel(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span></td>
                                         <td data-label="Afgehandeld"><?= $technician->getCompletedCalls() ?></td>
-                                        <td data-label="Uitbetaald">€ <?= number_format($technician->getTotalPayout(), 0, ',', '.') ?></td>
+                                        <td data-label="Uitbetaald"><?= Money::format($technician->getTotalPayout()) ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
