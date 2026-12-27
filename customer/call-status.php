@@ -27,6 +27,7 @@ JsonResponse::send([
     'status' => $call->getStatus(),
     'statusLabel' => $call->getStatusLabel(),
     'message' => $call->getCustomerMessage(),
+    'canBeCancelled' => $call->canBeCancelled(),
     'isClosed' => $call->isClosed(),
     'timeline' => $call->getTimeline(),
 ]);

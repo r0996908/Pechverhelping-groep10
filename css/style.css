@@ -650,6 +650,20 @@ a:hover {
     justify-self: start;
 }
 
+/* Knop die eerst om bevestiging vraagt: <details>, werkt zonder JavaScript */
+.confirm > summary {
+    list-style: none;
+}
+
+.confirm > summary::-webkit-details-marker {
+    display: none;
+}
+
+.confirm p {
+    margin: var(--space-4) 0;
+    color: var(--color-offwhite);
+}
+
 /* Rustige kaart zonder vulling: enkel gegevens */
 .panel--outline {
     background: transparent;
@@ -766,6 +780,17 @@ a:hover {
 .table td:first-child::before,
 .table .table__action::before {
     content: none;
+}
+
+/* Tabel zonder titel erboven: geen lege ruimte en geen lijn bovenaan */
+.table:first-child {
+    margin-top: 0;
+}
+
+.table:first-child thead tr,
+.table:first-child tbody tr:first-child {
+    padding-top: 0;
+    border-top: 0;
 }
 
 /* Verloop van een oproep: .is-done is voorbij, aria-current="step" is bezig */
@@ -1366,6 +1391,11 @@ a:hover {
 
     .table td::before {
         content: none;
+    }
+
+    .table:first-child th {
+        padding-top: 0;
+        border-top: 0;
     }
 
     .table td:first-child {
