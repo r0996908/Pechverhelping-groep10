@@ -344,7 +344,6 @@ a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-5);
-    margin-bottom: var(--space-2);
 }
 
 .site-footer__links a {
@@ -1352,17 +1351,6 @@ a:hover {
 
     .site-footer {
         padding-block: 2.5rem;
-    }
-
-    .site-footer__inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-5);
-    }
-
-    .site-footer__links {
-        margin: 0;
     }
 
     .form__row,
