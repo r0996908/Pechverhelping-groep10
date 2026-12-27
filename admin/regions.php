@@ -27,7 +27,7 @@ try {
 
 $pageTitle = 'Regio\'s';
 $basePath = '../';
-$navItems = ['admin/index.php' => 'Overzicht', 'admin/technicians.php' => 'Pechverhelpers'];
+$navItems = require dirname(__DIR__) . '/includes/admin-nav.php';
 $showLogout = true;
 
 require dirname(__DIR__) . '/includes/header.php';

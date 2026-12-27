@@ -23,7 +23,7 @@ try {
 
 $pageTitle = 'Admin';
 $basePath = '../';
-$navItems = ['admin/index.php' => 'Overzicht', 'admin/technicians.php' => 'Pechverhelpers'];
+$navItems = require dirname(__DIR__) . '/includes/admin-nav.php';
 $activePage = 'admin/index.php';
 $showLogout = true;
 $pageScript = 'js/admin-calls.js';

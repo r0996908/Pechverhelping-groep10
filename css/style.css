@@ -417,6 +417,19 @@ a:hover {
     color: var(--color-carbon);
 }
 
+/* Rij knoppen om te filteren: aria-current staat op de gekozen knop */
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+}
+
+.filter [aria-current] {
+    background: var(--color-offwhite);
+    color: var(--color-carbon);
+}
+
 /* Knop die eruitziet als een link in de navigatie */
 .btn--text {
     padding-inline: 0;
