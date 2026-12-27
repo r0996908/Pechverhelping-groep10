@@ -2,6 +2,7 @@
 
 use App\Models\Region;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -17,7 +18,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !is_int($regionId)) {
 $csrfToken = $_POST['csrf_token'] ?? '';
 $errorCode = '';
 
-if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+if (!Csrf::isValid($csrfToken)) {
     $errorCode = 'session';
 } else {
     try {

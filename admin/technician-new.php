@@ -4,6 +4,7 @@ use App\Models\Region;
 use App\Models\Technician;
 use App\Models\User;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -43,7 +44,7 @@ if ($error === '' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $regionIds = array_map(static fn (Region $region): int => $region->getId(), $regions);
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($csrfToken)) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
     } elseif ($hasInvalidField || !filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
         $error = 'Vul alle gegevens in met een geldig e-mailadres.';
@@ -80,7 +81,7 @@ if ($error === '' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = 'Pechverhelper toevoegen';
 $basePath = '../';

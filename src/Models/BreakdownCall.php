@@ -360,8 +360,26 @@ final class BreakdownCall
     public static function updateStatus(int $callId, int $technicianId, string $newStatus): bool
     {
         return match ($newStatus) {
-            'en_route' => self::changeStatus($callId, $technicianId, $newStatus, 'en_route_at = NOW()'),
-            'arrived' => self::changeStatus($callId, $technicianId, $newStatus, 'arrived_at = NOW()'),
+            'en_route' => self::changeStatus(
+                $callId,
+                $technicianId,
+                $newStatus,
+                'UPDATE breakdown_calls
+                 SET status = :new_status, en_route_at = NOW()
+                 WHERE id = :id
+                   AND technician_id = :technician_id
+                   AND status = :previous_status'
+            ),
+            'arrived' => self::changeStatus(
+                $callId,
+                $technicianId,
+                $newStatus,
+                'UPDATE breakdown_calls
+                 SET status = :new_status, arrived_at = NOW()
+                 WHERE id = :id
+                   AND technician_id = :technician_id
+                   AND status = :previous_status'
+            ),
             default => false,
         };
     }
@@ -375,11 +393,16 @@ final class BreakdownCall
             $callId,
             $technicianId,
             'completed',
-            'completed_at = NOW(),
-             resolution_notes = :notes,
-             technician_payout = (
-                 SELECT t.payout_per_call FROM technicians t WHERE t.user_id = breakdown_calls.technician_id
-             )',
+            'UPDATE breakdown_calls
+             SET status = :new_status,
+                 completed_at = NOW(),
+                 resolution_notes = :notes,
+                 technician_payout = (
+                     SELECT t.payout_per_call FROM technicians t WHERE t.user_id = breakdown_calls.technician_id
+                 )
+             WHERE id = :id
+               AND technician_id = :technician_id
+               AND status = :previous_status',
             ['notes' => $notes]
         );
     }
@@ -581,21 +604,17 @@ final class BreakdownCall
 
     /**
      * Wijzigt de status enkel als de oproep van deze dépanneur is en nu de vorige status heeft.
-     * $assignments is vaste SQL uit deze klasse; gegevens van de gebruiker gaan via $values.
+     * $sql is vaste tekst uit deze klasse; gegevens van de gebruiker gaan via $values.
      */
     private static function changeStatus(
         int $callId,
         int $technicianId,
         string $newStatus,
-        string $assignments,
+        string $sql,
         array $values = []
     ): bool {
         return self::updateWithHistory(
-            "UPDATE breakdown_calls
-             SET status = :new_status, $assignments
-             WHERE id = :id
-               AND technician_id = :technician_id
-               AND status = :previous_status",
+            $sql,
             $values + [
                 'new_status' => $newStatus,
                 'id' => $callId,

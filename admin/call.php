@@ -3,12 +3,13 @@
 use App\Models\BreakdownCall;
 use App\Models\CallStatusHistory;
 use App\Services\Auth;
+use App\Services\Csrf;
 use App\Services\Money;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 Auth::requireRole('admin');
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $call = null;
 $timeline = [];

@@ -2,6 +2,7 @@
 
 use App\Models\Region;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -54,7 +55,7 @@ if ($canEdit && $_SERVER['REQUEST_METHOD'] === 'POST') {
         static fn (string $postalCode): bool => preg_match('/^[1-9][0-9]{3}$/D', $postalCode) !== 1
     );
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($csrfToken)) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
     } elseif (preg_match('/^.{1,50}$/u', $name) !== 1) {
         $error = 'Vul een naam in van maximaal 50 tekens.';
@@ -99,7 +100,7 @@ if ($canEdit && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = $isNew ? 'Regio toevoegen' : 'Regio bewerken';
 $basePath = '../';

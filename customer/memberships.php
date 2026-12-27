@@ -3,6 +3,7 @@
 use App\Models\Membership;
 use App\Models\Customer;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -29,7 +30,7 @@ try {
 $statusLabels = ['pending' => 'In behandeling', 'active' => 'Actief', 'expired' => 'Vervallen', 'cancelled' => 'Geannuleerd'];
 $months = [1 => 'januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = 'Mijn lidmaatschappen';
 $basePath = '../';
