@@ -3,10 +3,10 @@
 use App\Models\BreakdownCall;
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\FormDraft;
+use App\Services\Validator;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
-
-const MAX_NOTES_LENGTH = 2000;
 
 Auth::requireRole('technician');
 
@@ -16,21 +16,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $callId = filter_input(INPUT_POST, 'call_id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-$csrfToken = $_POST['csrf_token'] ?? '';
 $status = $_POST['status'] ?? '';
-$notes = $_POST['notes'] ?? '';
 
 if (!is_int($callId)) {
     header('Location: index.php', true, 303);
     exit;
 }
 
-$notes = is_string($notes) ? trim($notes) : '';
+$validator = new Validator($_POST);
+if ($status === 'completed') {
+    $validator->checkText('notes', 2000, true);
+}
+$notes = $validator->getValue('notes');
 $errorCode = '';
 
-if (!Csrf::isValid($csrfToken)) {
+if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
     $errorCode = 'session';
-} elseif ($status === 'completed' && !preg_match('/^.{1,' . MAX_NOTES_LENGTH . '}$/su', $notes)) {
+} elseif (!$validator->isValid()) {
     $errorCode = 'notes';
 } else {
     try {
@@ -43,6 +45,10 @@ if (!Csrf::isValid($csrfToken)) {
         error_log($exception->getMessage());
         $errorCode = 'failed';
     }
+}
+
+if ($errorCode !== '' && $status === 'completed') {
+    FormDraft::save('notes-' . $callId, $notes);
 }
 
 // Redirect na POST: de pagina vernieuwen verstuurt het formulier niet opnieuw.

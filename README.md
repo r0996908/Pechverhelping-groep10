@@ -67,6 +67,7 @@ Regels voor elke nieuwe pagina en elk nieuw endpoint:
 - **SQL** staat enkel in `src/Models`, altijd met `prepare()` en `:parameters`. Zet nooit een variabele in de SQL-tekst.
 - **Uitvoer** van gebruikersdata gaat door `htmlspecialchars($waarde, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`. In JavaScript: `textContent`, geen `innerHTML`.
 - **Formulieren** sturen `Csrf::getToken()` mee in een verborgen veld `csrf_token`. De pagina die de POST verwerkt controleert het met `Csrf::isValid()`.
+- **Invoer**: controleer elk formulier met `App\Services\Validator` (bv. `$validator->checkEmail('email')`) en toon de fouten met `includes/field.php`. Zet ook `$pageScript = 'js/form.js'`: dat toont dezelfde fouten al vóór het versturen.
 - **Rollen**: begin een pagina met `Auth::requireRole('admin')` (of `customer`, `technician`) en een AJAX-endpoint met `JsonResponse::requireRole(...)`.
 - **Eigen gegevens**: haal de gebruiker uit `Auth::getUserId()`, nooit uit het formulier of de URL.
 - **Wachtwoorden** en `.env` komen nooit in git. Het testwachtwoord uit `database/README.md` is openbaar: gebruik het nooit op de live site.
@@ -91,6 +92,8 @@ Elke pagina gebruikt de gedeelde bestanden in `includes/`:
 - `header.php`: de head met de link naar `style.css` en de navigatie. Zonder `$showLogout` toont hij de links voor bezoekers uit `public-nav.php`, met `$showLogout` de links uit `$navItems` en de knop Uitloggen
 - `alert.php`: toont `$error` als foutmelding
 - `footer.php`: sluit de pagina af
+- `field.php`: één invoerveld met label, ingevulde waarde en foutmelding (verwacht `$validator` en `$field`)
+- `field-error.php`: enkel de foutmelding onder een veld, voor een `<select>` of `<textarea>`
 - `admin-nav.php`: de links voor `$navItems` op elke adminpagina
 - `profit-report.php`: de cijfers van één jaar, voor de winstpagina en haar AJAX-bestand
 

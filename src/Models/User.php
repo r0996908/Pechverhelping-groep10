@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Database\Db;
+use PDO;
 
 final class User
 {
@@ -77,20 +78,24 @@ final class User
         ]);
     }
 
-    public static function accountExists(string $username, string $email): bool
+    /**
+     * Welke van de twee al bij een ander account horen: 'username', 'email', allebei of geen.
+     *
+     * @return string[]
+     */
+    public static function findTakenFields(string $username, string $email): array
     {
         $statement = Db::getInstance()->getConnection()->prepare(
-            'SELECT 1
-             FROM users
-             WHERE username = :username OR email = :email
-             LIMIT 1'
+            'SELECT \'username\' FROM users WHERE username = :username
+             UNION
+             SELECT \'email\' FROM users WHERE email = :email'
         );
         $statement->execute([
             'username' => $username,
             'email' => $email,
         ]);
 
-        return $statement->fetchColumn() !== false;
+        return $statement->fetchAll(PDO::FETCH_COLUMN);
     }
 
     public function getId(): int
