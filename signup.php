@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -21,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['phone'] ?? '';
     $passwordConfirmation = $_POST['password_confirmation'] ?? '';
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($csrfToken)) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
     } elseif (
         !is_string($username)
@@ -81,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = 'Klant registreren';
 $activePage = 'signup.php';

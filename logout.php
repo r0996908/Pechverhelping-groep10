@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -11,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $csrfToken = $_POST['csrf_token'] ?? '';
-if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+if (!Csrf::isValid($csrfToken)) {
     http_response_code(403);
     exit('Ongeldig verzoek. Vernieuw de pagina en probeer opnieuw.');
 }

@@ -2,6 +2,7 @@
 
 use App\Models\BreakdownCall;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -27,7 +28,7 @@ if (!is_int($callId)) {
 $notes = is_string($notes) ? trim($notes) : '';
 $errorCode = '';
 
-if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+if (!Csrf::isValid($csrfToken)) {
     $errorCode = 'session';
 } elseif ($status === 'completed' && !preg_match('/^.{1,' . MAX_NOTES_LENGTH . '}$/su', $notes)) {
     $errorCode = 'notes';

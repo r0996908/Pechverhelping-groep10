@@ -3,6 +3,7 @@
 use App\Models\BreakdownCall;
 use App\Models\Customer;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -22,7 +23,7 @@ try {
     $error = 'Je oproepen konden niet worden geladen. Probeer het later opnieuw.';
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = 'Klant';
 $basePath = '../';

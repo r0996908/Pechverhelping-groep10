@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -15,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($csrfToken)) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
     } elseif (!is_string($email) || !is_string($password)) {
         $error = 'E-mailadres of wachtwoord is onjuist.';
@@ -33,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = 'Inloggen';
 $activePage = 'login.php';

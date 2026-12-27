@@ -50,6 +50,8 @@ that uses the new columns.
 
 ## Test logins (password `Test1234!` for all)
 
+Only for your own local database. This password is public, so no account on the live site may use it.
+
 - Admin: `admin@example.com`
 - Technicians: `jan.peeters@example.com` (Antwerpen), `sofie.janssens@example.com` (Gent), `pieter.maes@example.com` (Brussel), `an.willems@example.com` (Leuven), `koen.claes@example.com` (Brugge)
 - Customers: `emma.desmet@example.com` (2 vehicles, already used 4 calls this year), `lars.mertens@example.com`, … `arne.pauwels@example.com` (users 7 to 18)

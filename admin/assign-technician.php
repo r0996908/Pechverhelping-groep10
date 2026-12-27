@@ -3,6 +3,7 @@
 use App\Models\BreakdownCall;
 use App\Models\Technician;
 use App\Services\Auth;
+use App\Services\Csrf;
 use App\Services\JsonResponse;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
@@ -15,7 +16,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $csrfToken = $_POST['csrf_token'] ?? '';
-if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+if (!Csrf::isValid($csrfToken)) {
     JsonResponse::sendError('Je sessie is verlopen. Vernieuw de pagina en probeer het opnieuw.', 403);
 }
 

@@ -2,6 +2,7 @@
 
 use App\Models\Customer;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -22,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $city = $_POST['billing_city'] ?? '';
     $country = $_POST['billing_country'] ?? '';
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($csrfToken)) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
     } elseif (
         !is_string($street)
@@ -59,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $pageTitle = 'Facturatieadres';
 $showLogout = true;

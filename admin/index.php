@@ -3,11 +3,12 @@
 use App\Models\BreakdownCall;
 use App\Models\Technician;
 use App\Services\Auth;
+use App\Services\Csrf;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 Auth::requireRole('admin');
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
 
 $openCalls = [];
 $technicians = [];
