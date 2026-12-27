@@ -2,6 +2,7 @@
 
 use App\Models\BreakdownCall;
 use App\Services\Auth;
+use App\Services\Money;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -86,9 +87,10 @@ require dirname(__DIR__) . '/includes/header.php';
                         <p class="card__row">Nummerplaat <strong><?= htmlspecialchars($call->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                         <p class="card__row">Probleem <strong><?= htmlspecialchars($call->getProblem(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                         <p class="card__row">Plaats <strong><?= htmlspecialchars($call->getAddress(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                        <p class="card__row">Regio <strong><?= htmlspecialchars($call->getRegionName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                         <?php if ($call->getStatus() === 'completed'): ?>
-                            <p class="card__row">Uitgevoerd <strong><?= nl2br(htmlspecialchars((string) $call->getNotes(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) ?></strong></p>
-                            <p class="card__row">Uitbetaling <strong>€ <?= number_format((float) $call->getPayout(), 2, ',', '.') ?></strong></p>
+                            <p class="card__row">Uitgevoerd <strong class="pre-line"><?= htmlspecialchars((string) $call->getNotes(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                            <p class="card__row">Uitbetaling <strong><?= Money::format((float) $call->getPayout()) ?></strong></p>
                         <?php endif; ?>
                     </section>
                 </div>

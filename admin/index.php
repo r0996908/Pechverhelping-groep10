@@ -71,7 +71,7 @@ require dirname(__DIR__) . '/includes/header.php';
                                     ];
                                     ?>
                                     <tr>
-                                        <td data-label="Dossier"><?= htmlspecialchars($call->getDossierNumber(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
+                                        <td data-label="Dossier"><a href="call.php?id=<?= $call->getId() ?>"><?= htmlspecialchars($call->getDossierNumber(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a></td>
                                         <td data-label="Regio"><?= htmlspecialchars($call->getRegionName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
                                         <td data-label="Probleem"><?= htmlspecialchars($call->getProblem(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
                                         <td data-label="Sinds"><?= $call->getCreatedAt()->format('d/m H:i') ?></td>
@@ -105,6 +105,14 @@ require dirname(__DIR__) . '/includes/header.php';
         </div>
 
         <ul class="tiles">
+            <li>
+                <a class="tile" href="calls.php">
+                    <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#key"></use></svg>
+                    <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>
+                    <span class="tile__name">Alle oproepen</span>
+                    <span class="tile__hint">Elk dossier met zijn verloop</span>
+                </a>
+            </li>
             <li>
                 <a class="tile" href="technicians.php">
                     <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#tow"></use></svg>

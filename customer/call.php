@@ -2,6 +2,7 @@
 
 use App\Models\BreakdownCall;
 use App\Services\Auth;
+use App\Services\Money;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -81,6 +82,10 @@ require dirname(__DIR__) . '/includes/header.php';
                     <p class="card__row">Voertuig <strong><?= htmlspecialchars($call->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                     <p class="card__row">Probleem <strong><?= htmlspecialchars($call->getProblem(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                     <p class="card__row">Plaats <strong><?= htmlspecialchars($call->getAddress(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                    <p class="card__row">Kosten <strong><?= $call->getCustomerFee() > 0 ? Money::format($call->getCustomerFee()) . ' excl. btw' : 'Inbegrepen' ?></strong></p>
+                    <?php // js/call-status.js vult deze twee aan zodra ze bekend zijn. ?>
+                    <p class="card__row" <?= $call->getTechnicianName() === null ? 'hidden' : '' ?>>Pechverhelper <strong data-detail="technicianName"><?= htmlspecialchars((string) $call->getTechnicianName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+                    <p class="card__row" <?= $call->getNotes() === null ? 'hidden' : '' ?>>Uitgevoerd <strong class="pre-line" data-detail="notes"><?= htmlspecialchars((string) $call->getNotes(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
 
                     <?php if ($call->canBeCancelled()): ?>
                         <details class="confirm panel__action" id="cancel-call">

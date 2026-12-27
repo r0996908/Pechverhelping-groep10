@@ -31,6 +31,8 @@ final class BreakdownCall
                 c.location_address,
                 c.problem_description,
                 c.contact_phone,
+                c.contact_email,
+                c.customer_fee_excl_vat,
                 c.technician_payout,
                 c.resolution_notes,
                 c.created_at,
@@ -63,6 +65,8 @@ final class BreakdownCall
     private string $address;
     private string $problem;
     private string $phone;
+    private string $email;
+    private float $customerFee;
     private string $customerName;
     private string $licensePlate;
     private string $vehicleName;
@@ -82,6 +86,8 @@ final class BreakdownCall
         $this->address = (string) $row['location_address'];
         $this->problem = (string) $row['problem_description'];
         $this->phone = (string) $row['contact_phone'];
+        $this->email = (string) $row['contact_email'];
+        $this->customerFee = (float) $row['customer_fee_excl_vat'];
         $this->customerName = $row['first_name'] . ' ' . $row['last_name'];
         $this->licensePlate = (string) $row['license_plate'];
         $this->vehicleName = $row['brand'] . ' ' . $row['model'];
@@ -205,6 +211,32 @@ final class BreakdownCall
         $statement->execute(['customer_id' => $customerId]);
 
         return self::createFromRows($statement->fetchAll());
+    }
+
+    /**
+     * Alle oproepen van iedereen, de nieuwste eerst. Enkel voor de admin.
+     *
+     * @return self[]
+     */
+    public static function findAll(): array
+    {
+        $rows = Db::getInstance()->getConnection()
+            ->query(self::SELECT_CALLS . ' ORDER BY c.created_at DESC, c.id DESC')
+            ->fetchAll();
+
+        return self::createFromRows($rows);
+    }
+
+    /**
+     * Zonder controle van wie de oproep is: enkel voor de admin.
+     */
+    public static function findById(int $callId): ?self
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(self::SELECT_CALLS . ' WHERE c.id = :id');
+        $statement->execute(['id' => $callId]);
+        $row = $statement->fetch();
+
+        return $row === false ? null : new self($row);
     }
 
     /**
@@ -405,6 +437,19 @@ final class BreakdownCall
     public function getPhone(): string
     {
         return $this->phone;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /**
+     * Wat de klant extra betaalt voor deze oproep, excl. btw. 0 = inbegrepen in het lidmaatschap.
+     */
+    public function getCustomerFee(): float
+    {
+        return $this->customerFee;
     }
 
     public function getCustomerName(): string

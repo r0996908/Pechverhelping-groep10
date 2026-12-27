@@ -625,6 +625,7 @@ a:hover {
 
 .card__row strong {
     min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--color-carbon);
     text-align: right;
     font-weight: 600;
@@ -743,6 +744,10 @@ a:hover {
     background: var(--color-navy);
 }
 
+.pre-line {
+    white-space: pre-line;
+}
+
 .no-wrap {
     white-space: nowrap;
 }
@@ -846,6 +851,7 @@ a:hover {
 
 .timeline li::before {
     content: "";
+    flex-shrink: 0;
     width: 1.25rem;
     height: 1.25rem;
     border: 1.5px solid;
@@ -876,6 +882,7 @@ a:hover {
 
 .timeline time {
     margin-left: auto;
+    white-space: nowrap;
 }
 
 /* Meldingen en statusbadges ---------------------------------------------- */
