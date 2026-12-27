@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'E-mailadres of wachtwoord is onjuist.';
     } else {
         try {
-            if (Auth::login($email, $password, 'customer')) {
+            if (Auth::login($email, $password)) {
                 Auth::redirectToDashboard();
             }
 
