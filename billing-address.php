@@ -3,6 +3,7 @@
 use App\Models\Customer;
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\Validator;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -14,48 +15,39 @@ if (Customer::hasBillingAddress($userId)) {
 }
 
 $error = '';
+$validator = new Validator();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? '';
-    $street = $_POST['billing_street'] ?? '';
-    $number = $_POST['billing_number'] ?? '';
-    $postalCode = $_POST['billing_postal_code'] ?? '';
-    $city = $_POST['billing_city'] ?? '';
-    $country = $_POST['billing_country'] ?? '';
+    $validator = new Validator($_POST);
+    $isBelgian = in_array(
+        strtolower(str_replace(['ë', 'Ë'], 'e', $validator->getValue('billing_country'))),
+        ['', 'be', 'belgie', 'belgium', 'belgique'],
+        true
+    );
+    $validator->checkText('billing_street', 100);
+    $validator->checkText('billing_number', 10);
+    $validator->checkPostalCode('billing_postal_code', $isBelgian);
+    $validator->checkText('billing_city', 60);
+    $validator->checkText('billing_country', 60);
 
-    if (!Csrf::isValid($csrfToken)) {
+    if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
-    } elseif (
-        !is_string($street)
-        || !is_string($number)
-        || !is_string($postalCode)
-        || !is_string($city)
-        || !is_string($country)
-    ) {
-        $error = 'Vul alle adresgegevens geldig in.';
+    } elseif (!$validator->isValid()) {
+        $error = Validator::ERROR_SUMMARY;
     } else {
-        $street = trim($street);
-        $number = trim($number);
-        $postalCode = trim($postalCode);
-        $city = trim($city);
-        $country = trim($country);
-
-        if (
-            $street === ''
-            || $number === ''
-            || $postalCode === ''
-            || $city === ''
-            || $country === ''
-        ) {
-            $error = 'Vul alle adresvelden in.';
-        } else {
-            try {
-                Customer::saveBillingAddress($userId, $street, $number, $postalCode, $city, $country);
-                Auth::redirectToDashboard();
-            } catch (\PDOException | \RuntimeException $exception) {
-                error_log($exception->getMessage());
-                $error = 'Het facturatieadres kon niet worden opgeslagen. Probeer het opnieuw.';
-            }
+        try {
+            Customer::saveBillingAddress(
+                $userId,
+                $validator->getValue('billing_street'),
+                $validator->getValue('billing_number'),
+                $validator->getValue('billing_postal_code'),
+                $validator->getValue('billing_city'),
+                $validator->getValue('billing_country')
+            );
+            Auth::redirectToDashboard();
+        } catch (\PDOException | \RuntimeException $exception) {
+            error_log($exception->getMessage());
+            $error = 'Het facturatieadres kon niet worden opgeslagen. Probeer het opnieuw.';
         }
     }
 }
@@ -65,6 +57,7 @@ $csrfToken = Csrf::getToken();
 $pageTitle = 'Facturatieadres';
 $showLogout = true;
 $pageClass = 'page--narrow page--billing';
+$pageScript = 'js/form.js';
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -80,25 +73,27 @@ require __DIR__ . '/includes/header.php';
                 value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
             >
 
-            <label for="billing_street">Straat</label>
-            <input id="billing_street" name="billing_street" autocomplete="address-line1" required>
+            <?php foreach ([
+                ['name' => 'billing_street', 'label' => 'Straat', 'maxlength' => 100, 'autocomplete' => 'address-line1'],
+            ] as $field): ?>
+                <?php require __DIR__ . '/includes/field.php'; ?>
+            <?php endforeach; ?>
 
             <div class="form__row">
-                <div>
-                    <label for="billing_number">Huisnummer</label>
-                    <input id="billing_number" name="billing_number" required>
-                </div>
-                <div>
-                    <label for="billing_postal_code">Postcode</label>
-                    <input id="billing_postal_code" name="billing_postal_code" autocomplete="postal-code" required>
-                </div>
+                <?php foreach ([
+                    ['name' => 'billing_number', 'label' => 'Huisnummer', 'maxlength' => 10],
+                    ['name' => 'billing_postal_code', 'label' => 'Postcode', 'maxlength' => 10, 'autocomplete' => 'postal-code'],
+                ] as $field): ?>
+                    <?php require __DIR__ . '/includes/field.php'; ?>
+                <?php endforeach; ?>
             </div>
 
-            <label for="billing_city">Plaats</label>
-            <input id="billing_city" name="billing_city" autocomplete="address-level2" required>
-
-            <label for="billing_country">Land</label>
-            <input id="billing_country" name="billing_country" autocomplete="country-name" required>
+            <?php foreach ([
+                ['name' => 'billing_city', 'label' => 'Plaats', 'maxlength' => 60, 'autocomplete' => 'address-level2'],
+                ['name' => 'billing_country', 'label' => 'Land', 'maxlength' => 60, 'autocomplete' => 'country-name'],
+            ] as $field): ?>
+                <?php require __DIR__ . '/includes/field.php'; ?>
+            <?php endforeach; ?>
 
             <button class="btn btn--primary" type="submit">Facturatieadres opslaan</button>
         </form>

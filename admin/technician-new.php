@@ -5,15 +5,13 @@ use App\Models\Technician;
 use App\Models\User;
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\Validator;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 Auth::requireRole('admin');
 
-// De velden met hun maximale lengte in de database
-$maxLengths = ['first_name' => 50, 'last_name' => 50, 'username' => 50, 'email' => 100, 'phone' => 20];
-$values = array_fill_keys(array_keys($maxLengths), '');
-$regionId = 0;
+$validator = new Validator();
 $regions = [];
 $error = '';
 
@@ -25,55 +23,44 @@ try {
 }
 
 if ($error === '' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? '';
-    $password = $_POST['password'] ?? '';
-    $passwordConfirmation = $_POST['password_confirmation'] ?? '';
-    $regionId = (int) filter_input(INPUT_POST, 'region_id', FILTER_VALIDATE_INT);
-    $hasInvalidField = false;
+    $validator = new Validator($_POST);
+    $validator->checkText('username', 50);
+    $validator->checkEmail('email');
+    $validator->checkText('first_name', 50);
+    $validator->checkText('last_name', 50);
+    $validator->checkPhone('phone');
+    $validator->checkPassword('password', 'password_confirmation');
+    $validator->checkChoice(
+        'region_id',
+        array_map(static fn (Region $region): string => (string) $region->getId(), $regions)
+    );
 
-    foreach ($maxLengths as $field => $maxLength) {
-        $value = $_POST[$field] ?? '';
-        $values[$field] = is_string($value) ? trim($value) : '';
-
-        // De u-optie telt tekens in plaats van bytes en weigert ongeldige tekst
-        if (preg_match('/^.{1,' . $maxLength . '}$/u', $values[$field]) !== 1) {
-            $hasInvalidField = true;
-        }
-    }
-    $values['email'] = strtolower($values['email']);
-
-    $regionIds = array_map(static fn (Region $region): int => $region->getId(), $regions);
-
-    if (!Csrf::isValid($csrfToken)) {
+    if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
-    } elseif ($hasInvalidField || !filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
-        $error = 'Vul alle gegevens in met een geldig e-mailadres.';
-    } elseif (!in_array($regionId, $regionIds, true)) {
-        $error = 'Kies een regio uit de lijst.';
-    } elseif (!is_string($password) || strlen($password) < 8) {
-        $error = 'Kies een wachtwoord van minimaal 8 tekens.';
-    } elseif (strlen($password) > 72) {
-        $error = 'Het wachtwoord mag maximaal 72 bytes lang zijn.';
-    } elseif (!is_string($passwordConfirmation) || !hash_equals($password, $passwordConfirmation)) {
-        $error = 'De wachtwoorden komen niet overeen.';
     } else {
         try {
-            if (User::accountExists($values['username'], $values['email'])) {
-                $error = 'Deze gebruikersnaam of dit e-mailadres is al in gebruik.';
-            } else {
+            if (!$validator->hasError('username') && !$validator->hasError('email')) {
+                foreach (User::findTakenFields($validator->getValue('username'), $validator->getValue('email')) as $field) {
+                    $validator->addError($field, 'Dit is al in gebruik. Kies iets anders.');
+                }
+            }
+
+            if ($validator->isValid()) {
                 Technician::create(
-                    $values['username'],
-                    $values['email'],
-                    password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]),
-                    $values['first_name'],
-                    $values['last_name'],
-                    $values['phone'],
-                    $regionId,
+                    $validator->getValue('username'),
+                    $validator->getValue('email'),
+                    password_hash($validator->getPassword('password'), PASSWORD_BCRYPT, ['cost' => 12]),
+                    $validator->getValue('first_name'),
+                    $validator->getValue('last_name'),
+                    $validator->getValue('phone'),
+                    (int) $validator->getValue('region_id'),
                     Auth::getUserId()
                 );
                 header('Location: technicians.php?created=1', true, 303);
                 exit;
             }
+
+            $error = Validator::ERROR_SUMMARY;
         } catch (\PDOException | \RuntimeException $exception) {
             error_log($exception->getMessage());
             $error = 'De pechverhelper kon niet worden toegevoegd. Probeer het later opnieuw.';
@@ -88,6 +75,7 @@ $basePath = '../';
 $navItems = require dirname(__DIR__) . '/includes/admin-nav.php';
 $activePage = 'admin/technicians.php';
 $showLogout = true;
+$pageScript = 'js/form.js';
 
 require dirname(__DIR__) . '/includes/header.php';
 ?>
@@ -107,43 +95,34 @@ require dirname(__DIR__) . '/includes/header.php';
                 >
 
                 <div class="form__row">
-                    <div>
-                        <label for="first_name">Voornaam</label>
-                        <input id="first_name" name="first_name" value="<?= htmlspecialchars($values['first_name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" maxlength="50" autocomplete="off" required>
-                    </div>
-                    <div>
-                        <label for="last_name">Achternaam</label>
-                        <input id="last_name" name="last_name" value="<?= htmlspecialchars($values['last_name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" maxlength="50" autocomplete="off" required>
-                    </div>
-                    <div>
-                        <label for="email">E-mailadres</label>
-                        <input id="email" name="email" type="email" value="<?= htmlspecialchars($values['email'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" maxlength="100" autocomplete="off" required>
-                    </div>
-                    <div>
-                        <label for="phone">Telefoonnummer</label>
-                        <input id="phone" name="phone" type="tel" value="<?= htmlspecialchars($values['phone'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" maxlength="20" autocomplete="off" required>
-                    </div>
-                    <div>
-                        <label for="username">Gebruikersnaam</label>
-                        <input id="username" name="username" value="<?= htmlspecialchars($values['username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" maxlength="50" autocomplete="off" required>
-                    </div>
-                    <div>
+                    <?php foreach ([
+                        ['name' => 'first_name', 'label' => 'Voornaam', 'maxlength' => 50],
+                        ['name' => 'last_name', 'label' => 'Achternaam', 'maxlength' => 50],
+                        ['name' => 'email', 'label' => 'E-mailadres', 'type' => 'email', 'maxlength' => 100],
+                        ['name' => 'phone', 'label' => 'Telefoonnummer', 'type' => 'tel', 'maxlength' => 20],
+                        ['name' => 'username', 'label' => 'Gebruikersnaam', 'maxlength' => 50],
+                    ] as $field): ?>
+                        <?php require dirname(__DIR__) . '/includes/field.php'; ?>
+                    <?php endforeach; ?>
+                    <div class="form__field">
                         <label for="region_id">Regio</label>
-                        <select id="region_id" name="region_id" required>
+                        <select id="region_id" name="region_id" aria-describedby="region_id-error" <?= $validator->hasError('region_id') ? 'aria-invalid="true"' : '' ?> required>
                             <option value="">Kies een regio</option>
                             <?php foreach ($regions as $region): ?>
-                                <option value="<?= $region->getId() ?>" <?= $region->getId() === $regionId ? 'selected' : '' ?>><?= htmlspecialchars($region->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></option>
+                                <option value="<?= $region->getId() ?>" <?= (string) $region->getId() === $validator->getValue('region_id') ? 'selected' : '' ?>><?= htmlspecialchars($region->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></option>
                             <?php endforeach; ?>
                         </select>
+                        <?php
+                        $fieldName = 'region_id';
+                        require dirname(__DIR__) . '/includes/field-error.php';
+                        ?>
                     </div>
-                    <div>
-                        <label for="password">Wachtwoord (minimaal 8 tekens)</label>
-                        <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
-                    </div>
-                    <div>
-                        <label for="password_confirmation">Herhaal wachtwoord</label>
-                        <input id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required>
-                    </div>
+                    <?php foreach ([
+                        ['name' => 'password', 'label' => 'Wachtwoord (minimaal 8 tekens)', 'type' => 'password', 'minlength' => 8, 'autocomplete' => 'new-password'],
+                        ['name' => 'password_confirmation', 'label' => 'Herhaal wachtwoord', 'type' => 'password', 'minlength' => 8, 'autocomplete' => 'new-password'],
+                    ] as $field): ?>
+                        <?php require dirname(__DIR__) . '/includes/field.php'; ?>
+                    <?php endforeach; ?>
                 </div>
 
                 <button class="btn btn--primary" type="submit">Pechverhelper toevoegen</button>

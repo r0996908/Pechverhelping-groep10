@@ -3,7 +3,9 @@
 use App\Models\BreakdownCall;
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\FormDraft;
 use App\Services\Money;
+use App\Services\Validator;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -12,7 +14,7 @@ $csrfToken = Csrf::getToken();
 
 const ERROR_MESSAGES = [
     'session' => 'Je sessie was verlopen. Probeer het opnieuw.',
-    'notes' => 'Schrijf wat je gedaan hebt, in maximaal 2000 tekens.',
+    'notes' => Validator::ERROR_SUMMARY,
     'order' => 'De status is niet gewijzigd. Kijk hieronder hoe ver de oproep staat.',
     'failed' => 'De status kon niet worden opgeslagen. Probeer het opnieuw.',
 ];
@@ -35,10 +37,17 @@ try {
     $error = 'De oproep kon niet worden geladen. Probeer het later opnieuw.';
 }
 
+// Lukte afsluiten niet, dan staat de tekst van de dépanneur er nog
+$validator = new Validator(['notes' => $call === null ? '' : FormDraft::take('notes-' . $call->getId())]);
+if ($errorCode === 'notes') {
+    $validator->checkText('notes', 2000, true);
+}
+
 $pageTitle = $call === null ? 'Oproep' : 'Oproep ' . $call->getDossierNumber();
 $basePath = '../';
 $navItems = ['mechanic/index.php' => 'Overzicht'];
 $showLogout = true;
+$pageScript = 'js/form.js';
 
 require dirname(__DIR__) . '/includes/header.php';
 ?>
@@ -66,10 +75,14 @@ require dirname(__DIR__) . '/includes/header.php';
                                 <input type="hidden" name="call_id" value="<?= $call->getId() ?>">
 
                                 <?php if ($call->getNextStatus() === 'completed'): ?>
-                                    <label>
-                                        Wat heb je gedaan?
-                                        <textarea name="notes" rows="1" maxlength="2000" placeholder="Reservewiel gemonteerd." required></textarea>
-                                    </label>
+                                    <div class="form__field">
+                                        <label for="notes">Wat heb je gedaan?</label>
+                                        <textarea id="notes" name="notes" rows="1" maxlength="2000" placeholder="Reservewiel gemonteerd." aria-describedby="notes-error" <?= $validator->hasError('notes') ? 'aria-invalid="true"' : '' ?> required><?= htmlspecialchars($validator->getValue('notes'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></textarea>
+                                        <?php
+                                        $fieldName = 'notes';
+                                        require dirname(__DIR__) . '/includes/field-error.php';
+                                        ?>
+                                    </div>
                                     <button class="btn btn--primary" type="submit" name="status" value="completed">Dossier afsluiten</button>
                                 <?php elseif ($call->getNextStatus() === 'arrived'): ?>
                                     <button class="btn btn--primary" type="submit" name="status" value="arrived">Ik ben aangekomen</button>

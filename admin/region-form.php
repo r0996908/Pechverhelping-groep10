@@ -3,6 +3,7 @@
 use App\Models\Region;
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\Validator;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -38,52 +39,55 @@ try {
     $canEdit = false;
 }
 
-$name = $region === null ? '' : $region->getName();
-$postalCodesText = $region === null ? '' : implode(', ', $region->getPostalCodes());
+$validator = new Validator([
+    'name' => $region === null ? '' : $region->getName(),
+    'postal_codes' => $region === null ? '' : implode(', ', $region->getPostalCodes()),
+]);
 
 if ($canEdit && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? '';
-    $postedName = $_POST['name'] ?? '';
-    $postedCodes = $_POST['postal_codes'] ?? '';
-    $name = is_string($postedName) ? trim($postedName) : '';
-    $postalCodesText = is_string($postedCodes) ? trim($postedCodes) : '';
+    $validator = new Validator($_POST);
+    $validator->checkText('name', 50);
+    $name = $validator->getValue('name');
 
     // Eén tekstveld met alle postcodes: splits op spaties, komma's en nieuwe regels
-    $postalCodes = array_unique(preg_split('/[\s,;]+/', $postalCodesText, -1, PREG_SPLIT_NO_EMPTY));
+    $postalCodes = array_unique(preg_split('/[\s,;]+/', $validator->getValue('postal_codes'), -1, PREG_SPLIT_NO_EMPTY));
     $invalidCodes = array_filter(
         $postalCodes,
-        static fn (string $postalCode): bool => preg_match('/^[1-9][0-9]{3}$/D', $postalCode) !== 1
+        static fn (string $postalCode): bool => !Validator::isBelgianPostalCode($postalCode)
     );
 
-    if (!Csrf::isValid($csrfToken)) {
-        $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
-    } elseif (preg_match('/^.{1,50}$/u', $name) !== 1) {
-        $error = 'Vul een naam in van maximaal 50 tekens.';
-    } elseif ($postalCodes === []) {
-        $error = 'Vul minstens één postcode in.';
+    if ($postalCodes === []) {
+        $validator->addError('postal_codes', 'Vul minstens één postcode in.');
     } elseif ($invalidCodes !== []) {
-        $error = 'Een postcode heeft 4 cijfers. Controleer: ' . implode(', ', $invalidCodes) . '.';
-    } else {
-        // Een naam en een postcode mogen maar bij één regio horen
-        $error = '';
-        foreach ($regions as $otherRegion) {
-            if ($region !== null && $otherRegion->getId() === $region->getId()) {
-                continue;
-            }
+        $validator->addError(
+            'postal_codes',
+            'Een postcode heeft 4 cijfers. Controleer: ' . implode(', ', $invalidCodes) . '.'
+        );
+    }
 
-            $takenCodes = array_intersect($postalCodes, $otherRegion->getPostalCodes());
-            if ($takenCodes !== []) {
-                $error = 'Deze postcodes horen al bij ' . $otherRegion->getName() . ': ' . implode(', ', $takenCodes) . '.';
-                break;
-            }
-            if (strcasecmp($name, $otherRegion->getName()) === 0) {
-                $error = 'Er bestaat al een regio met deze naam.';
-                break;
-            }
+    // Een naam en een postcode mogen maar bij één regio horen
+    foreach ($regions as $otherRegion) {
+        if ($region !== null && $otherRegion->getId() === $region->getId()) {
+            continue;
+        }
+
+        $takenCodes = array_intersect($postalCodes, $otherRegion->getPostalCodes());
+        if ($takenCodes !== []) {
+            $validator->addError(
+                'postal_codes',
+                'Deze postcodes horen al bij ' . $otherRegion->getName() . ': ' . implode(', ', $takenCodes) . '.'
+            );
+        }
+        if (strcasecmp($name, $otherRegion->getName()) === 0) {
+            $validator->addError('name', 'Er bestaat al een regio met deze naam.');
         }
     }
 
-    if ($error === '') {
+    if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
+        $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
+    } elseif (!$validator->isValid()) {
+        $error = Validator::ERROR_SUMMARY;
+    } else {
         try {
             if ($region === null) {
                 Region::create($name, $postalCodes);
@@ -106,6 +110,7 @@ $pageTitle = $isNew ? 'Regio toevoegen' : 'Regio bewerken';
 $basePath = '../';
 $navItems = require dirname(__DIR__) . '/includes/admin-nav.php';
 $showLogout = true;
+$pageScript = 'js/form.js';
 
 require dirname(__DIR__) . '/includes/header.php';
 ?>
@@ -124,11 +129,19 @@ require dirname(__DIR__) . '/includes/header.php';
                         value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
                     >
 
-                    <label for="name">Naam</label>
-                    <input id="name" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" maxlength="50" autocomplete="off" required>
+                    <?php
+                    $field = ['name' => 'name', 'label' => 'Naam', 'maxlength' => 50];
+                    require dirname(__DIR__) . '/includes/field.php';
+                    ?>
 
-                    <label for="postal_codes">Postcodes, met een komma ertussen</label>
-                    <textarea id="postal_codes" name="postal_codes" rows="4" required><?= htmlspecialchars($postalCodesText, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></textarea>
+                    <div class="form__field">
+                        <label for="postal_codes">Postcodes, met een komma ertussen</label>
+                        <textarea id="postal_codes" name="postal_codes" rows="4" aria-describedby="postal_codes-error" <?= $validator->hasError('postal_codes') ? 'aria-invalid="true"' : '' ?> required><?= htmlspecialchars($validator->getValue('postal_codes'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></textarea>
+                        <?php
+                        $fieldName = 'postal_codes';
+                        require dirname(__DIR__) . '/includes/field-error.php';
+                        ?>
+                    </div>
 
                     <button class="btn btn--primary" type="submit">Regio bewaren</button>
                 </form>

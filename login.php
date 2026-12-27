@@ -2,27 +2,31 @@
 
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\Validator;
 
 require __DIR__ . '/vendor/autoload.php';
 
 $error = '';
+$validator = new Validator();
 
 if (Auth::isLoggedIn()) {
     Auth::redirectToDashboard();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $validator = new Validator($_POST);
+    $validator->checkEmail('email');
+    if ($validator->getPassword('password') === '') {
+        $validator->addError('password', 'Vul dit veld in.');
+    }
 
-    if (!Csrf::isValid($csrfToken)) {
+    if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
-    } elseif (!is_string($email) || !is_string($password)) {
-        $error = 'E-mailadres of wachtwoord is onjuist.';
+    } elseif (!$validator->isValid()) {
+        $error = Validator::ERROR_SUMMARY;
     } else {
         try {
-            if (Auth::login($email, $password)) {
+            if (Auth::login($validator->getValue('email'), $validator->getPassword('password'))) {
                 Auth::redirectToDashboard();
             }
 
@@ -39,6 +43,7 @@ $csrfToken = Csrf::getToken();
 $pageTitle = 'Inloggen';
 $activePage = 'login.php';
 $pageClass = 'page--narrow page--login';
+$pageScript = 'js/form.js';
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -54,11 +59,12 @@ require __DIR__ . '/includes/header.php';
                 value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
             >
 
-            <label for="email">E-mailadres</label>
-            <input id="email" name="email" type="email" autocomplete="username" required>
-
-            <label for="password">Wachtwoord</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <?php foreach ([
+                ['name' => 'email', 'label' => 'E-mailadres', 'type' => 'email', 'maxlength' => 100, 'autocomplete' => 'username'],
+                ['name' => 'password', 'label' => 'Wachtwoord', 'type' => 'password', 'autocomplete' => 'current-password'],
+            ] as $field): ?>
+                <?php require __DIR__ . '/includes/field.php'; ?>
+            <?php endforeach; ?>
 
             <button class="btn btn--primary" type="submit">Inloggen</button>
         </form>
