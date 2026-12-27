@@ -11,7 +11,7 @@ $csrfToken = Auth::getCsrfToken();
 const ERROR_MESSAGES = [
     'session' => 'Je sessie was verlopen. Probeer het opnieuw.',
     'notes' => 'Schrijf wat je gedaan hebt, in maximaal 2000 tekens.',
-    'order' => 'De status is niet gewijzigd. Kijk hieronder wat de volgende stap is.',
+    'order' => 'De status is niet gewijzigd. Kijk hieronder hoe ver de oproep staat.',
     'failed' => 'De status kon niet worden opgeslagen. Probeer het opnieuw.',
 ];
 

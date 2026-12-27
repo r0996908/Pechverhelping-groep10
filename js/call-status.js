@@ -6,6 +6,7 @@ const REFRESH_ERROR = 'De status kon niet worden vernieuwd. We proberen het opni
 const callStatus = document.querySelector('#call-status');
 const refreshInfo = document.querySelector('#refresh-info');
 const statusBadge = document.querySelector('#status-badge');
+const cancelSection = document.querySelector('#cancel-call');
 const statusMessage = document.querySelector('#status-message');
 
 let shownStatus = '';
@@ -53,6 +54,9 @@ function showCall(call) {
         statusMessage.textContent = call.message;
     }
     call.timeline.forEach(showStep);
+    if (cancelSection) {
+        cancelSection.hidden = !call.canBeCancelled;
+    }
 }
 
 async function refreshStatus() {

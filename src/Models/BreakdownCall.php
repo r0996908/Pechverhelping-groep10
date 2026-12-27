@@ -38,6 +38,11 @@ final class BreakdownCall
                 c.en_route_at,
                 c.arrived_at,
                 c.completed_at,
+                (
+                    SELECT MAX(h.changed_at)
+                    FROM call_status_history h
+                    WHERE h.call_id = c.id AND h.status = \'cancelled\'
+                ) AS cancelled_at,
                 u.first_name,
                 u.last_name,
                 v.license_plate,
@@ -65,6 +70,8 @@ final class BreakdownCall
     private ?string $technicianName;
     private ?string $notes;
     private ?float $payout;
+    private DateTimeImmutable $createdAt;
+    private ?string $cancelledAt;
     private array $statusTimes;
 
     private function __construct(array $row)
@@ -84,6 +91,8 @@ final class BreakdownCall
             : $row['technician_first_name'] . ' ' . $row['technician_last_name'];
         $this->notes = $row['resolution_notes'];
         $this->payout = $row['technician_payout'] === null ? null : (float) $row['technician_payout'];
+        $this->createdAt = new DateTimeImmutable($row['created_at']);
+        $this->cancelledAt = $row['cancelled_at'];
         $this->statusTimes = [
             'open' => $row['created_at'],
             'accepted' => $row['accepted_at'],
@@ -159,6 +168,23 @@ final class BreakdownCall
             'arrived_status' => 'arrived',
             'completed_status' => 'completed',
         ]);
+
+        return self::createFromRows($statement->fetchAll());
+    }
+
+    /**
+     * Alle oproepen van een klant, de nieuwste eerst.
+     *
+     * @return self[]
+     */
+    public static function findAllByCustomer(int $customerId): array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            self::SELECT_CALLS . '
+             WHERE c.customer_id = :customer_id
+             ORDER BY c.created_at DESC, c.id DESC'
+        );
+        $statement->execute(['customer_id' => $customerId]);
 
         return self::createFromRows($statement->fetchAll());
     }
@@ -282,6 +308,31 @@ final class BreakdownCall
         );
     }
 
+    /**
+     * Annuleert een oproep van deze klant zolang er nog niemand onderweg is.
+     * Vertrekt de dépanneur op hetzelfde moment, dan lukt maar één van de twee wijzigingen.
+     */
+    public static function cancel(int $callId, int $customerId): bool
+    {
+        return self::updateWithHistory(
+            'UPDATE breakdown_calls
+             SET status = :new_status
+             WHERE id = :id
+               AND customer_id = :customer_id
+               AND status IN (:open_status, :accepted_status)',
+            [
+                'new_status' => 'cancelled',
+                'id' => $callId,
+                'customer_id' => $customerId,
+                'open_status' => 'open',
+                'accepted_status' => 'accepted',
+            ],
+            $callId,
+            'cancelled',
+            $customerId
+        );
+    }
+
     public function getId(): int
     {
         return $this->id;
@@ -358,6 +409,16 @@ final class BreakdownCall
         return in_array($this->status, ['completed', 'cancelled'], true);
     }
 
+    public function canBeCancelled(): bool
+    {
+        return in_array($this->status, ['open', 'accepted'], true);
+    }
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
     /**
      * Eén zin voor de klant over wat er nu gebeurt.
      */
@@ -405,7 +466,7 @@ final class BreakdownCall
         }
 
         if ($this->status === 'cancelled') {
-            $steps[] = $this->createStep('cancelled', self::STATUS_LABELS['cancelled'], null);
+            $steps[] = $this->createStep('cancelled', self::STATUS_LABELS['cancelled'], $this->cancelledAt);
         }
 
         return $steps;
@@ -440,23 +501,41 @@ final class BreakdownCall
         string $assignments,
         array $values = []
     ): bool {
-        $connection = Db::getInstance()->getConnection();
-        $connection->beginTransaction();
-
-        try {
-            $statement = $connection->prepare(
-                "UPDATE breakdown_calls
-                 SET status = :new_status, $assignments
-                 WHERE id = :id
-                   AND technician_id = :technician_id
-                   AND status = :previous_status"
-            );
-            $statement->execute($values + [
+        return self::updateWithHistory(
+            "UPDATE breakdown_calls
+             SET status = :new_status, $assignments
+             WHERE id = :id
+               AND technician_id = :technician_id
+               AND status = :previous_status",
+            $values + [
                 'new_status' => $newStatus,
                 'id' => $callId,
                 'technician_id' => $technicianId,
                 'previous_status' => array_search($newStatus, self::NEXT_STATUS, true),
-            ]);
+            ],
+            $callId,
+            $newStatus,
+            $technicianId
+        );
+    }
+
+    /**
+     * Voert de UPDATE en de historiekregel samen uit: allebei of geen van beide.
+     * Geeft false als de WHERE geen oproep vond.
+     */
+    private static function updateWithHistory(
+        string $sql,
+        array $values,
+        int $callId,
+        string $newStatus,
+        int $changedBy
+    ): bool {
+        $connection = Db::getInstance()->getConnection();
+        $connection->beginTransaction();
+
+        try {
+            $statement = $connection->prepare($sql);
+            $statement->execute($values);
 
             if ($statement->rowCount() !== 1) {
                 $connection->rollBack();
@@ -464,7 +543,7 @@ final class BreakdownCall
                 return false;
             }
 
-            CallStatusHistory::add($callId, $newStatus, $technicianId);
+            CallStatusHistory::add($callId, $newStatus, $changedBy);
             $connection->commit();
 
             return true;

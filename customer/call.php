@@ -8,8 +8,15 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 Auth::requireRole('customer');
 $csrfToken = Auth::getCsrfToken();
 
+const ERROR_MESSAGES = [
+    'session' => 'Je sessie was verlopen. Probeer het opnieuw.',
+    'late' => 'Annuleren kan niet meer. Kijk hieronder hoe ver je oproep staat.',
+    'failed' => 'Je oproep kon niet worden geannuleerd. Probeer het opnieuw.',
+];
+
 $call = null;
-$error = '';
+$errorCode = $_GET['error'] ?? '';
+$error = is_string($errorCode) ? (ERROR_MESSAGES[$errorCode] ?? '') : '';
 $callId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
 try {
@@ -42,9 +49,17 @@ require dirname(__DIR__) . '/includes/header.php';
             <?php endif; ?>
         </div>
 
-        <?php if ($call === null): ?>
+        <div class="stack">
             <?php require dirname(__DIR__) . '/includes/alert.php'; ?>
-        <?php else: ?>
+
+            <?php if ($call !== null): ?>
+            <?php endif; ?>
+        </div>
+
+        <div class="stack">
+            <?php require dirname(__DIR__) . '/includes/alert.php'; ?>
+
+            <?php if ($call !== null): ?>
             <div class="columns" id="call-status" data-call-id="<?= $call->getId() ?>">
                 <section class="card">
                     <div class="card__header">
@@ -66,8 +81,21 @@ require dirname(__DIR__) . '/includes/header.php';
                     <p class="card__row">Voertuig <strong><?= htmlspecialchars($call->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                     <p class="card__row">Probleem <strong><?= htmlspecialchars($call->getProblem(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
                     <p class="card__row">Plaats <strong><?= htmlspecialchars($call->getAddress(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
+
+                    <?php if ($call->canBeCancelled()): ?>
+                        <details class="confirm panel__action" id="cancel-call">
+                            <summary class="btn btn--outline">Oproep annuleren</summary>
+                            <form method="post" action="cancel-call.php">
+                                <p>Weet je het zeker? Je kunt dit niet ongedaan maken.</p>
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+                                <input type="hidden" name="call_id" value="<?= $call->getId() ?>">
+                                <button class="btn btn--primary" type="submit">Ja, annuleer mijn oproep</button>
+                            </form>
+                        </details>
+                    <?php endif; ?>
                 </section>
             </div>
-        <?php endif; ?>
+            <?php endif; ?>
+        </div>
 
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>

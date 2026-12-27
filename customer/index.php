@@ -65,6 +65,14 @@ require dirname(__DIR__) . '/includes/header.php';
                     <span class="tile__hint">Je voertuigen, einddatum en oproepen</span>
                 </a>
             </li>
+            <li>
+                <a class="tile" href="calls.php">
+                    <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#tow"></use></svg>
+                    <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>
+                    <span class="tile__name">Mijn oproepen</span>
+                    <span class="tile__hint">Al je oproepen en hun status</span>
+                </a>
+            </li>
         </ul>
 
 <?php require dirname(__DIR__) . '/includes/footer.php'; ?>
