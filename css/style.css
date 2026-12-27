@@ -874,6 +874,7 @@ a:hover {
 
 /* Oproepen: open, accepted, en_route, arrived, completed, cancelled
    Lidmaatschappen: pending, active, expired, cancelled
+   Dépanneurs: available, busy, offline
    Amber vraagt aandacht, een rand is in orde, donkerblauw is bezig, grijs is voorbij. */
 .badge--open,
 .badge--pending {
@@ -882,7 +883,8 @@ a:hover {
 }
 
 .badge--accepted,
-.badge--active {
+.badge--active,
+.badge--available {
     border-color: currentColor;
     background: transparent;
     color: var(--color-navy);
@@ -893,7 +895,8 @@ a:hover {
 }
 
 .badge--en_route,
-.badge--arrived {
+.badge--arrived,
+.badge--busy {
     border-color: var(--color-navy);
     background: var(--color-navy);
     color: var(--color-offwhite);
@@ -1305,6 +1308,10 @@ a:hover {
     .form__row,
     .card-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card.form .btn {
+        justify-self: start;
     }
 
     .page--narrow {
