@@ -29,5 +29,7 @@ JsonResponse::send([
     'message' => $call->getCustomerMessage(),
     'canBeCancelled' => $call->canBeCancelled(),
     'isClosed' => $call->isClosed(),
+    'technicianName' => $call->getTechnicianName(),
+    'notes' => $call->getNotes(),
     'timeline' => $call->getTimeline(),
 ]);

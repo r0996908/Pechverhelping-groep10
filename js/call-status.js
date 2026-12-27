@@ -30,6 +30,13 @@ function showStep(step) {
     }
 }
 
+function showDetail(field, call) {
+    const value = call[field.dataset.detail];
+
+    field.textContent = value ?? '';
+    field.parentElement.hidden = value === null;
+}
+
 function stopRefreshing() {
     clearInterval(timer);
     document.removeEventListener('visibilitychange', refreshWhenVisible);
@@ -54,6 +61,7 @@ function showCall(call) {
         statusMessage.textContent = call.message;
     }
     call.timeline.forEach(showStep);
+    callStatus.querySelectorAll('[data-detail]').forEach((field) => showDetail(field, call));
     if (cancelSection) {
         cancelSection.hidden = !call.canBeCancelled;
     }
