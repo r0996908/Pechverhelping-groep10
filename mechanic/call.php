@@ -52,20 +52,11 @@ require dirname(__DIR__) . '/includes/header.php';
                     <section class="panel">
                         <h2 class="panel__label"><?= $call->getNextStatus() === null ? 'Verloop' : 'Status bijwerken' ?></h2>
 
-                        <ol class="timeline">
-                            <?php foreach ($call->getTimeline() as $step): ?>
-                                <?php
-                                $time = $step['time'];
-                                $isCurrent = $step['status'] === $call->getStatus() && $call->getNextStatus() !== null;
-                                ?>
-                                <li <?= $isCurrent ? 'aria-current="step"' : ($time !== null ? 'class="is-done"' : '') ?>>
-                                    <?= htmlspecialchars($step['label'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-                                    <?php if ($time !== null): ?>
-                                        <time datetime="<?= $time->format('Y-m-d\TH:i') ?>"><?= $time->format($time->format('Y-m-d') === date('Y-m-d') ? 'H:i' : 'd/m H:i') ?></time>
-                                    <?php endif; ?>
-                                </li>
-                            <?php endforeach; ?>
-                        </ol>
+                        <?php
+                        // De dépanneur begint bij aanvaarden, niet bij het versturen door de klant.
+                        $timeline = array_slice($call->getTimeline(), 1);
+                        require dirname(__DIR__) . '/includes/timeline.php';
+                        ?>
 
                         <?php if ($call->getNextStatus() !== null): ?>
                             <form class="form panel__action" method="post" action="update-status.php">

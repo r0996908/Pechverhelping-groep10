@@ -33,6 +33,7 @@ final class BreakdownCall
                 c.contact_phone,
                 c.technician_payout,
                 c.resolution_notes,
+                c.created_at,
                 c.accepted_at,
                 c.en_route_at,
                 c.arrived_at,
@@ -41,10 +42,15 @@ final class BreakdownCall
                 u.last_name,
                 v.license_plate,
                 v.brand,
-                v.model
+                v.model,
+                r.name AS region_name,
+                t.first_name AS technician_first_name,
+                t.last_name AS technician_last_name
          FROM breakdown_calls c
          INNER JOIN users u ON u.id = c.customer_id
-         INNER JOIN vehicles v ON v.id = c.vehicle_id';
+         INNER JOIN vehicles v ON v.id = c.vehicle_id
+         INNER JOIN regions r ON r.id = c.region_id
+         LEFT JOIN users t ON t.id = c.technician_id';
 
     private int $id;
     private string $dossierNumber;
@@ -55,6 +61,8 @@ final class BreakdownCall
     private string $customerName;
     private string $licensePlate;
     private string $vehicleName;
+    private string $regionName;
+    private ?string $technicianName;
     private ?string $notes;
     private ?float $payout;
     private array $statusTimes;
@@ -70,9 +78,14 @@ final class BreakdownCall
         $this->customerName = $row['first_name'] . ' ' . $row['last_name'];
         $this->licensePlate = (string) $row['license_plate'];
         $this->vehicleName = $row['brand'] . ' ' . $row['model'];
+        $this->regionName = (string) $row['region_name'];
+        $this->technicianName = $row['technician_first_name'] === null
+            ? null
+            : $row['technician_first_name'] . ' ' . $row['technician_last_name'];
         $this->notes = $row['resolution_notes'];
         $this->payout = $row['technician_payout'] === null ? null : (float) $row['technician_payout'];
         $this->statusTimes = [
+            'open' => $row['created_at'],
             'accepted' => $row['accepted_at'],
             'en_route' => $row['en_route_at'],
             'arrived' => $row['arrived_at'],
@@ -148,6 +161,22 @@ final class BreakdownCall
         ]);
 
         return self::createFromRows($statement->fetchAll());
+    }
+
+    /**
+     * Geeft null als de oproep niet bestaat of niet van deze klant is.
+     */
+    public static function findByIdForCustomer(int $callId, int $customerId): ?self
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            self::SELECT_CALLS . '
+             WHERE c.id = :id
+               AND c.customer_id = :customer_id'
+        );
+        $statement->execute(['id' => $callId, 'customer_id' => $customerId]);
+        $row = $statement->fetch();
+
+        return $row === false ? null : new self($row);
     }
 
     /**
@@ -311,6 +340,39 @@ final class BreakdownCall
         return $this->vehicleName;
     }
 
+    public function getRegionName(): string
+    {
+        return $this->regionName;
+    }
+
+    public function getTechnicianName(): ?string
+    {
+        return $this->technicianName;
+    }
+
+    /**
+     * Afgerond of geannuleerd: de status wijzigt niet meer.
+     */
+    public function isClosed(): bool
+    {
+        return in_array($this->status, ['completed', 'cancelled'], true);
+    }
+
+    /**
+     * Eén zin voor de klant over wat er nu gebeurt.
+     */
+    public function getCustomerMessage(): string
+    {
+        return match ($this->status) {
+            'open' => 'We zoeken een pechverhelper',
+            'accepted' => $this->technicianName . ' heeft je oproep aangenomen',
+            'en_route' => $this->technicianName . ' is onderweg',
+            'arrived' => $this->technicianName . ' is aangekomen',
+            'completed' => 'Je oproep is afgerond',
+            'cancelled' => 'Je oproep is geannuleerd',
+        };
+    }
+
     public function getNotes(): ?string
     {
         return $this->notes;
@@ -322,18 +384,28 @@ final class BreakdownCall
     }
 
     /**
-     * Het verloop vanaf aanvaarden: status, Nederlandse naam en tijdstip (null = nog niet gebeurd).
+     * Het verloop van de oproep. Elke stap heeft een status, een naam, een tijdstip (null = nog
+     * niet gebeurd) en state: done, current of todo.
      */
     public function getTimeline(): array
     {
         $steps = [];
 
         foreach ($this->statusTimes as $status => $time) {
-            $steps[] = [
-                'status' => $status,
-                'label' => self::STATUS_LABELS[$status],
-                'time' => $time === null ? null : new DateTimeImmutable($time),
-            ];
+            // Na een annulatie komen er geen stappen meer bij.
+            if ($this->status === 'cancelled' && $time === null) {
+                continue;
+            }
+
+            $steps[] = $this->createStep(
+                $status,
+                $status === 'open' ? 'Oproep verstuurd' : self::STATUS_LABELS[$status],
+                $time
+            );
+        }
+
+        if ($this->status === 'cancelled') {
+            $steps[] = $this->createStep('cancelled', self::STATUS_LABELS['cancelled'], null);
         }
 
         return $steps;
@@ -403,6 +475,25 @@ final class BreakdownCall
 
             throw $exception;
         }
+    }
+
+    private function createStep(string $status, string $label, ?string $time): array
+    {
+        $date = $time === null ? null : new DateTimeImmutable($time);
+        $state = $date === null ? 'todo' : 'done';
+
+        if ($status === $this->status && $status !== 'completed') {
+            $state = 'current';
+        }
+
+        return [
+            'status' => $status,
+            'label' => $label,
+            'state' => $state,
+            'dateTime' => $date?->format('Y-m-d\TH:i'),
+            // De datum staat er enkel bij als het niet vandaag was.
+            'time' => $date?->format($date->format('Y-m-d') === date('Y-m-d') ? 'H:i' : 'd/m H:i'),
+        ];
     }
 
     private static function createFromRows(array $rows): array

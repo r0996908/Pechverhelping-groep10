@@ -603,13 +603,17 @@ a:hover {
 }
 
 .card__row {
+    flex-wrap: nowrap;
+    align-items: flex-start;
     margin-top: var(--space-4);
     padding-top: var(--space-3);
     border-top: 1px solid var(--color-concrete);
 }
 
 .card__row strong {
+    min-width: 0;
     color: var(--color-carbon);
+    text-align: right;
     font-weight: 600;
 }
 
@@ -637,6 +641,7 @@ a:hover {
     letter-spacing: -0.03em;
 }
 
+.card__action,
 .panel__action {
     margin-top: var(--space-4);
 }
@@ -651,14 +656,7 @@ a:hover {
 }
 
 .panel--outline .card__row {
-    flex-wrap: nowrap;
-    align-items: flex-start;
     margin-top: var(--space-5);
-}
-
-.panel--outline .card__row strong {
-    min-width: 0;
-    text-align: right;
 }
 
 .panel .card__row {
@@ -797,6 +795,15 @@ a:hover {
 
 .timeline .is-done::before {
     background: currentColor;
+}
+
+.card .timeline {
+    color: var(--color-carbon);
+}
+
+.card .timeline .is-done::before {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
 }
 
 .timeline [aria-current="step"] {
