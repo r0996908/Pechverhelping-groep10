@@ -59,6 +59,14 @@ require dirname(__DIR__) . '/includes/header.php';
 
         <ul class="tiles">
             <li>
+                <a class="tile" href="../public/customer/new-call.php">
+                    <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#tyre"></use></svg>
+                    <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>
+                    <span class="tile__name">Pechhulp aanvragen</span>
+                    <span class="tile__hint">Meld je pech en kies je voertuig</span>
+                </a>
+            </li>
+            <li>
                 <a class="tile" href="memberships.php">
                     <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#battery"></use></svg>
                     <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>

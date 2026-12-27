@@ -72,6 +72,22 @@ final class Region
         return null;
     }
 
+    public static function findByPostalCode(string $postalCode): ?self
+    {
+        $connection = Db::getInstance()->getConnection();
+        $statement = $connection->prepare(
+            'SELECT r.id
+             FROM regions r
+             INNER JOIN region_postal_codes rpc ON rpc.region_id = r.id
+             WHERE rpc.postal_code = :postal_code
+             LIMIT 1'
+        );
+        $statement->execute(['postal_code' => trim($postalCode)]);
+        $regionId = $statement->fetchColumn();
+
+        return $regionId === false ? null : self::findById((int) $regionId);
+    }
+
     /**
      * @param string[] $postalCodes
      */

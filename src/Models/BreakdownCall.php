@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Database\Db;
 use DateTimeImmutable;
+use App\Services\CaseNumberGenerator;
 use Throwable;
 
 final class BreakdownCall
@@ -269,6 +270,95 @@ final class BreakdownCall
         $row = $statement->fetch();
 
         return $row === false ? null : new self($row);
+    }
+
+    /**
+     * Maakt een oproep en de eerste statusgeschiedenisregel in één transactie.
+     *
+     * @param array<string, mixed> $data
+     * @return array{id: int, dossier_number: string}
+     */
+    public static function create(array $data): array
+    {
+        $connection = Db::getInstance()->getConnection();
+        $connection->beginTransaction();
+
+        try {
+            $dossierNumber = CaseNumberGenerator::generate($connection);
+
+            $statement = $connection->prepare(
+                'INSERT INTO breakdown_calls (
+                    dossier_number,
+                    customer_id,
+                    vehicle_id,
+                    membership_id,
+                    region_id,
+                    status,
+                    location_address,
+                    location_lat,
+                    location_lng,
+                    problem_description,
+                    contact_phone,
+                    contact_email,
+                    call_number_in_year,
+                    is_extra_paid,
+                    customer_fee_excl_vat
+                 ) VALUES (
+                    :dossier_number,
+                    :customer_id,
+                    :vehicle_id,
+                    :membership_id,
+                    :region_id,
+                    :status,
+                    :location_address,
+                    :location_lat,
+                    :location_lng,
+                    :problem_description,
+                    :contact_phone,
+                    :contact_email,
+                    :call_number_in_year,
+                    :is_extra_paid,
+                    :customer_fee_excl_vat
+                 )'
+            );
+            $statement->execute([
+                'dossier_number' => $dossierNumber,
+                'customer_id' => (int) $data['customer_id'],
+                'vehicle_id' => (int) $data['vehicle_id'],
+                'membership_id' => (int) $data['membership_id'],
+                'region_id' => (int) $data['region_id'],
+                'status' => 'open',
+                'location_address' => (string) $data['location_address'],
+                'location_lat' => $data['location_lat'],
+                'location_lng' => $data['location_lng'],
+                'problem_description' => (string) $data['problem_description'],
+                'contact_phone' => (string) $data['contact_phone'],
+                'contact_email' => (string) $data['contact_email'],
+                'call_number_in_year' => (int) $data['call_number_in_year'],
+                'is_extra_paid' => (int) $data['is_extra_paid'],
+                'customer_fee_excl_vat' => (float) $data['customer_fee_excl_vat'],
+            ]);
+            $callId = (int) $connection->lastInsertId();
+
+            $statement = $connection->prepare(
+                'INSERT INTO call_status_history (call_id, status, changed_by)
+                 VALUES (:call_id, :status, :changed_by)'
+            );
+            $statement->execute([
+                'call_id' => $callId,
+                'status' => 'open',
+                'changed_by' => (int) $data['customer_id'],
+            ]);
+
+            $connection->commit();
+
+            return ['id' => $callId, 'dossier_number' => $dossierNumber];
+        } catch (Throwable $exception) {
+            if ($connection->inTransaction()) {
+                $connection->rollBack();
+            }
+            throw $exception;
+        }
     }
 
     /**

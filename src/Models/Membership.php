@@ -45,6 +45,39 @@ final class Membership
         return (int) $statement->fetchColumn();
     }
 
+    public static function findActiveByVehicle(int $customerId, int $vehicleId): ?array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT m.id,
+                    m.customer_id,
+                    m.vehicle_id,
+                    m.start_date,
+                    m.end_date,
+                    m.status,
+                    m.free_calls,
+                    m.price_excl_vat,
+                    v.license_plate,
+                    v.brand,
+                    v.model
+             FROM memberships m
+             INNER JOIN vehicles v ON v.id = m.vehicle_id
+             WHERE m.customer_id = :customer_id
+               AND m.vehicle_id = :vehicle_id
+               AND m.status = :active_status
+               AND m.start_date <= CURDATE()
+               AND m.end_date >= CURDATE()
+             LIMIT 1'
+        );
+        $statement->execute([
+            'customer_id' => $customerId,
+            'vehicle_id' => $vehicleId,
+            'active_status' => 'active',
+        ]);
+        $row = $statement->fetch();
+
+        return $row === false ? null : $row;
+    }
+
     public static function expireOutdated(): void
     {
         $statement = Db::getInstance()->getConnection()->prepare(

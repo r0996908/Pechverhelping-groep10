@@ -6,6 +6,21 @@ use App\Database\Db;
 
 final class Customer
 {
+    public static function findBillingAddress(int $userId): ?array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT billing_street, billing_number, billing_postal_code,
+                    billing_city, billing_country
+             FROM customers
+             WHERE user_id = :user_id
+             LIMIT 1'
+        );
+        $statement->execute(['user_id' => $userId]);
+        $row = $statement->fetch();
+
+        return $row === false ? null : $row;
+    }
+
     public static function hasBillingAddress(int $userId): bool
     {
         $statement = Db::getInstance()->getConnection()->prepare(
