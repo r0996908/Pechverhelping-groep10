@@ -1,6 +1,5 @@
 // Dashboard van de dépanneur: haalt de oproepen op en laat er één aanvaarden zonder de pagina te herladen.
 const REFRESH_INTERVAL = 5000;
-const STATUS_LABELS = { accepted: 'Aangenomen', en_route: 'Onderweg', arrived: 'Ter plaatse' };
 const LOAD_ERROR = 'De oproepen konden niet worden vernieuwd. We proberen het opnieuw.';
 const CONNECTION_ERROR = 'Geen verbinding. Probeer het opnieuw.';
 
@@ -44,8 +43,15 @@ function createOpenCall(call) {
 }
 
 function createMyCall(call) {
-    const panel = createFromTemplate('#my-call-template', { ...call, statusLabel: STATUS_LABELS[call.status] });
+    const panel = createFromTemplate('#my-call-template', call);
     panel.querySelector('.badge').classList.add(`badge--${call.status}`);
+    panel.querySelectorAll('[data-call-link]').forEach((link) => {
+        link.href = `call.php?id=${call.id}`;
+    });
+    panel.querySelector('[name="call_id"]').value = call.id;
+    // Na aanvaarden is de volgende stap één klik; daarna gaat het verder op de pagina van de oproep.
+    panel.querySelector('form').hidden = call.status !== 'accepted';
+    panel.querySelector('.btn[data-call-link]').hidden = call.status === 'accepted';
 
     return panel;
 }

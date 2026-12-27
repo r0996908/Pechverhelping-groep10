@@ -3,10 +3,27 @@
 namespace App\Models;
 
 use App\Database\Db;
+use DateTimeImmutable;
 use Throwable;
 
 final class BreakdownCall
 {
+    private const STATUS_LABELS = [
+        'open' => 'Open',
+        'accepted' => 'Aangenomen',
+        'en_route' => 'Onderweg',
+        'arrived' => 'Aangekomen',
+        'completed' => 'Afgerond',
+        'cancelled' => 'Geannuleerd',
+    ];
+
+    // Toegelaten volgorde: elke status kan maar naar één volgende status.
+    private const NEXT_STATUS = [
+        'accepted' => 'en_route',
+        'en_route' => 'arrived',
+        'arrived' => 'completed',
+    ];
+
     private const SELECT_CALLS =
         'SELECT c.id,
                 c.dossier_number,
@@ -14,9 +31,17 @@ final class BreakdownCall
                 c.location_address,
                 c.problem_description,
                 c.contact_phone,
+                c.technician_payout,
+                c.resolution_notes,
+                c.accepted_at,
+                c.en_route_at,
+                c.arrived_at,
+                c.completed_at,
                 u.first_name,
                 u.last_name,
-                v.license_plate
+                v.license_plate,
+                v.brand,
+                v.model
          FROM breakdown_calls c
          INNER JOIN users u ON u.id = c.customer_id
          INNER JOIN vehicles v ON v.id = c.vehicle_id';
@@ -29,6 +54,10 @@ final class BreakdownCall
     private string $phone;
     private string $customerName;
     private string $licensePlate;
+    private string $vehicleName;
+    private ?string $notes;
+    private ?float $payout;
+    private array $statusTimes;
 
     private function __construct(array $row)
     {
@@ -40,6 +69,15 @@ final class BreakdownCall
         $this->phone = (string) $row['contact_phone'];
         $this->customerName = $row['first_name'] . ' ' . $row['last_name'];
         $this->licensePlate = (string) $row['license_plate'];
+        $this->vehicleName = $row['brand'] . ' ' . $row['model'];
+        $this->notes = $row['resolution_notes'];
+        $this->payout = $row['technician_payout'] === null ? null : (float) $row['technician_payout'];
+        $this->statusTimes = [
+            'accepted' => $row['accepted_at'],
+            'en_route' => $row['en_route_at'],
+            'arrived' => $row['arrived_at'],
+            'completed' => $row['completed_at'],
+        ];
     }
 
     /**
@@ -82,6 +120,50 @@ final class BreakdownCall
         ]);
 
         return self::createFromRows($statement->fetchAll());
+    }
+
+    /**
+     * Lopende oproepen van een klant, plus wat in de laatste 24 uur afgerond is.
+     *
+     * @return self[]
+     */
+    public static function findCurrentByCustomer(int $customerId): array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            self::SELECT_CALLS . '
+             WHERE c.customer_id = :customer_id
+               AND (
+                   c.status IN (:open_status, :accepted_status, :en_route_status, :arrived_status)
+                   OR (c.status = :completed_status AND c.completed_at >= NOW() - INTERVAL 1 DAY)
+               )
+             ORDER BY c.created_at DESC, c.id DESC'
+        );
+        $statement->execute([
+            'customer_id' => $customerId,
+            'open_status' => 'open',
+            'accepted_status' => 'accepted',
+            'en_route_status' => 'en_route',
+            'arrived_status' => 'arrived',
+            'completed_status' => 'completed',
+        ]);
+
+        return self::createFromRows($statement->fetchAll());
+    }
+
+    /**
+     * Geeft null als de oproep niet bestaat of niet bij deze dépanneur hoort.
+     */
+    public static function findByIdForTechnician(int $callId, int $technicianId): ?self
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            self::SELECT_CALLS . '
+             WHERE c.id = :id
+               AND c.technician_id = :technician_id'
+        );
+        $statement->execute(['id' => $callId, 'technician_id' => $technicianId]);
+        $row = $statement->fetch();
+
+        return $row === false ? null : new self($row);
     }
 
     /**
@@ -140,6 +222,37 @@ final class BreakdownCall
         }
     }
 
+    /**
+     * Zet de oproep op en_route of arrived. Afsluiten gebeurt met complete().
+     * Geeft false als de oproep niet van deze dépanneur is of als de volgorde niet klopt.
+     */
+    public static function updateStatus(int $callId, int $technicianId, string $newStatus): bool
+    {
+        return match ($newStatus) {
+            'en_route' => self::changeStatus($callId, $technicianId, $newStatus, 'en_route_at = NOW()'),
+            'arrived' => self::changeStatus($callId, $technicianId, $newStatus, 'arrived_at = NOW()'),
+            default => false,
+        };
+    }
+
+    /**
+     * Sluit het dossier af met notities en de uitbetaling per oproep (standaard 100 euro).
+     */
+    public static function complete(int $callId, int $technicianId, string $notes): bool
+    {
+        return self::changeStatus(
+            $callId,
+            $technicianId,
+            'completed',
+            'completed_at = NOW(),
+             resolution_notes = :notes,
+             technician_payout = (
+                 SELECT t.payout_per_call FROM technicians t WHERE t.user_id = breakdown_calls.technician_id
+             )',
+            ['notes' => $notes]
+        );
+    }
+
     public function getId(): int
     {
         return $this->id;
@@ -180,6 +293,52 @@ final class BreakdownCall
         return $this->licensePlate;
     }
 
+    public function getStatusLabel(): string
+    {
+        return self::STATUS_LABELS[$this->status];
+    }
+
+    /**
+     * De volgende toegelaten status, of null als de oproep afgesloten is.
+     */
+    public function getNextStatus(): ?string
+    {
+        return self::NEXT_STATUS[$this->status] ?? null;
+    }
+
+    public function getVehicleName(): string
+    {
+        return $this->vehicleName;
+    }
+
+    public function getNotes(): ?string
+    {
+        return $this->notes;
+    }
+
+    public function getPayout(): ?float
+    {
+        return $this->payout;
+    }
+
+    /**
+     * Het verloop vanaf aanvaarden: status, Nederlandse naam en tijdstip (null = nog niet gebeurd).
+     */
+    public function getTimeline(): array
+    {
+        $steps = [];
+
+        foreach ($this->statusTimes as $status => $time) {
+            $steps[] = [
+                'status' => $status,
+                'label' => self::STATUS_LABELS[$status],
+                'time' => $time === null ? null : new DateTimeImmutable($time),
+            ];
+        }
+
+        return $steps;
+    }
+
     /**
      * De gegevens die het dashboard van de dépanneur als JSON krijgt.
      */
@@ -189,12 +348,61 @@ final class BreakdownCall
             'id' => $this->getId(),
             'dossierNumber' => $this->getDossierNumber(),
             'status' => $this->getStatus(),
+            'statusLabel' => $this->getStatusLabel(),
             'address' => $this->getAddress(),
             'problem' => $this->getProblem(),
             'phone' => $this->getPhone(),
             'customerName' => $this->getCustomerName(),
             'licensePlate' => $this->getLicensePlate(),
         ];
+    }
+
+    /**
+     * Wijzigt de status enkel als de oproep van deze dépanneur is en nu de vorige status heeft.
+     * $assignments is vaste SQL uit deze klasse; gegevens van de gebruiker gaan via $values.
+     */
+    private static function changeStatus(
+        int $callId,
+        int $technicianId,
+        string $newStatus,
+        string $assignments,
+        array $values = []
+    ): bool {
+        $connection = Db::getInstance()->getConnection();
+        $connection->beginTransaction();
+
+        try {
+            $statement = $connection->prepare(
+                "UPDATE breakdown_calls
+                 SET status = :new_status, $assignments
+                 WHERE id = :id
+                   AND technician_id = :technician_id
+                   AND status = :previous_status"
+            );
+            $statement->execute($values + [
+                'new_status' => $newStatus,
+                'id' => $callId,
+                'technician_id' => $technicianId,
+                'previous_status' => array_search($newStatus, self::NEXT_STATUS, true),
+            ]);
+
+            if ($statement->rowCount() !== 1) {
+                $connection->rollBack();
+
+                return false;
+            }
+
+            CallStatusHistory::add($callId, $newStatus, $technicianId);
+            $connection->commit();
+
+            return true;
+        } catch (Throwable $exception) {
+            if ($connection->inTransaction()) {
+                $connection->rollBack();
+            }
+
+            throw $exception;
+        }
     }
 
     private static function createFromRows(array $rows): array

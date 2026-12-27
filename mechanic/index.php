@@ -93,9 +93,15 @@ require dirname(__DIR__) . '/includes/header.php';
                     </div>
                     <p class="panel__title"><span data-field="problem"></span>, <span data-field="address"></span></p>
                     <p>
-                        <span data-field="dossierNumber"></span>, <span data-field="customerName"></span>,
+                        <a class="no-wrap" data-call-link data-field="dossierNumber"></a>, <span data-field="customerName"></span>,
                         <span class="no-wrap" data-field="licensePlate"></span>, <a class="no-wrap" data-field="phone"></a>
                     </p>
+                    <form class="panel__action" method="post" action="update-status.php">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+                        <input type="hidden" name="call_id">
+                        <button class="btn btn--primary" type="submit" name="status" value="en_route">Ik ben onderweg</button>
+                    </form>
+                    <a class="btn btn--primary panel__action" data-call-link>Status bijwerken</a>
                 </section>
             </template>
         <?php endif; ?>
