@@ -782,6 +782,27 @@ a:hover {
     content: none;
 }
 
+/* Keuzelijst met een knop ernaast, in de laatste kolom van een tabel */
+.table__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: var(--space-2);
+}
+
+.table__form select {
+    flex: 1 1 11rem;
+    min-width: 0;
+    min-height: var(--tap-size);
+    padding: var(--space-2) 0.75rem;
+    border: 1px solid var(--color-graphite);
+    border-radius: var(--radius);
+    background: var(--color-offwhite);
+    color: var(--color-carbon);
+    font: inherit;
+}
+
 /* Tabel zonder titel erboven: geen lege ruimte en geen lijn bovenaan */
 .table:first-child {
     margin-top: 0;
@@ -1410,6 +1431,11 @@ a:hover {
         white-space: nowrap;
     }
 
+    .table__form {
+        width: 11rem;
+        margin-top: 0;
+    }
+
     .table .table__action {
         width: 1%;
         padding-right: 0;
@@ -1527,6 +1553,11 @@ a:hover {
     .site-nav--desktop,
     .site-header__inner {
         gap: 2.5rem;
+    }
+
+    .table__form {
+        flex-wrap: nowrap;
+        width: 21rem;
     }
 
     .page--narrow {

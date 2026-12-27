@@ -15,7 +15,7 @@ final class JsonResponse
 
     public static function sendError(string $message, int $statusCode): void
     {
-        self::send(['error' => $message], $statusCode);
+        self::send(['success' => false, 'message' => $message, 'error' => $message], $statusCode);
     }
 
     /**

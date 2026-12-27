@@ -73,6 +73,24 @@ final class Technician
     }
 
     /**
+     * Dépanneurs die een oproep kunnen krijgen: actief en beschikbaar.
+     *
+     * @return self[]
+     */
+    public static function findAvailable(): array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            self::SELECT_TECHNICIANS . '
+             WHERE u.is_active = 1
+               AND t.availability = :availability
+             ORDER BY u.first_name, u.last_name'
+        );
+        $statement->execute(['availability' => 'available']);
+
+        return array_map(static fn (array $row): self => new self($row), $statement->fetchAll());
+    }
+
+    /**
      * Maakt het account en de dépanneur samen aan: lukt één van de twee niet, dan wordt niets bewaard.
      */
     public static function create(

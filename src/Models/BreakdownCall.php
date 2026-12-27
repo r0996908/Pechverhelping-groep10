@@ -122,6 +122,24 @@ final class BreakdownCall
     }
 
     /**
+     * Alle open oproepen, de oudste eerst.
+     *
+     * @return self[]
+     */
+    public static function findAllOpen(): array
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            self::SELECT_CALLS . '
+             WHERE c.status = :open_status
+               AND c.technician_id IS NULL
+             ORDER BY c.created_at, c.id'
+        );
+        $statement->execute(['open_status' => 'open']);
+
+        return self::createFromRows($statement->fetchAll());
+    }
+
+    /**
      * Oproepen die deze dépanneur aannam en die nog niet afgesloten zijn.
      *
      * @return self[]
@@ -275,6 +293,32 @@ final class BreakdownCall
 
             throw $exception;
         }
+    }
+
+    /**
+     * De admin wijst een dépanneur toe. Geeft false als de oproep niet meer open staat:
+     * van twee admins tegelijk lukt het er maar één.
+     */
+    public static function assignTechnician(int $callId, int $technicianId, int $adminId): bool
+    {
+        return self::updateWithHistory(
+            'UPDATE breakdown_calls
+             SET technician_id = :technician_id,
+                 status = :new_status,
+                 accepted_at = NOW()
+             WHERE id = :id
+               AND status = :open_status
+               AND technician_id IS NULL',
+            [
+                'technician_id' => $technicianId,
+                'new_status' => 'accepted',
+                'id' => $callId,
+                'open_status' => 'open',
+            ],
+            $callId,
+            'accepted',
+            $adminId
+        );
     }
 
     /**

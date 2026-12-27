@@ -113,7 +113,7 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 | Cijfer op een dashboard | `panel stat` met het cijfer in `<strong>`, samen in `stats` |
 | Knop met bevestiging | `<details class="confirm">` met een `<summary class="btn btn--outline">` en het formulier |
 | Tegel met link | `tile`, samen in `tiles` |
-| Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm en `table__action` op de cel met een knop |
+| Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm en `table__action` op de cel met een knop; `table__form` op een formulier met een keuzelijst in die cel |
 | Verloop van een oproep | zet `$timeline = $call->getTimeline();` en laad `includes/timeline.php` |
 | Melding | `alert alert--error`, `alert alert--success` |
 | Status | `badge badge--open`, met de statusnaam of beschikbaarheid uit de database |
