@@ -966,6 +966,20 @@ a:hover {
     border-color: var(--color-offwhite);
 }
 
+/* Voertuigen van een klant in een tabel: per regel de wagen en zijn lidmaatschap */
+.vehicle-list {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.vehicle-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
 /* Tegels: soorten pech en snelkoppelingen -------------------------------- */
 
 .tiles {
@@ -1456,6 +1470,10 @@ a:hover {
     .table td:first-child {
         font-size: var(--font-size-base);
         white-space: nowrap;
+    }
+
+    .vehicle-list li {
+        justify-content: flex-start;
     }
 
     .table__form {

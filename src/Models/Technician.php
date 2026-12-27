@@ -61,15 +61,29 @@ final class Technician
     }
 
     /**
+     * Alle dépanneurs voor de admin, ook wie nog geen oproep afhandelde.
+     * De status staat in de ON: in een WHERE zou die dépanneurs zonder afgeronde oproep weglaten.
+     *
      * @return self[]
      */
-    public static function findAll(): array
+    public static function findAllWithStats(): array
     {
-        $rows = Db::getInstance()->getConnection()
-            ->query(self::SELECT_TECHNICIANS . ' ORDER BY u.first_name, u.last_name')
-            ->fetchAll();
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT t.user_id, t.region_id, t.availability,
+                    r.name AS region_name,
+                    u.first_name, u.last_name,
+                    COUNT(c.id) AS completed_calls,
+                    COALESCE(SUM(c.technician_payout), 0) AS total_payout
+             FROM technicians t
+             INNER JOIN users u ON u.id = t.user_id
+             INNER JOIN regions r ON r.id = t.region_id
+             LEFT JOIN breakdown_calls c ON c.technician_id = t.user_id AND c.status = :completed_status
+             GROUP BY t.user_id, t.region_id, t.availability, r.name, u.first_name, u.last_name
+             ORDER BY u.first_name, u.last_name'
+        );
+        $statement->execute(['completed_status' => 'completed']);
 
-        return array_map(static fn (array $row): self => new self($row), $rows);
+        return array_map(static fn (array $row): self => new self($row), $statement->fetchAll());
     }
 
     /**
