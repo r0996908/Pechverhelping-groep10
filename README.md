@@ -107,8 +107,9 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 | Knop | `btn` (op een lichte kaart), `btn btn--primary` (hoofdknop, amber), `btn btn--outline` (navigatie) |
 | Formulier | `form` op het `<form>`, met een `<label>` per veld; `form__row` zet twee velden naast elkaar |
 | Lichte kaart | `card`, in een lijst `card-list`; `card__header`, `card__title` en `card__row` voor de inhoud |
-| Donkerblauwe kaart | `panel`, met `panel__label` en `panel__title` voor de tekst |
+| Donkerblauwe kaart | `panel`, met `panel__label` en `panel__title` voor de tekst en `panel__action` voor de knop; `panel panel--outline` zonder vulling |
 | Kaarten over de volle breedte onder elkaar | `stack` |
+| Twee kolommen op een groot scherm | `columns` |
 | Cijfer op een dashboard | `panel stat` met het cijfer in `<strong>`, samen in `stats` |
 | Tegel met link | `tile`, samen in `tiles` |
 | Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm en `table__action` op de cel met een knop |

@@ -460,6 +460,14 @@ a:hover {
     font: inherit; /* 16 px: zo zoomt een iPhone niet in bij het invullen */
 }
 
+/* Groeit mee met de tekst in browsers die dat kennen */
+.form textarea {
+    field-sizing: content;
+    max-height: 20rem;
+    font-weight: 400;
+    resize: vertical;
+}
+
 .form ::placeholder {
     color: var(--color-graphite);
     opacity: 1;
@@ -557,6 +565,16 @@ a:hover {
     gap: var(--space-5);
 }
 
+.stack--spaced {
+    margin-bottom: var(--space-5);
+}
+
+/* Twee kolommen op een groot scherm: links de actie, rechts de gegevens */
+.columns {
+    display: grid;
+    gap: var(--space-5);
+}
+
 /* Een lege melding neemt geen plaats in */
 .stack > :empty {
     position: absolute;
@@ -617,6 +635,30 @@ a:hover {
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: -0.03em;
+}
+
+.panel__action {
+    margin-top: var(--space-4);
+}
+
+.panel__action .btn {
+    justify-self: start;
+}
+
+/* Rustige kaart zonder vulling: enkel gegevens */
+.panel--outline {
+    background: transparent;
+}
+
+.panel--outline .card__row {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    margin-top: var(--space-5);
+}
+
+.panel--outline .card__row strong {
+    min-width: 0;
+    text-align: right;
 }
 
 .panel .card__row {
@@ -729,6 +771,11 @@ a:hover {
 }
 
 /* Verloop van een oproep: .is-done is voorbij, aria-current="step" is bezig */
+.panel .timeline {
+    margin-top: var(--space-2);
+    color: var(--color-offwhite);
+}
+
 .timeline li {
     display: flex;
     align-items: center;
@@ -1264,6 +1311,10 @@ a:hover {
 
     .panel__title {
         font-size: 2.375rem;
+    }
+
+    .columns {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     }
 
     .stats {
