@@ -97,6 +97,8 @@ Op een gsm staat de navigatie van een ingelogde gebruiker onderaan het scherm. H
 
 De pagina eindigt met `<?php require dirname(__DIR__) . '/includes/footer.php'; ?>`.
 
+Heeft één pagina een eigen script nodig, zet dan `$pageScript = 'js/bestand.js';` vóór de header. Een PHP-bestand voor AJAX begint met `JsonResponse::requireRole('rol')` en antwoordt met `JsonResponse::send()` of `JsonResponse::sendError()`.
+
 Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de loginpagina). Pas het daar aan zodra het oproepformulier bestaat.
 
 | Onderdeel | Klassen |
@@ -105,10 +107,11 @@ Alle knoppen "Vraag pechhulp" gaan naar `$assistanceUrl` in `header.php` (nu de 
 | Knop | `btn` (op een lichte kaart), `btn btn--primary` (hoofdknop, amber), `btn btn--outline` (navigatie) |
 | Formulier | `form` op het `<form>`, met een `<label>` per veld; `form__row` zet twee velden naast elkaar |
 | Lichte kaart | `card`, in een lijst `card-list`; `card__header`, `card__title` en `card__row` voor de inhoud |
-| Donkerblauwe kaart | `panel` |
+| Donkerblauwe kaart | `panel`, met `panel__label` en `panel__title` voor de tekst |
+| Kaarten over de volle breedte onder elkaar | `stack` |
 | Cijfer op een dashboard | `panel stat` met het cijfer in `<strong>`, samen in `stats` |
 | Tegel met link | `tile`, samen in `tiles` |
-| Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm |
+| Tabel | `<table class="table">` in een `card`, met `data-label="kolomnaam"` op elke `<td>` voor de gsm en `table__action` op de cel met een knop |
 | Verloop van een oproep | `<ol class="timeline">`, met `is-done` of `aria-current="step"` op een `<li>` |
 | Melding | `alert alert--error`, `alert alert--success` |
 | Status | `badge badge--open`, met de statusnaam uit de database |
