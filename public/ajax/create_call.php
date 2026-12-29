@@ -80,11 +80,22 @@ if ($locationLng !== null && ($locationLng < -180 || $locationLng > 180)) {
     JsonResponse::sendError('De lengtegraad ligt buiten het toegestane bereik.', 422);
 }
 
-$usedCalls = Membership::usedCalls((int) $membership['id']);
+$usedCalls = BreakdownCall::countInMembershipYear((int) $membership['id']);
 $callNumber = $usedCalls + 1;
 $freeCalls = (int) $membership['free_calls'];
 $isExtraPaid = $callNumber > $freeCalls ? 1 : 0;
 $customerFee = $isExtraPaid === 1 ? 80.0 : 0.0;
+$warningAcknowledged = ($_POST['warning_acknowledged'] ?? '') === '1';
+
+if ($isExtraPaid === 1 && !$warningAcknowledged) {
+    JsonResponse::send([
+        'success' => false,
+        'code' => 'confirmation_required',
+        'message' => 'Bevestiging nodig: dit is je ' . $callNumber . 'e oproep, die kost €80.',
+        'call_number' => $callNumber,
+        'fee_excl_vat' => $customerFee,
+    ], 409);
+}
 
 try {
     $call = BreakdownCall::create([
@@ -100,6 +111,7 @@ try {
         'contact_email' => $validator->getValue('contact_email'),
         'call_number_in_year' => $callNumber,
         'is_extra_paid' => $isExtraPaid,
+        'warning_acknowledged' => $isExtraPaid === 1 ? 1 : 0,
         'customer_fee_excl_vat' => $customerFee,
     ]);
 
@@ -109,7 +121,7 @@ try {
         'call_id' => $call['id'],
         'dossier_number' => $call['dossier_number'],
     ], 201);
-} catch (\PDOException | \RuntimeException $exception) {
+} catch (\Throwable $exception) {
     error_log($exception->getMessage());
     JsonResponse::sendError('Je oproep kon niet worden aangemaakt. Probeer het opnieuw.', 500);
 }

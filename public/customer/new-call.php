@@ -106,6 +106,14 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
                 </div>
             </div>
 
+            <div class="form__field" id="extra-call-warning" role="alert" hidden>
+                <p id="extra-call-warning-text"></p>
+                <label>
+                    <input type="checkbox" name="warning_acknowledged" id="warning_acknowledged" value="1">
+                    Ik bevestig dat ik deze extra oproep wil aanvragen en €80 (excl. btw) betaal.
+                </label>
+            </div>
+
             <button class="btn btn--primary" id="submit-call" type="submit">Oproep versturen</button>
         </form>
 

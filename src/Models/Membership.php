@@ -31,18 +31,7 @@ final class Membership
 
     public static function usedCalls(int $membershipId): int
     {
-        $statement = Db::getInstance()->getConnection()->prepare(
-            'SELECT COUNT(*)
-             FROM breakdown_calls
-             WHERE membership_id = :membership_id
-               AND status <> :cancelled_status'
-        );
-        $statement->execute([
-            'membership_id' => $membershipId,
-            'cancelled_status' => 'cancelled',
-        ]);
-
-        return (int) $statement->fetchColumn();
+        return BreakdownCall::countInMembershipYear($membershipId);
     }
 
     public static function findActiveByVehicle(int $customerId, int $vehicleId): ?array

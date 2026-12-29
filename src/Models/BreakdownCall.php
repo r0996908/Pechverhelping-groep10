@@ -272,8 +272,24 @@ final class BreakdownCall
         return $row === false ? null : new self($row);
     }
 
+    public static function countInMembershipYear(int $membershipId): int
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT COUNT(*)
+             FROM breakdown_calls
+             WHERE membership_id = :membership_id
+               AND status <> :cancelled_status'
+        );
+        $statement->execute([
+            'membership_id' => $membershipId,
+            'cancelled_status' => 'cancelled',
+        ]);
+
+        return (int) $statement->fetchColumn();
+    }
+
     /**
-     * Maakt een oproep en de eerste statusgeschiedenisregel in één transactie.
+     * Maakt een oproep, optionele extra-betalingsregel en statusgeschiedenis in één transactie.
      *
      * @param array<string, mixed> $data
      * @return array{id: int, dossier_number: string}
@@ -302,6 +318,7 @@ final class BreakdownCall
                     contact_email,
                     call_number_in_year,
                     is_extra_paid,
+                    warning_acknowledged,
                     customer_fee_excl_vat
                  ) VALUES (
                     :dossier_number,
@@ -318,6 +335,7 @@ final class BreakdownCall
                     :contact_email,
                     :call_number_in_year,
                     :is_extra_paid,
+                    :warning_acknowledged,
                     :customer_fee_excl_vat
                  )'
             );
@@ -336,9 +354,19 @@ final class BreakdownCall
                 'contact_email' => (string) $data['contact_email'],
                 'call_number_in_year' => (int) $data['call_number_in_year'],
                 'is_extra_paid' => (int) $data['is_extra_paid'],
+                'warning_acknowledged' => (int) ($data['warning_acknowledged'] ?? 0),
                 'customer_fee_excl_vat' => (float) $data['customer_fee_excl_vat'],
             ]);
             $callId = (int) $connection->lastInsertId();
+
+            if ((int) $data['is_extra_paid'] === 1) {
+                Payment::create([
+                    'customer_id' => (int) $data['customer_id'],
+                    'membership_id' => (int) $data['membership_id'],
+                    'call_id' => $callId,
+                    'amount_excl_vat' => (float) $data['customer_fee_excl_vat'],
+                ], $connection);
+            }
 
             $statement = $connection->prepare(
                 'INSERT INTO call_status_history (call_id, status, changed_by)
