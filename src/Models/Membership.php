@@ -3,9 +3,27 @@
 namespace App\Models;
 
 use App\Database\Db;
+use PDO;
 
 final class Membership
 {
+    public static function activate(PDO $connection, int $membershipId): bool
+    {
+        $statement = $connection->prepare(
+            'UPDATE memberships
+             SET status = :active_status
+             WHERE id = :membership_id
+               AND status = :pending_status'
+        );
+        $statement->execute([
+            'active_status' => 'active',
+            'membership_id' => $membershipId,
+            'pending_status' => 'pending',
+        ]);
+
+        return $statement->rowCount() === 1;
+    }
+
     public static function findByCustomer(int $customerId): array
     {
         $statement = Db::getInstance()->getConnection()->prepare(
@@ -16,6 +34,10 @@ final class Membership
                     m.end_date,
                     m.status,
                     m.free_calls,
+                    m.base_price_excl_vat,
+                    m.discount_percent,
+                    m.price_excl_vat,
+                    m.vat_percent,
                     v.license_plate,
                     v.brand,
                     v.model
