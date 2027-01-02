@@ -15,7 +15,7 @@ $error = '';
 $isCreated = isset($_GET['created']);
 
 try {
-    $technicians = Technician::findAll();
+    $technicians = Technician::findAllWithStats();
 } catch (\PDOException | \RuntimeException $exception) {
     error_log($exception->getMessage());
     $error = 'De pechverhelpers konden niet worden geladen. Probeer het later opnieuw.';
