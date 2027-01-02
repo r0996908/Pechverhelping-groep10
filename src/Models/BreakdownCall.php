@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Database\Db;
+use App\Services\CaseNumberGenerator;
 use DateTimeImmutable;
+use RuntimeException;
 use Throwable;
 
 final class BreakdownCall
@@ -23,6 +25,8 @@ final class BreakdownCall
         'en_route' => 'arrived',
         'arrived' => 'completed',
     ];
+
+    private const CREATE_LOCK = 'pechverhelping_new_call';
 
     private const SELECT_CALLS =
         'SELECT c.id,
@@ -269,6 +273,141 @@ final class BreakdownCall
         $row = $statement->fetch();
 
         return $row === false ? null : new self($row);
+    }
+
+    public static function countInMembershipYear(int $membershipId): int
+    {
+        $statement = Db::getInstance()->getConnection()->prepare(
+            'SELECT COUNT(*)
+             FROM breakdown_calls
+             WHERE membership_id = :membership_id
+               AND status <> :cancelled_status'
+        );
+        $statement->execute([
+            'membership_id' => $membershipId,
+            'cancelled_status' => 'cancelled',
+        ]);
+
+        return (int) $statement->fetchColumn();
+    }
+
+    /**
+     * Maakt een oproep, optionele extra-betalingsregel en statusgeschiedenis in één transactie.
+     * Geeft null als er intussen een andere oproep bijkwam: dan klopt het volgnummer niet meer.
+     *
+     * @param array<string, mixed> $data
+     * @return array{id: int, dossier_number: string}|null
+     */
+    public static function create(array $data): ?array
+    {
+        $connection = Db::getInstance()->getConnection();
+
+        // Eén nieuwe oproep tegelijk: anders krijgen twee klanten hetzelfde dossiernummer,
+        // of zijn twee oproepen van dezelfde klant allebei de gratis 3e.
+        $statement = $connection->prepare('SELECT GET_LOCK(:name, :seconds)');
+        $statement->execute(['name' => self::CREATE_LOCK, 'seconds' => 10]);
+        if ((int) $statement->fetchColumn() !== 1) {
+            throw new RuntimeException('The lock for a new breakdown call could not be obtained.');
+        }
+
+        try {
+            return self::insertWithHistory($data);
+        } finally {
+            $connection->prepare('DO RELEASE_LOCK(:name)')->execute(['name' => self::CREATE_LOCK]);
+        }
+    }
+
+    private static function insertWithHistory(array $data): ?array
+    {
+        $connection = Db::getInstance()->getConnection();
+        $connection->beginTransaction();
+
+        try {
+            if (self::countInMembershipYear((int) $data['membership_id']) + 1 !== (int) $data['call_number_in_year']) {
+                $connection->rollBack();
+
+                return null;
+            }
+
+            $dossierNumber = CaseNumberGenerator::generate($connection);
+
+            $statement = $connection->prepare(
+                'INSERT INTO breakdown_calls (
+                    dossier_number,
+                    customer_id,
+                    vehicle_id,
+                    membership_id,
+                    region_id,
+                    status,
+                    location_address,
+                    location_lat,
+                    location_lng,
+                    problem_description,
+                    contact_phone,
+                    contact_email,
+                    call_number_in_year,
+                    is_extra_paid,
+                    warning_acknowledged,
+                    customer_fee_excl_vat
+                 ) VALUES (
+                    :dossier_number,
+                    :customer_id,
+                    :vehicle_id,
+                    :membership_id,
+                    :region_id,
+                    :status,
+                    :location_address,
+                    :location_lat,
+                    :location_lng,
+                    :problem_description,
+                    :contact_phone,
+                    :contact_email,
+                    :call_number_in_year,
+                    :is_extra_paid,
+                    :warning_acknowledged,
+                    :customer_fee_excl_vat
+                 )'
+            );
+            $statement->execute([
+                'dossier_number' => $dossierNumber,
+                'customer_id' => (int) $data['customer_id'],
+                'vehicle_id' => (int) $data['vehicle_id'],
+                'membership_id' => (int) $data['membership_id'],
+                'region_id' => (int) $data['region_id'],
+                'status' => 'open',
+                'location_address' => (string) $data['location_address'],
+                'location_lat' => $data['location_lat'],
+                'location_lng' => $data['location_lng'],
+                'problem_description' => (string) $data['problem_description'],
+                'contact_phone' => (string) $data['contact_phone'],
+                'contact_email' => (string) $data['contact_email'],
+                'call_number_in_year' => (int) $data['call_number_in_year'],
+                'is_extra_paid' => (int) $data['is_extra_paid'],
+                'warning_acknowledged' => (int) ($data['warning_acknowledged'] ?? 0),
+                'customer_fee_excl_vat' => (float) $data['customer_fee_excl_vat'],
+            ]);
+            $callId = (int) $connection->lastInsertId();
+
+            if ((int) $data['is_extra_paid'] === 1) {
+                Payment::createForExtraCall([
+                    'customer_id' => (int) $data['customer_id'],
+                    'membership_id' => (int) $data['membership_id'],
+                    'call_id' => $callId,
+                    'amount_excl_vat' => (float) $data['customer_fee_excl_vat'],
+                ], $connection);
+            }
+
+            CallStatusHistory::add($callId, 'open', (int) $data['customer_id']);
+
+            $connection->commit();
+
+            return ['id' => $callId, 'dossier_number' => $dossierNumber];
+        } catch (Throwable $exception) {
+            if ($connection->inTransaction()) {
+                $connection->rollBack();
+            }
+            throw $exception;
+        }
     }
 
     /**

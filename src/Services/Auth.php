@@ -171,6 +171,10 @@ final class Auth
         if (in_array(basename($directory), ['admin', 'mechanic', 'customer'], true)) {
             $directory = dirname($directory);
         }
+        // public/customer/ ligt nog een map dieper
+        if (basename($directory) === 'public') {
+            $directory = dirname($directory);
+        }
 
         if ($directory === '.' || $directory === DIRECTORY_SEPARATOR) {
             return '';

@@ -157,6 +157,12 @@ final class Validator
         return $this->errors[$field] ?? '';
     }
 
+    /** @return array<string, string> */
+    public function getErrors(): array
+    {
+        return $this->errors;
+    }
+
     public function getValue(string $field): string
     {
         return $this->values[$field] ?? '';

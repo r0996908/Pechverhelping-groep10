@@ -115,6 +115,14 @@ require dirname(__DIR__) . '/includes/header.php';
                 </a>
             </li>
             <li>
+                <a class="tile" href="customers.php">
+                    <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#user"></use></svg>
+                    <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>
+                    <span class="tile__name">Klanten</span>
+                    <span class="tile__hint">Hun voertuigen, lidmaatschappen en oproepen</span>
+                </a>
+            </li>
+            <li>
                 <a class="tile" href="technicians.php">
                     <svg class="icon" aria-hidden="true"><use href="../images/icons.svg#tow"></use></svg>
                     <svg class="icon icon--arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"></use></svg>

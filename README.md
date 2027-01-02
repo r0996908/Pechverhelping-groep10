@@ -68,6 +68,7 @@ Regels voor elke nieuwe pagina en elk nieuw endpoint:
 - **Uitvoer** van gebruikersdata gaat door `htmlspecialchars($waarde, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`. In JavaScript: `textContent`, geen `innerHTML`.
 - **Formulieren** sturen `Csrf::getToken()` mee in een verborgen veld `csrf_token`. De pagina die de POST verwerkt controleert het met `Csrf::isValid()`.
 - **Invoer**: controleer elk formulier met `App\Services\Validator` (bv. `$validator->checkEmail('email')`) en toon de fouten met `includes/field.php`. Zet ook `$pageScript = 'js/form.js'`: dat toont dezelfde fouten al vóór het versturen.
+- **Oproep aanvragen**: `public/customer/new-call.php` stuurt het formulier naar `public/ajax/create_call.php`. `BreakdownCall::create()` maakt één oproep tegelijk aan, zodat dossiernummers uniek blijven en het aantal gratis oproepen klopt.
 - **Rollen**: begin een pagina met `Auth::requireRole('admin')` (of `customer`, `technician`) en een AJAX-endpoint met `JsonResponse::requireRole(...)`.
 - **Eigen gegevens**: haal de gebruiker uit `Auth::getUserId()`, nooit uit het formulier of de URL.
 - **Wachtwoorden** en `.env` komen nooit in git. Het testwachtwoord uit `database/README.md` is openbaar: gebruik het nooit op de live site.
