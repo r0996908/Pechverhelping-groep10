@@ -1,27 +1,32 @@
 <?php
 
 use App\Services\Auth;
+use App\Services\Csrf;
+use App\Services\Validator;
 
 require __DIR__ . '/vendor/autoload.php';
 
 $error = '';
+$validator = new Validator();
 
 if (Auth::isLoggedIn()) {
     Auth::redirectToDashboard();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $validator = new Validator($_POST);
+    $validator->checkEmail('email');
+    if ($validator->getPassword('password') === '') {
+        $validator->addError('password', 'Vul dit veld in.');
+    }
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
-    } elseif (!is_string($email) || !is_string($password)) {
-        $error = 'E-mailadres of wachtwoord is onjuist.';
+    } elseif (!$validator->isValid()) {
+        $error = Validator::ERROR_SUMMARY;
     } else {
         try {
-            if (Auth::login($email, $password, 'customer')) {
+            if (Auth::login($validator->getValue('email'), $validator->getPassword('password'))) {
                 Auth::redirectToDashboard();
             }
 
@@ -33,41 +38,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
+
+$pageTitle = 'Inloggen';
+$activePage = 'login.php';
+$pageClass = 'page--narrow page--login';
+$pageScript = 'js/form.js';
+
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inloggen</title>
-</head>
-<body>
-    <main>
         <h1>Inloggen</h1>
-        <p>Snel geholpen bij pech – live via GitHub Actions 🚀 (Versie 1.1)</p>
+        <p>Log in om pechhulp te vragen of je lidmaatschap te bekijken.</p>
 
-        <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <?php require __DIR__ . '/includes/alert.php'; ?>
 
-        <form method="post" action="login.php">
+        <form class="form" method="post" action="login.php">
             <input
                 type="hidden"
                 name="csrf_token"
                 value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
             >
 
-            <label for="email">E-mailadres</label>
-            <input id="email" name="email" type="email" autocomplete="username" required>
+            <?php foreach ([
+                ['name' => 'email', 'label' => 'E-mailadres', 'type' => 'email', 'maxlength' => 100, 'autocomplete' => 'username'],
+                ['name' => 'password', 'label' => 'Wachtwoord', 'type' => 'password', 'autocomplete' => 'current-password'],
+            ] as $field): ?>
+                <?php require __DIR__ . '/includes/field.php'; ?>
+            <?php endforeach; ?>
 
-            <label for="password">Wachtwoord</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
-
-            <button type="submit">Inloggen</button>
+            <button class="btn btn--primary" type="submit">Inloggen</button>
         </form>
 
         <p>Wil je klant worden? <a href="signup.php">Registreer je hier</a>.</p>
-    </main>
-</body>
-</html>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

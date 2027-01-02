@@ -3,5 +3,5 @@
 <FilesMatch "^\.">
 Require all denied
 </FilesMatch>
-RedirectMatch 404 ^/(._/)?(src|vendor)/
-RedirectMatch 404 ^/(._/)?(bootstrap\.php|composer\.(json|lock))$
+RedirectMatch 404 ^/(.*/)?(src|vendor|includes|database)/
+RedirectMatch 404 ^/(.*/)?composer\.(json|lock)$

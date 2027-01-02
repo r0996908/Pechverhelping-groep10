@@ -36,10 +36,10 @@ final class Auth
             throw new RuntimeException('The session ID could not be regenerated.');
         }
 
+        // Ook het CSRF-token van vóór het inloggen vervalt hier.
         $_SESSION = [
             'user_id' => $user->getId(),
             'role' => $user->getRole(),
-            'csrf_token' => bin2hex(random_bytes(32)),
         ];
 
         return true;
@@ -107,24 +107,20 @@ final class Auth
         }
     }
 
+    /**
+     * Nieuwe code gebruikt Csrf::getToken(). Deze methode blijft voor de branches die nog niet gemerged zijn.
+     */
     public static function getCsrfToken(): string
     {
-        self::startSession();
-
-        if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-        }
-
-        return $_SESSION['csrf_token'];
+        return Csrf::getToken();
     }
 
+    /**
+     * Nieuwe code gebruikt Csrf::isValid(). Deze methode blijft voor de branches die nog niet gemerged zijn.
+     */
     public static function isCsrfTokenValid(string $token): bool
     {
-        self::startSession();
-
-        return isset($_SESSION['csrf_token'])
-            && is_string($_SESSION['csrf_token'])
-            && hash_equals($_SESSION['csrf_token'], $token);
+        return Csrf::isValid($token);
     }
 
     public static function redirectToDashboard(): void
@@ -144,7 +140,7 @@ final class Auth
         exit;
     }
 
-    private static function startSession(): void
+    public static function startSession(): void
     {
         if (session_status() === PHP_SESSION_ACTIVE) {
             return;
@@ -173,6 +169,10 @@ final class Auth
         $directory = dirname($scriptName);
 
         if (in_array(basename($directory), ['admin', 'mechanic', 'customer'], true)) {
+            $directory = dirname($directory);
+        }
+        // public/customer/ ligt nog een map dieper
+        if (basename($directory) === 'public') {
             $directory = dirname($directory);
         }
 

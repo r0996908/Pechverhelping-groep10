@@ -2,141 +2,112 @@
 
 use App\Models\User;
 use App\Services\Auth;
+use App\Services\Csrf;
+use App\Services\Validator;
 
 require __DIR__ . '/vendor/autoload.php';
 
 $error = '';
+$validator = new Validator();
 
 if (Auth::isLoggedIn()) {
     Auth::redirectToDashboard();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? '';
-    $username = $_POST['username'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
-    $firstName = $_POST['first_name'] ?? '';
-    $lastName = $_POST['last_name'] ?? '';
-    $phone = $_POST['phone'] ?? '';
-    $passwordConfirmation = $_POST['password_confirmation'] ?? '';
+    $validator = new Validator($_POST);
+    $validator->checkText('username', 50);
+    $validator->checkEmail('email');
+    $validator->checkText('first_name', 50);
+    $validator->checkText('last_name', 50);
+    $validator->checkPhone('phone');
+    $validator->checkPassword('password', 'password_confirmation');
 
-    if (!is_string($csrfToken) || !Auth::isCsrfTokenValid($csrfToken)) {
+    if (!Csrf::isValid($_POST['csrf_token'] ?? '')) {
         $error = 'Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.';
-    } elseif (
-        !is_string($username)
-        || !is_string($email)
-        || !is_string($password)
-        || !is_string($firstName)
-        || !is_string($lastName)
-        || !is_string($phone)
-        || !is_string($passwordConfirmation)
-    ) {
-        $error = 'Vul alle velden geldig in.';
     } else {
-        $username = trim($username);
-        $firstName = trim($firstName);
-        $lastName = trim($lastName);
-        $email = strtolower(trim($email));
-        $phone = trim($phone);
-
-        if (
-            $username === ''
-            || $firstName === ''
-            || $lastName === ''
-            || $phone === ''
-            || !filter_var($email, FILTER_VALIDATE_EMAIL)
-        ) {
-            $error = 'Vul alle gegevens in met een geldig e-mailadres.';
-        } elseif (strlen($password) < 8) {
-            $error = 'Kies een wachtwoord van minimaal 8 tekens.';
-        } elseif (strlen($password) > 72) {
-            $error = 'Het wachtwoord mag maximaal 72 bytes lang zijn.';
-        } elseif (!hash_equals($password, $passwordConfirmation)) {
-            $error = 'De wachtwoorden komen niet overeen.';
-        } else {
-            try {
-                if (User::accountExists($username, $email)) {
-                    $error = 'Deze gebruikersnaam of dit e-mailadres is al in gebruik.';
-                } else {
-                    $options = ['cost' => 12];
-                    $passwordHash = password_hash($password, PASSWORD_BCRYPT, $options);
-                    if ($passwordHash === false) {
-                        throw new RuntimeException('The password could not be hashed.');
-                    }
-
-                    User::createCustomer($username, $email, $passwordHash, $firstName, $lastName, $phone);
-                    if (Auth::login($email, $password, 'customer')) {
-                        header('Location: billing-address.php', true, 303);
-                        exit;
-                    }
-
-                    $error = 'Je account is aangemaakt, maar automatisch inloggen is niet gelukt. Log in via de loginpagina.';
+        try {
+            if (!$validator->hasError('username') && !$validator->hasError('email')) {
+                foreach (User::findTakenFields($validator->getValue('username'), $validator->getValue('email')) as $field) {
+                    $validator->addError($field, 'Dit is al in gebruik. Kies iets anders.');
                 }
-            } catch (\PDOException | \RuntimeException $exception) {
-                error_log($exception->getMessage());
-                $error = 'Registreren is momenteel niet mogelijk. Probeer het later opnieuw.';
             }
+
+            if ($validator->isValid()) {
+                $email = $validator->getValue('email');
+                $password = $validator->getPassword('password');
+
+                User::createCustomer(
+                    $validator->getValue('username'),
+                    $email,
+                    password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]),
+                    $validator->getValue('first_name'),
+                    $validator->getValue('last_name'),
+                    $validator->getValue('phone')
+                );
+                if (Auth::login($email, $password, 'customer')) {
+                    header('Location: billing-address.php', true, 303);
+                    exit;
+                }
+
+                $error = 'Je account is aangemaakt, maar automatisch inloggen is niet gelukt. Log in via de loginpagina.';
+            } else {
+                $error = Validator::ERROR_SUMMARY;
+            }
+        } catch (\PDOException | \RuntimeException $exception) {
+            error_log($exception->getMessage());
+            $error = 'Registreren is momenteel niet mogelijk. Probeer het later opnieuw.';
         }
     }
 }
 
-$csrfToken = Auth::getCsrfToken();
+$csrfToken = Csrf::getToken();
+
+$pageTitle = 'Klant registreren';
+$activePage = 'signup.php';
+$pageClass = 'page--narrow page--signup';
+$pageScript = 'js/form.js';
+
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klant registreren</title>
-</head>
-<body>
-    <main>
         <h1>Klant worden</h1>
 
-        <?php if ($error !== ''): ?>
-            <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-        <?php endif; ?>
+        <?php require __DIR__ . '/includes/alert.php'; ?>
 
-        <form method="post" action="signup.php">
+        <form class="form" method="post" action="signup.php">
             <input
                 type="hidden"
                 name="csrf_token"
                 value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
             >
 
-            <label for="username">Gebruikersnaam</label>
-            <input id="username" name="username" autocomplete="username" required>
+            <?php foreach ([
+                ['name' => 'username', 'label' => 'Gebruikersnaam', 'maxlength' => 50, 'autocomplete' => 'username'],
+                ['name' => 'email', 'label' => 'E-mailadres', 'type' => 'email', 'maxlength' => 100, 'autocomplete' => 'email'],
+                ['name' => 'password', 'label' => 'Wachtwoord (minimaal 8 tekens)', 'type' => 'password', 'minlength' => 8, 'autocomplete' => 'new-password'],
+            ] as $field): ?>
+                <?php require __DIR__ . '/includes/field.php'; ?>
+            <?php endforeach; ?>
 
-            <label for="email">E-mailadres</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
+            <div class="form__row">
+                <?php foreach ([
+                    ['name' => 'first_name', 'label' => 'Voornaam', 'maxlength' => 50, 'autocomplete' => 'given-name'],
+                    ['name' => 'last_name', 'label' => 'Achternaam', 'maxlength' => 50, 'autocomplete' => 'family-name'],
+                ] as $field): ?>
+                    <?php require __DIR__ . '/includes/field.php'; ?>
+                <?php endforeach; ?>
+            </div>
 
-            <label for="password">Wachtwoord (minimaal 8 tekens)</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <?php foreach ([
+                ['name' => 'phone', 'label' => 'Telefoonnummer', 'type' => 'tel', 'maxlength' => 20, 'autocomplete' => 'tel'],
+                ['name' => 'password_confirmation', 'label' => 'Herhaal wachtwoord', 'type' => 'password', 'minlength' => 8, 'autocomplete' => 'new-password'],
+            ] as $field): ?>
+                <?php require __DIR__ . '/includes/field.php'; ?>
+            <?php endforeach; ?>
 
-            <label for="first_name">Voornaam</label>
-            <input id="first_name" name="first_name" autocomplete="given-name" required>
-
-            <label for="last_name">Achternaam</label>
-            <input id="last_name" name="last_name" autocomplete="family-name" required>
-
-            <label for="phone">Telefoonnummer</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
-
-            <label for="password_confirmation">Herhaal wachtwoord</label>
-            <input
-                id="password_confirmation"
-                name="password_confirmation"
-                type="password"
-                autocomplete="new-password"
-                minlength="8"
-                required
-            >
-
-            <button type="submit">Account aanmaken</button>
+            <button class="btn btn--primary" type="submit">Account aanmaken</button>
         </form>
 
         <p>Heb je al een account? <a href="login.php">Log in</a>.</p>
-    </main>
-</body>
-</html>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

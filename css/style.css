@@ -1,0 +1,1723 @@
+/* ==========================================================================
+   Pechverhelping - het enige stylesheet van de app.
+   Volgorde: variabelen, basis, header en footer, componenten, startpagina,
+   grotere schermen. Mobile-first: de basisregels zijn voor een gsm (360 px).
+   Het ontwerp staat in Figma: donkere pagina's, donkerblauwe en lichte kaarten.
+   ========================================================================== */
+
+@font-face {
+    font-family: "Manrope";
+    src: url("../fonts/manrope.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+:root {
+    /* Kleuren */
+    --color-carbon: #202124;    /* achtergrond van elke pagina en tekst op licht */
+    --color-navy: #13243a;      /* donkere kaarten en knoppen op een lichte kaart */
+    --color-graphite: #454a50;  /* fijne randen op donker, tweede tekstkleur op licht */
+    --color-concrete: #d6d8d5;  /* tweede tekstkleur op donker, lijnen op licht */
+    --color-offwhite: #f8f8f5;  /* tekst op donker, lichte kaarten en invoervelden */
+    --color-amber: #e5b94f;     /* hoofdknoppen, cijfers en waarschuwingen; nooit tekst op licht */
+
+    /* Afgeleide tinten */
+    --color-amber-dark: #d3a438;
+    --color-amber-tint: #f7ebcd;
+    --color-line: rgb(248 248 245 / 0.35);
+    --gradient-panel: linear-gradient(90deg, var(--color-graphite), var(--color-navy) 54%, var(--color-carbon));
+
+    /* Typografie */
+    --font-base: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-size-small: 0.875rem;
+    --font-size-nav: 0.9375rem;
+    --font-size-base: 1rem;
+    --font-size-lead: 1.125rem;
+    --font-size-h3: 1.375rem;
+    --font-size-h2: 1.75rem;
+    --font-size-h1: 2.125rem;
+    --font-size-strip: 1.75rem;
+    --font-size-price: 4rem;
+    --line-height: 1.6;
+
+    /* Afstanden */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2.5rem;
+    --section: 3.5rem;
+
+    /* Vormen en maten */
+    --radius: 0.5rem;
+    --radius-card: 1.25rem;
+    --radius-panel: 1.5rem;
+    --tap-size: 3rem; /* 48 px: groot genoeg om aan te tikken */
+    --width-page: 78rem;
+    --gutter: max(1.25rem, calc((100vw - var(--width-page)) / 2));
+}
+
+/* Basis ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-carbon);
+    color: var(--color-concrete);
+    font-family: var(--font-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height);
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--color-offwhite);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+h3 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-offwhite);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-offwhite);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: var(--space-4);
+    z-index: 3;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-navy);
+    transform: translateY(-110%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.icon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 1.25;
+}
+
+/* Header en navigatie ---------------------------------------------------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--color-carbon);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 4rem;
+    padding: 0 var(--gutter);
+}
+
+.site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    margin-right: auto;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}
+
+.site-header__actions,
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    font-size: var(--font-size-nav);
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 0.35em;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+/* Menu op een gsm voor bezoekers: <details>, werkt zonder JavaScript */
+.site-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    color: var(--color-offwhite);
+    font-size: var(--font-size-nav);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+}
+
+.site-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.site-menu[open] > summary {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+.site-menu .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-3) var(--gutter) var(--space-5);
+    border-bottom: 1px solid var(--color-graphite);
+    background: var(--color-carbon);
+}
+
+.site-menu .site-nav__link {
+    min-height: 3.5rem;
+    border-bottom: 1px solid var(--color-graphite);
+    font-size: var(--font-size-lead);
+}
+
+.site-menu .btn {
+    margin-top: var(--space-4);
+}
+
+.site-nav--desktop {
+    display: none;
+}
+
+/* Smalle gsm: alles past naast elkaar, of de knop staat enkel in het menu */
+@media (max-width: 24rem) {
+    .site-header__brand {
+        font-size: 1.0625rem;
+    }
+
+    .site-header .site-header__help {
+        padding-inline: var(--space-3);
+        font-size: var(--font-size-small);
+    }
+}
+
+@media (max-width: 21rem) {
+    .site-header .site-header__help {
+        display: none;
+    }
+}
+
+/* Ingelogd op een gsm: navigatie onderaan, binnen bereik van de duim */
+@media (max-width: 47.99rem) {
+    .has-app-nav {
+        padding-bottom: 3.5rem;
+    }
+
+    .site-nav--app {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        justify-content: space-around;
+        padding: 0 var(--space-3);
+        border-top: 1px solid var(--color-graphite);
+        background: var(--color-carbon);
+    }
+
+    .site-nav--app .site-nav__link {
+        min-height: 3.5rem;
+        font-size: var(--font-size-small);
+        text-align: center;
+    }
+
+    .site-nav--app .site-nav__link[aria-current="page"] {
+        color: var(--color-amber);
+        text-decoration: none;
+    }
+}
+
+/* Pagina en footer ------------------------------------------------------- */
+
+.page {
+    flex: 1;
+    width: 100%;
+    padding: 2rem var(--gutter) 3rem;
+}
+
+.page--home {
+    padding: 0;
+}
+
+.page__head {
+    margin-bottom: 2.75rem;
+}
+
+.page__head p {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-lead);
+}
+
+.site-footer {
+    padding: 2rem var(--gutter);
+    font-size: var(--font-size-small);
+}
+
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+}
+
+.site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+}
+
+/* Knoppen ---------------------------------------------------------------- */
+
+/* Gewone knop: donkerblauw, voor op een lichte kaart */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-size);
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius);
+    background: var(--color-navy);
+    color: var(--color-offwhite);
+    font: inherit;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    border-color: var(--color-graphite);
+    background: var(--color-graphite);
+}
+
+.btn:disabled {
+    border-color: var(--color-concrete);
+    background: var(--color-concrete);
+    color: var(--color-graphite);
+    cursor: not-allowed;
+}
+
+/* Hoofdknop van een pagina of kaart */
+.btn--primary {
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    border-color: var(--color-amber);
+    background: var(--color-amber);
+    color: var(--color-carbon);
+}
+
+.btn--primary:hover {
+    border-color: var(--color-amber-dark);
+    background: var(--color-amber-dark);
+}
+
+/* Knop in de navigatie */
+.btn--outline {
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    border-color: var(--color-offwhite);
+    background: transparent;
+    font-size: var(--font-size-nav);
+}
+
+.btn--outline:hover {
+    border-color: var(--color-offwhite);
+    background: var(--color-offwhite);
+    color: var(--color-carbon);
+}
+
+/* Rij knoppen om te filteren: aria-current staat op de gekozen knop */
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+}
+
+.filter [aria-current] {
+    background: var(--color-offwhite);
+    color: var(--color-carbon);
+}
+
+/* Knop die eruitziet als een link in de navigatie */
+.btn--text {
+    padding-inline: 0;
+    border-color: transparent;
+    background: transparent;
+    font-size: var(--font-size-nav);
+    font-weight: 500;
+}
+
+.btn--text:hover {
+    border-color: transparent;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+/* Formulieren ------------------------------------------------------------ */
+
+.form {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.form label {
+    color: var(--color-offwhite);
+    font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+    display: block;
+    width: 100%;
+    min-height: 3.125rem;
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) 0.875rem;
+    border: 1px solid var(--color-graphite);
+    border-radius: var(--radius);
+    background: var(--color-offwhite);
+    color: var(--color-carbon);
+    font: inherit; /* 16 px: zo zoomt een iPhone niet in bij het invullen */
+}
+
+/* Groeit mee met de tekst in browsers die dat kennen */
+.form textarea {
+    field-sizing: content;
+    max-height: 20rem;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.form ::placeholder {
+    color: var(--color-graphite);
+    opacity: 1;
+}
+
+.form input[type="hidden"] {
+    display: none;
+}
+
+.form input[type="checkbox"],
+.form input[type="radio"] {
+    width: 1.5rem;
+    min-height: 1.5rem;
+    padding: 0;
+}
+
+.form__row {
+    display: grid;
+    gap: var(--space-2) var(--space-4);
+}
+
+.form__field label {
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+/* Fout bij één veld: rand rond het veld en de melding eronder */
+.form [aria-invalid="true"] {
+    margin-bottom: var(--space-2);
+    border-color: var(--color-amber);
+    box-shadow: 0 0 0 2px var(--color-amber);
+}
+
+.form__hint {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-small);
+}
+
+/* Een vinkje met de tekst ernaast */
+.form .form__check {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    color: inherit;
+}
+
+.form .form__check input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.form__error {
+    margin-bottom: var(--space-3);
+    padding-left: var(--space-2);
+    border-left: 4px solid var(--color-amber);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+}
+
+.card .form__error {
+    color: var(--color-carbon);
+}
+
+/* Formulierpagina's: foto boven het formulier, op een groter scherm ernaast */
+.page--narrow {
+    position: relative;
+    padding-top: 0;
+}
+
+.page--narrow::before {
+    content: "";
+    display: block;
+    height: 15.5rem;
+    margin: 0 calc(-1 * var(--gutter)) var(--space-4);
+    background:
+        linear-gradient(transparent 60%, rgb(32 33 36 / 0.75) 86%, var(--color-carbon)),
+        var(--photo) var(--photo-position, 50% 50%) / cover;
+}
+
+.page--narrow > p,
+.page--narrow .form {
+    margin-top: 1.25rem;
+}
+
+.page--login {
+    --photo: url("../images/login-night.jpg");
+    --photo-position: 40% 40%;
+}
+
+.page--signup {
+    --photo: url("../images/signup-smoke.jpg");
+    --photo-position: 50% 48%;
+}
+
+.page--billing {
+    --photo: url("../images/billing-tow.jpg");
+}
+
+/* Kaarten ---------------------------------------------------------------- */
+
+/* Lichte kaart: gegevens en tabellen */
+.card {
+    padding: var(--space-5);
+    border: 1px solid var(--color-concrete);
+    border-radius: var(--radius-card);
+    background: var(--color-offwhite);
+    color: var(--color-graphite);
+}
+
+.card a:not(.btn),
+.card__title {
+    color: var(--color-navy);
+}
+
+.card label {
+    color: var(--color-carbon);
+}
+
+.card :focus-visible {
+    outline-color: var(--color-navy);
+}
+
+.card-list {
+    display: grid;
+    gap: var(--space-4);
+}
+
+/* Kaarten over de volle breedte onder elkaar */
+.stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+}
+
+.stack--spaced {
+    margin-bottom: var(--space-5);
+}
+
+/* Twee kolommen op een groot scherm: links de actie, rechts de gegevens */
+.columns {
+    display: grid;
+    gap: var(--space-5);
+}
+
+/* Een lege melding neemt geen plaats in */
+.stack > :empty {
+    position: absolute;
+}
+
+.card__header,
+.card__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+}
+
+.card__title {
+    display: block;
+    margin: var(--space-4) 0;
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.card__header .card__title {
+    margin: 0;
+}
+
+.card__row {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-concrete);
+}
+
+.card__row strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-carbon);
+    text-align: right;
+    font-weight: 600;
+}
+
+/* Donkerblauwe kaart: een actie of een korte boodschap */
+.panel {
+    padding: var(--space-5);
+    border: 1px solid var(--color-graphite);
+    border-radius: var(--radius-panel);
+    background: var(--color-navy);
+}
+
+.panel__label {
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.panel__title {
+    margin: var(--space-3) 0;
+    color: var(--color-offwhite);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+}
+
+.card__action,
+.panel__action {
+    margin-top: var(--space-4);
+}
+
+.panel__action .btn {
+    justify-self: start;
+}
+
+/* Knop die eerst om bevestiging vraagt: <details>, werkt zonder JavaScript */
+.confirm > summary {
+    list-style: none;
+}
+
+.confirm > summary::-webkit-details-marker {
+    display: none;
+}
+
+.confirm p {
+    margin: var(--space-4) 0;
+    color: var(--color-offwhite);
+}
+
+/* Rustige kaart zonder vulling: enkel gegevens */
+.panel--outline {
+    background: transparent;
+}
+
+.panel--outline .card__row {
+    margin-top: var(--space-5);
+}
+
+.panel .card__row {
+    border-color: var(--color-line);
+}
+
+.panel .card__row strong {
+    color: var(--color-offwhite);
+}
+
+/* Cijfers op een dashboard: <div class="panel stat"><strong>3</strong> open oproepen</div> */
+.stats {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.stat {
+    color: var(--color-offwhite);
+}
+
+.stat strong {
+    display: block;
+    color: var(--color-amber);
+    font-size: 2.375rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+/* Nummerplaat */
+.plate {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-carbon);
+    border-radius: 0.25rem;
+    color: var(--color-carbon);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Gebruikte oproepen: één streepje per gratis oproep */
+.usage {
+    display: flex;
+    gap: 0.375rem;
+    margin-bottom: var(--space-4);
+}
+
+.usage span {
+    flex: 1;
+    height: 0.375rem;
+    border-radius: 1rem;
+    background: var(--color-concrete);
+}
+
+.usage .is-used {
+    background: var(--color-navy);
+}
+
+.pre-line {
+    white-space: pre-line;
+}
+
+.no-wrap {
+    white-space: nowrap;
+}
+
+/* Tabellen: in een .card. Zet op elke <td> data-label="kolomnaam":
+   op een gsm wordt elke rij een lijstje met die naam ervoor. */
+.table {
+    width: 100%;
+    margin-top: var(--space-4);
+    border-collapse: collapse;
+    color: var(--color-carbon);
+}
+
+.table thead {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.table tr {
+    display: block;
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--color-concrete);
+}
+
+.table td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 0.1875rem 0;
+    text-align: right;
+}
+
+.table td::before {
+    content: attr(data-label);
+    color: var(--color-graphite);
+    font-weight: 400;
+}
+
+.table td:first-child {
+    font-size: var(--font-size-lead);
+    font-weight: 600;
+}
+
+.table td:first-child::before,
+.table .table__action::before {
+    content: none;
+}
+
+/* Keuzelijst met een knop ernaast, in de laatste kolom van een tabel */
+.table__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: var(--space-2);
+}
+
+.table__form select {
+    flex: 1 1 11rem;
+    min-width: 0;
+    min-height: var(--tap-size);
+    padding: var(--space-2) 0.75rem;
+    border: 1px solid var(--color-graphite);
+    border-radius: var(--radius);
+    background: var(--color-offwhite);
+    color: var(--color-carbon);
+    font: inherit;
+}
+
+/* Tabel zonder titel erboven: geen lege ruimte en geen lijn bovenaan */
+.table:first-child {
+    margin-top: 0;
+}
+
+.table:first-child thead tr,
+.table:first-child tbody tr:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* Verloop van een oproep: .is-done is voorbij, aria-current="step" is bezig */
+.panel .timeline {
+    margin-top: var(--space-2);
+    color: var(--color-offwhite);
+}
+
+.timeline li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0.875rem 0;
+}
+
+.timeline li + li {
+    border-top: 1px solid var(--color-concrete);
+}
+
+.timeline li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1.5px solid;
+    border-radius: 50%;
+}
+
+.timeline .is-done::before {
+    background: currentColor;
+}
+
+.card .timeline {
+    color: var(--color-carbon);
+}
+
+.card .timeline .is-done::before {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+}
+
+.timeline [aria-current="step"] {
+    font-weight: 600;
+}
+
+.timeline [aria-current="step"]::before {
+    border-color: var(--color-amber);
+    background: var(--color-amber);
+}
+
+.timeline time {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Meldingen en statusbadges ---------------------------------------------- */
+
+.alert {
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--color-amber);
+    border-radius: var(--radius);
+    background: var(--color-amber-tint);
+    color: var(--color-carbon);
+    font-weight: 600;
+}
+
+#extra-call-warning {
+    margin-bottom: var(--space-5);
+}
+
+.alert--success {
+    border-color: var(--color-navy);
+    background: var(--color-concrete);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-concrete);
+    border-radius: var(--radius);
+    background: var(--color-concrete);
+    color: var(--color-carbon);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Oproepen: open, accepted, en_route, arrived, completed, cancelled
+   Lidmaatschappen: pending, active, expired, cancelled
+   Dépanneurs: available, busy, offline
+   Amber vraagt aandacht, een rand is in orde, donkerblauw is bezig, grijs is voorbij. */
+.badge--open,
+.badge--pending {
+    border-color: var(--color-amber);
+    background: var(--color-amber);
+}
+
+.badge--accepted,
+.badge--active,
+.badge--available {
+    border-color: currentColor;
+    background: transparent;
+    color: var(--color-navy);
+}
+
+.panel .badge--accepted {
+    color: var(--color-offwhite);
+}
+
+.badge--en_route,
+.badge--arrived,
+.badge--busy {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: var(--color-offwhite);
+}
+
+.panel .badge--en_route,
+.panel .badge--arrived {
+    border-color: var(--color-offwhite);
+}
+
+/* Voertuigen van een klant in een tabel: per regel de wagen en zijn lidmaatschap */
+.vehicle-list {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.vehicle-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+/* Tegels: soorten pech en snelkoppelingen -------------------------------- */
+
+.tiles {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.tile {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto auto;
+    height: 100%;
+    min-height: 9.5rem;
+    padding: var(--space-5);
+    border: 1px solid var(--color-concrete);
+    border-radius: var(--radius-card);
+    background: var(--color-offwhite);
+    color: var(--color-navy);
+    text-decoration: none;
+}
+
+.tile:hover {
+    background: var(--color-concrete);
+}
+
+.tile:hover .tile__name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.tile .icon--arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0.1875rem;
+    border-radius: 50%;
+    background: var(--color-concrete);
+    stroke-width: 1.5;
+}
+
+.tile:hover .icon--arrow {
+    background: var(--color-offwhite);
+}
+
+.tile__name,
+.tile__hint {
+    grid-column: 1 / -1;
+}
+
+.tile__name {
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.tile__hint {
+    color: var(--color-graphite);
+}
+
+/* Grote donkere tegel met fijne cirkels rond de pijl */
+.tile--large {
+    min-height: 15.5rem;
+    border-color: var(--color-carbon);
+    border-radius: var(--radius-panel);
+    background: var(--color-carbon) url("../images/rings.svg") no-repeat right -14.25rem top -12.25rem;
+    color: var(--color-offwhite);
+}
+
+.tile--large:hover {
+    border-color: var(--color-graphite);
+    background-color: var(--color-carbon);
+}
+
+.tile--large .icon:first-child {
+    width: 4.5rem;
+    height: 4.5rem;
+    color: var(--color-amber);
+    stroke-width: 0.75;
+}
+
+.tile--large .icon--arrow,
+.tile--large:hover .icon--arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.625rem;
+    background: var(--color-amber);
+    color: var(--color-carbon);
+}
+
+.tile--large .tile__name {
+    font-size: 2.375rem;
+    font-weight: 400;
+}
+
+.tile--large .tile__hint {
+    color: var(--color-offwhite);
+}
+
+/* Startpagina ------------------------------------------------------------ */
+
+/* 1. Hero: nachtfoto die links en onderaan in het donker overloopt */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(100svh - 4rem, 43.75rem);
+    padding: 16rem var(--gutter) 2rem;
+}
+
+.hero__photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 25rem;
+    object-fit: cover;
+    object-position: 38% 50%;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: 25rem;
+    background: linear-gradient(transparent 45%, rgb(32 33 36 / 0.8) 75%, var(--color-carbon));
+}
+
+.hero__text {
+    position: relative;
+    z-index: 1;
+}
+
+.hero__text p {
+    max-width: 27rem;
+    margin: var(--space-5) 0;
+    font-size: var(--font-size-lead);
+    line-height: 1.65;
+}
+
+/* 2. Soorten pech */
+.breakdown {
+    padding: var(--section) var(--gutter);
+    background: var(--color-navy);
+}
+
+.breakdown h2,
+.faq h2 {
+    margin-bottom: 2rem;
+    color: var(--color-concrete);
+}
+
+/* 3. Noodgeval: 112 is een grote amberkleurige knop */
+.emergency {
+    display: grid;
+    gap: 1.25rem;
+    padding: 2rem var(--gutter);
+}
+
+.emergency h2 {
+    font-size: var(--font-size-strip);
+}
+
+.emergency__call {
+    padding: var(--space-3) 1.75rem;
+    border-radius: var(--radius);
+    background: var(--color-amber);
+    color: var(--color-navy);
+    font-size: var(--font-size-h1);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-decoration: none;
+}
+
+.emergency__call:hover {
+    background: var(--color-amber-dark);
+}
+
+/* 4. Veilig wachten: drie genummerde kaders */
+.safety {
+    padding: 3rem var(--gutter);
+}
+
+.safety__steps {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: 1.75rem;
+    counter-reset: step;
+}
+
+.safety__steps li {
+    padding: 1.375rem var(--space-5);
+    border: 1px solid var(--color-graphite);
+    border-radius: var(--radius);
+    color: var(--color-offwhite);
+    font-size: 1.5rem;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    counter-increment: step;
+}
+
+.safety__steps li::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    margin-bottom: var(--space-3);
+    color: var(--color-amber);
+    font-size: 2.375rem;
+    line-height: 1.15;
+}
+
+/* 5. Verloop: takelwagen op een zacht verloop, stappen ernaast */
+.process {
+    padding: 0 var(--gutter) var(--section);
+}
+
+.process__truck {
+    width: 100vw;
+    max-width: none;
+    height: auto;
+    margin: 0 calc(-1 * var(--gutter)) 2rem;
+    background: var(--gradient-panel);
+}
+
+.steps {
+    display: grid;
+    gap: 0.625rem;
+    margin-top: 2rem;
+    counter-reset: step;
+}
+
+.steps li {
+    position: relative;
+    padding: 1.125rem 0 0.875rem 4rem;
+    border-top: 1px solid var(--color-offwhite);
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 1.125rem;
+    left: 0;
+    color: var(--color-amber);
+    font-size: 3.5rem;
+    font-weight: 200;
+    line-height: 1;
+}
+
+.steps h3 {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-lead);
+}
+
+/* 6. Dekking: prijs links, voorwaarden rechts */
+.coverage {
+    padding: 3rem var(--gutter);
+}
+
+.coverage__panel {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem var(--space-5);
+    border: 1px solid var(--color-graphite);
+    border-radius: var(--radius-panel);
+    background: var(--gradient-panel);
+}
+
+.price {
+    margin: var(--space-5) 0;
+}
+
+.price__amount {
+    display: block;
+    color: var(--color-amber);
+    font-size: var(--font-size-price);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+.terms div {
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--color-offwhite);
+}
+
+.terms div:last-child {
+    border-bottom: 1px solid var(--color-offwhite);
+}
+
+.terms dd {
+    color: var(--color-offwhite);
+    font-size: 1.5rem;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+}
+
+/* 7. Vragen: een grote vraag, de rest klein ernaast */
+.faq {
+    padding: var(--section) var(--gutter);
+}
+
+.faq h3 {
+    color: var(--color-concrete);
+}
+
+.faq__columns {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.faq__lead h3 {
+    font-size: var(--font-size-lead);
+}
+
+.faq__lead p {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-lead);
+}
+
+.faq__more p {
+    margin-top: var(--space-1);
+}
+
+.faq__more p + h3 {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-offwhite);
+}
+
+/* Tablet: zelfde indeling als op een computer, met kleinere tussenruimtes -- */
+
+@media (min-width: 48rem) {
+    :root {
+        --font-size-h1: 3.5rem;
+        --font-size-h2: 2.75rem;
+        --font-size-strip: 2.375rem;
+        --font-size-price: 7rem;
+        --section: 6rem;
+        --gutter: max(2.5rem, calc((100vw - var(--width-page)) / 2));
+    }
+
+    html {
+        scroll-padding-top: 6rem;
+    }
+
+    .site-header__inner {
+        gap: 1.75rem;
+        min-height: 5rem;
+    }
+
+    .site-header__actions {
+        display: none;
+    }
+
+    .site-nav,
+    .site-nav--desktop {
+        display: flex;
+        gap: 1.75rem;
+    }
+
+    .page {
+        padding-top: 4rem;
+        padding-bottom: 6rem;
+    }
+
+    .page--home {
+        padding: 0;
+    }
+
+    .page h1 {
+        font-size: var(--font-size-h2);
+    }
+
+    .page--home h1 {
+        font-size: var(--font-size-h1);
+    }
+
+    .page__head {
+        margin-bottom: 7rem;
+    }
+
+    .site-footer {
+        padding-block: 2.5rem;
+    }
+
+    .form__row,
+    .card-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card.form .btn {
+        justify-self: start;
+    }
+
+    .page--narrow {
+        min-height: 40rem;
+        padding-top: 3.5rem;
+    }
+
+    .page--narrow > * {
+        max-width: 23.75rem;
+    }
+
+    .page--narrow::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: calc(var(--gutter) + 26rem);
+        height: auto;
+        max-width: none;
+        margin: 0;
+        background:
+            linear-gradient(90deg, var(--color-carbon), rgb(32 33 36 / 0.94) 4%, rgb(32 33 36 / 0.56) 14%, transparent 32%),
+            linear-gradient(transparent 85%, var(--color-carbon)),
+            var(--photo) var(--photo-position, 50% 50%) / var(--photo-size, cover) no-repeat;
+    }
+
+    /* Smalle kolom: de hele takelwagen blijft zichtbaar */
+    .page--billing {
+        --photo-size: 112% auto;
+        --photo-position: 40% 35%;
+    }
+
+    .panel {
+        padding: 2rem;
+    }
+
+    .panel__title {
+        font-size: 2.375rem;
+    }
+
+    .columns {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tiles {
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+
+    .tiles--breakdown {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat {
+        padding: var(--space-5);
+    }
+
+    .table thead {
+        display: table-header-group;
+        position: static;
+        clip-path: none;
+    }
+
+    .table tr {
+        display: table-row;
+    }
+
+    .table th,
+    .table td {
+        display: table-cell;
+        padding: var(--space-3) var(--space-4) var(--space-3) 0;
+        border-top: 1px solid var(--color-concrete);
+        text-align: left;
+    }
+
+    .table th {
+        color: var(--color-graphite);
+        font-size: var(--font-size-small);
+        font-weight: 600;
+    }
+
+    .table td::before {
+        content: none;
+    }
+
+    .table:first-child th {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .table td:first-child {
+        font-size: var(--font-size-base);
+        white-space: nowrap;
+    }
+
+    .vehicle-list li {
+        justify-content: flex-start;
+    }
+
+    .table__form {
+        width: 11rem;
+        margin-top: 0;
+    }
+
+    .table .table__action {
+        width: 1%;
+        padding-right: 0;
+    }
+
+    .tile {
+        min-height: 12rem;
+    }
+
+    .tiles--breakdown .tile__hint {
+        font-size: var(--font-size-small);
+    }
+
+    .tiles--breakdown > :first-child {
+        grid-row: span 2;
+    }
+
+    .tile--large .icon:first-child {
+        width: 6rem;
+        height: 6rem;
+        stroke-width: 0.6;
+    }
+
+    .hero {
+        min-height: min(100svh - 5rem, 45rem);
+        padding-top: 6rem;
+        padding-bottom: 4rem;
+        background: #1e1e1e;
+    }
+
+    .hero__photo {
+        right: 0;
+        left: auto;
+        width: 82%;
+        height: 100%;
+        object-position: 60% 50%;
+    }
+
+    .hero::before {
+        height: auto;
+        /* onderaan extra donker, zodat de titel leesbaar blijft op de foto */
+        background:
+            linear-gradient(transparent 35%, rgb(30 30 31 / 0.5) 62%),
+            linear-gradient(90deg, #1e1e1e, rgb(30 30 31 / 0.99) 22%, rgb(27 30 35 / 0.89) 39%, rgb(22 30 43 / 0.49) 53%, rgb(19 28 42 / 0.13) 65%, transparent 73%);
+    }
+
+    .hero__text {
+        max-width: 36rem;
+    }
+
+    .emergency {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding-block: var(--space-5);
+    }
+
+    .safety {
+        padding: 3.5rem var(--gutter) 4rem;
+    }
+
+    .safety__steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
+    }
+
+    .safety__steps li {
+        font-size: var(--font-size-lead);
+    }
+
+    .process {
+        display: grid;
+        grid-template-columns: 57fr 43fr;
+        gap: var(--space-4);
+        align-items: center;
+        padding-block: 4.5rem;
+        background: var(--gradient-panel) 0 0 / 58.34% 100% no-repeat;
+    }
+
+    .process__truck {
+        width: calc(100% + 2rem);
+        margin: 0 0 0 -2rem;
+        background: none;
+    }
+
+    .process h2 {
+        max-width: 19rem;
+    }
+
+    .coverage {
+        padding-block: var(--section);
+    }
+
+    .coverage__panel {
+        grid-template-columns: 45fr 55fr;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .faq__columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .faq__lead p {
+        font-size: 2rem;
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+    }
+}
+
+/* Computer ---------------------------------------------------------------- */
+
+@media (min-width: 64rem) {
+    .site-nav,
+    .site-nav--desktop,
+    .site-header__inner {
+        gap: 2.5rem;
+    }
+
+    .table__form {
+        flex-wrap: nowrap;
+        width: 21rem;
+    }
+
+    .page--narrow {
+        min-height: 43.75rem;
+        padding-top: 5rem;
+    }
+
+    .page--narrow > * {
+        max-width: 26rem;
+    }
+
+    .page--narrow::before {
+        left: calc(var(--gutter) + 30rem);
+    }
+
+    .page--billing {
+        --photo-size: cover;
+        --photo-position: 50% 50%;
+    }
+
+    .stats,
+    .tiles {
+        gap: var(--space-4);
+    }
+
+    .tiles--breakdown {
+        grid-template-columns: 420fr 398fr 398fr;
+    }
+
+    .tiles--breakdown .tile__hint {
+        font-size: var(--font-size-base);
+    }
+
+    .tile--large {
+        padding: 2rem;
+    }
+
+    .tile--large .icon:first-child {
+        width: 7rem;
+        height: 7rem;
+        stroke-width: 0.5;
+    }
+
+    .hero {
+        min-height: min(100svh - 5rem, 51.25rem);
+    }
+
+    .hero__photo {
+        width: 73.5%;
+    }
+
+    .safety__steps {
+        gap: var(--space-5);
+    }
+
+    .safety__steps li,
+    .terms dd {
+        font-size: 1.5rem;
+    }
+
+    .process {
+        grid-template-columns: 61fr 39fr;
+        padding-block: 6rem;
+    }
+
+    .coverage__panel {
+        gap: 4rem;
+        padding: 3rem;
+    }
+
+    .faq__columns {
+        grid-template-columns: 608fr 502fr;
+        gap: 8.5rem;
+    }
+}
+
+@media (min-width: 80rem) {
+    .hero::before {
+        background: linear-gradient(90deg, #1e1e1e, rgb(30 30 31 / 0.99) 22%, rgb(27 30 35 / 0.89) 39%, rgb(22 30 43 / 0.49) 53%, rgb(19 28 42 / 0.13) 65%, transparent 73%);
+    }
+
+    .process {
+        padding-block: 10rem;
+    }
+
+    .terms dd {
+        font-size: 2rem;
+    }
+}
+
+/* Vloeiend scrollen, behalve voor wie minder beweging wil */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
