@@ -360,7 +360,7 @@ final class BreakdownCall
             $callId = (int) $connection->lastInsertId();
 
             if ((int) $data['is_extra_paid'] === 1) {
-                Payment::create([
+                Payment::createForExtraCall([
                     'customer_id' => (int) $data['customer_id'],
                     'membership_id' => (int) $data['membership_id'],
                     'call_id' => $callId,

@@ -4,6 +4,7 @@ use App\Models\Membership;
 use App\Models\Customer;
 use App\Services\Auth;
 use App\Services\Csrf;
+use App\Services\MembershipPricing;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -17,6 +18,17 @@ if (!Customer::hasBillingAddress($userId)) {
 
 $memberships = [];
 $error = '';
+
+$success = '';
+Auth::startSession();
+if (isset($_SESSION['membership_payment_success']) && is_string($_SESSION['membership_payment_success'])) {
+    $success = $_SESSION['membership_payment_success'];
+    unset($_SESSION['membership_payment_success']);
+}
+if (isset($_SESSION['membership_payment_error']) && is_string($_SESSION['membership_payment_error'])) {
+    $error = $_SESSION['membership_payment_error'];
+    unset($_SESSION['membership_payment_error']);
+}
 
 try {
     Membership::expireOutdated();
@@ -44,7 +56,9 @@ require dirname(__DIR__) . '/includes/header.php';
             <h1>Mijn lidmaatschappen</h1>
         </div>
 
-        <?php if ($error !== ''): ?>
+        <?php if ($success !== ''): ?>
+            <p class="alert alert--success" role="status"><?= htmlspecialchars($success, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+        <?php elseif ($error !== ''): ?>
             <?php require dirname(__DIR__) . '/includes/alert.php'; ?>
         <?php elseif ($memberships === []): ?>
             <p>Je hebt nog geen lidmaatschap.</p>
@@ -76,6 +90,24 @@ require dirname(__DIR__) . '/includes/header.php';
                             Einddatum
                             <strong><?= $endDate->format('j') . ' ' . $months[(int) $endDate->format('n')] . ' ' . $endDate->format('Y') ?></strong>
                         </p>
+                        <?php if ($status === 'pending'): ?>
+                            <?php
+                            $pricing = MembershipPricing::calculate(
+                                (float) $membership['base_price_excl_vat'],
+                                (float) $membership['discount_percent'],
+                                (float) $membership['vat_percent']
+                            );
+                            ?>
+                            <p class="card__row">
+                                Te betalen
+                                <strong>&euro; <?= number_format($pricing['amount_incl_vat'], 2, ',', '.') ?> incl. btw</strong>
+                            </p>
+                            <form method="post" action="../public/customer/pay.php">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+                                <input type="hidden" name="membership_id" value="<?= (int) $membership['id'] ?>">
+                                <button class="btn card__action" type="submit">Betalen</button>
+                            </form>
+                        <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
             </ul>
