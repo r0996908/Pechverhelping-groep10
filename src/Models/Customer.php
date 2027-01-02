@@ -188,6 +188,7 @@ final class Customer
             }
             throw $exception;
         }
+    }
     private int $userId;
     private string $firstName;
     private string $lastName;
@@ -285,7 +286,8 @@ final class Customer
     /**
      * Een klant met het facturatieadres. Null zolang het facturatieadres niet is ingevuld.
      */
-    public static function findById(int $userId): ?self
+    // was: public static function findById(int $userId): ?array
+public static function findProfileById(int $userId): ?array
     {
         $statement = Db::getInstance()->getConnection()->prepare(
             'SELECT u.id, u.first_name, u.last_name, u.email,
