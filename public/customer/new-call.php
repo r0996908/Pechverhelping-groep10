@@ -12,14 +12,14 @@ Auth::requireRole('customer');
 $userId = Auth::getUserId();
 $user = null;
 $memberships = [];
-$billingAddress = null;
+$customer = null;
 $error = '';
 
 try {
     $user = User::findById($userId);
-    $billingAddress = Customer::findBillingAddress($userId);
+    $customer = Customer::findById($userId);
 
-    if ($billingAddress === null) {
+    if ($customer === null) {
         header('Location: ../../billing-address.php', true, 303);
         exit;
     }
@@ -27,7 +27,7 @@ try {
     Membership::expireOutdated();
     $memberships = array_values(array_filter(
         Membership::findByCustomer($userId),
-        static fn (array $membership): bool => $membership['status'] === 'active'
+        static fn (Membership $membership): bool => $membership->getStatus() === 'active'
     ));
 } catch (\PDOException | \RuntimeException $exception) {
     error_log($exception->getMessage());
@@ -68,26 +68,18 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
                 <select id="vehicle_id" name="vehicle_id" required>
                     <option value="">Kies een voertuig</option>
                     <?php foreach ($memberships as $membership): ?>
-                        <option value="<?= (int) $membership['vehicle_id'] ?>">
-                            <?= htmlspecialchars($membership['license_plate'] . ' - ' . $membership['brand'] . ' ' . $membership['model'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                        <option value="<?= $membership->getVehicle()->getId() ?>">
+                            <?= htmlspecialchars($membership->getVehicle()->getLicensePlate() . ' - ' . $membership->getVehicle()->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
                 <p class="form__error" id="vehicle_id-error" hidden></p>
             </div>
 
-            <?php
-            $billingAddressText = trim(
-                $billingAddress['billing_street'] . ' ' .
-                $billingAddress['billing_number'] . ', ' .
-                $billingAddress['billing_postal_code'] . ' ' .
-                $billingAddress['billing_city']
-            );
-            ?>
             <div class="form__field">
                 <label for="location_address">Adres</label>
                 <input id="location_address" name="location_address" maxlength="255" autocomplete="street-address"
-                       value="<?= htmlspecialchars($billingAddressText, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
+                       value="<?= htmlspecialchars($customer->getBillingAddress(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
                 <p class="form__error" id="location_address-error" hidden></p>
             </div>
 
@@ -95,7 +87,7 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
                 <div class="form__field">
                     <label for="postal_code">Postcode</label>
                     <input id="postal_code" name="postal_code" maxlength="10" autocomplete="postal-code"
-                           value="<?= htmlspecialchars($billingAddress['billing_postal_code'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
+                           value="<?= htmlspecialchars($customer->getBillingPostalCode(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
                     <p class="form__error" id="postal_code-error" hidden></p>
                 </div>
                 <div class="form__field">
