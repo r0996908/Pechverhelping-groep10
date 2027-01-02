@@ -65,6 +65,7 @@ Het Combell-beheerpaneel heeft voor PHP-webhosting geen scherm "Environment vari
 Regels voor elke nieuwe pagina en elk nieuw endpoint:
 
 - **SQL** staat enkel in `src/Models`, altijd met `prepare()` en `:parameters`. Zet nooit een variabele in de SQL-tekst.
+- **Modellen** zoals `User`, `Customer`, `Membership` en `Vehicle` zijn objecten met private eigenschappen. Gebruik op de pagina's de getters, bv. `$membership->getVehicle()->getName()`, en geen array-sleutels.
 - **Uitvoer** van gebruikersdata gaat door `htmlspecialchars($waarde, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`. In JavaScript: `textContent`, geen `innerHTML`.
 - **Formulieren** sturen `Csrf::getToken()` mee in een verborgen veld `csrf_token`. De pagina die de POST verwerkt controleert het met `Csrf::isValid()`.
 - **Invoer**: controleer elk formulier met `App\Services\Validator` (bv. `$validator->checkEmail('email')`) en toon de fouten met `includes/field.php`. Zet ook `$pageScript = 'js/form.js'`: dat toont dezelfde fouten al vóór het versturen.

@@ -23,7 +23,7 @@ if (!Csrf::isValid($_POST['csrf_token'] ?? null)) {
 try {
     $validator = new Validator($_POST);
     $validator->checkChoice('vehicle_id', array_map(
-        static fn (array $membership): string => (string) $membership['vehicle_id'],
+        static fn (Membership $membership): string => (string) $membership->getVehicle()->getId(),
         Membership::findByCustomer(Auth::getUserId())
     ));
     $validator->checkText('location_address', 255);
@@ -81,9 +81,9 @@ try {
         JsonResponse::sendError('De lengtegraad ligt buiten het toegestane bereik.', 422);
     }
 
-    $usedCalls = BreakdownCall::countInMembershipYear((int) $membership['id']);
+    $usedCalls = $membership->countUsedCalls();
     $callNumber = $usedCalls + 1;
-    $freeCalls = (int) $membership['free_calls'];
+    $freeCalls = $membership->getFreeCalls();
     $isExtraPaid = $callNumber > $freeCalls ? 1 : 0;
     $customerFee = $isExtraPaid === 1 ? 80.0 : 0.0;
     $warningAcknowledged = ($_POST['warning_acknowledged'] ?? '') === '1';
@@ -101,7 +101,7 @@ try {
     $call = BreakdownCall::create([
         'customer_id' => $customerId,
         'vehicle_id' => $vehicleId,
-        'membership_id' => (int) $membership['id'],
+        'membership_id' => $membership->getId(),
         'region_id' => $region->getId(),
         'location_address' => $validator->getValue('location_address'),
         'location_lat' => $locationLat,

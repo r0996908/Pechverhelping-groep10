@@ -61,10 +61,10 @@ require dirname(__DIR__) . '/includes/header.php';
                                     <?php else: ?>
                                         <ul class="vehicle-list">
                                             <?php foreach ($customer->getVehicles() as $vehicle): ?>
-                                                <?php $status = $vehicle['membership_status']; ?>
+                                                <?php $status = $vehicle->getMembershipStatus(); ?>
                                                 <li>
-                                                    <span class="plate"><?= htmlspecialchars($vehicle['license_plate'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
-                                                    <?= htmlspecialchars($vehicle['brand'] . ' ' . $vehicle['model'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                                                    <span class="plate"><?= htmlspecialchars($vehicle->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+                                                    <?= htmlspecialchars($vehicle->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                                                     <?php if ($status === null): ?>
                                                         <span class="badge">Geen lidmaatschap</span>
                                                     <?php else: ?>

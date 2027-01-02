@@ -66,19 +66,19 @@ require dirname(__DIR__) . '/includes/header.php';
                 <ul class="card-list">
                     <?php foreach ($memberships as $membership): ?>
                         <?php
-                        $usedCalls = Membership::usedCalls((int) $membership['id']);
-                        $freeCalls = (int) $membership['free_calls'];
-                        $status = (string) $membership['status'];
-                        $endDate = new DateTimeImmutable((string) $membership['end_date']);
+                        $vehicle = $membership->getVehicle();
+                        $usedCalls = $membership->countUsedCalls();
+                        $freeCalls = $membership->getFreeCalls();
+                        $status = $membership->getStatus();
+                        $endDate = $membership->getEndDate();
                         ?>
                         <li class="card">
                             <div class="card__header">
-                                <span class="plate"><?= htmlspecialchars((string) $membership['license_plate'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+                                <span class="plate"><?= htmlspecialchars($vehicle->getLicensePlate(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
                                 <span class="badge badge--<?= htmlspecialchars($status, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"><?= htmlspecialchars($statusLabels[$status] ?? $status, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
                             </div>
                             <strong class="card__title">
-                                <?= htmlspecialchars((string) $membership['brand'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-                                <?= htmlspecialchars((string) $membership['model'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                                <?= htmlspecialchars($vehicle->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                             </strong>
                             <div class="usage" aria-hidden="true">
                                 <?php for ($call = 1; $call <= $freeCalls; $call++): ?>
@@ -93,9 +93,9 @@ require dirname(__DIR__) . '/includes/header.php';
                             <?php if ($status === 'pending'): ?>
                                 <?php
                                 $pricing = MembershipPricing::calculate(
-                                    (float) $membership['base_price_excl_vat'],
-                                    (float) $membership['discount_percent'],
-                                    (float) $membership['vat_percent']
+                                    $membership->getBasePriceExclVat(),
+                                    $membership->getDiscountPercent(),
+                                    $membership->getVatPercent()
                                 );
                                 ?>
                                 <p class="card__row">
@@ -104,7 +104,7 @@ require dirname(__DIR__) . '/includes/header.php';
                                 </p>
                                 <form method="post" action="../public/customer/pay.php">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
-                                    <input type="hidden" name="membership_id" value="<?= (int) $membership['id'] ?>">
+                                    <input type="hidden" name="membership_id" value="<?= $membership->getId() ?>">
                                     <button class="btn card__action" type="submit">Betalen</button>
                                 </form>
                             <?php endif; ?>
