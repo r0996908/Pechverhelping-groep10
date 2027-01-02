@@ -3,8 +3,9 @@
 namespace App\Models;
 
 use App\Database\Db;
-use DateTimeImmutable;
 use App\Services\CaseNumberGenerator;
+use DateTimeImmutable;
+use RuntimeException;
 use Throwable;
 
 final class BreakdownCall
@@ -24,6 +25,8 @@ final class BreakdownCall
         'en_route' => 'arrived',
         'arrived' => 'completed',
     ];
+
+    private const CREATE_LOCK = 'pechverhelping_new_call';
 
     private const SELECT_CALLS =
         'SELECT c.id,
@@ -290,16 +293,42 @@ final class BreakdownCall
 
     /**
      * Maakt een oproep, optionele extra-betalingsregel en statusgeschiedenis in één transactie.
+     * Geeft null als er intussen een andere oproep bijkwam: dan klopt het volgnummer niet meer.
      *
      * @param array<string, mixed> $data
-     * @return array{id: int, dossier_number: string}
+     * @return array{id: int, dossier_number: string}|null
      */
-    public static function create(array $data): array
+    public static function create(array $data): ?array
+    {
+        $connection = Db::getInstance()->getConnection();
+
+        // Eén nieuwe oproep tegelijk: anders krijgen twee klanten hetzelfde dossiernummer,
+        // of zijn twee oproepen van dezelfde klant allebei de gratis 3e.
+        $statement = $connection->prepare('SELECT GET_LOCK(:name, :seconds)');
+        $statement->execute(['name' => self::CREATE_LOCK, 'seconds' => 10]);
+        if ((int) $statement->fetchColumn() !== 1) {
+            throw new RuntimeException('The lock for a new breakdown call could not be obtained.');
+        }
+
+        try {
+            return self::insertWithHistory($data);
+        } finally {
+            $connection->prepare('DO RELEASE_LOCK(:name)')->execute(['name' => self::CREATE_LOCK]);
+        }
+    }
+
+    private static function insertWithHistory(array $data): ?array
     {
         $connection = Db::getInstance()->getConnection();
         $connection->beginTransaction();
 
         try {
+            if (self::countInMembershipYear((int) $data['membership_id']) + 1 !== (int) $data['call_number_in_year']) {
+                $connection->rollBack();
+
+                return null;
+            }
+
             $dossierNumber = CaseNumberGenerator::generate($connection);
 
             $statement = $connection->prepare(
@@ -368,15 +397,7 @@ final class BreakdownCall
                 ], $connection);
             }
 
-            $statement = $connection->prepare(
-                'INSERT INTO call_status_history (call_id, status, changed_by)
-                 VALUES (:call_id, :status, :changed_by)'
-            );
-            $statement->execute([
-                'call_id' => $callId,
-                'status' => 'open',
-                'changed_by' => (int) $data['customer_id'],
-            ]);
+            CallStatusHistory::add($callId, 'open', (int) $data['customer_id']);
 
             $connection->commit();
 

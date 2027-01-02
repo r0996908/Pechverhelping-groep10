@@ -9,7 +9,7 @@
  *             Zonder $showLogout toont de header de navigatie voor bezoekers.
  * $activePage bestand van de huidige pagina, vanaf de hoofdmap
  * $showLogout true toont de knop Uitloggen (de pagina moet dan $csrfToken hebben)
- * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: inloggen)
+ * $assistanceUrl waar "Vraag pechhulp" naartoe gaat (standaard: het oproepformulier, dat eerst vraagt om in te loggen)
  * $pageScript JavaScript-bestand enkel voor deze pagina, vanaf de hoofdmap
  * $pageClass  extra klasse voor <main>, bv. 'page--narrow' voor formulieren
  */
@@ -21,7 +21,7 @@ $activePage = $activePage ?? '';
 $showLogout = $showLogout ?? false;
 $pageScript = $pageScript ?? '';
 $pageClass = $pageClass ?? '';
-$assistanceUrl = $assistanceUrl ?? $basePath . 'login.php';
+$assistanceUrl = $assistanceUrl ?? $basePath . 'public/customer/new-call.php';
 $hasAppNav = $showLogout && $navItems !== [];
 ?>
 <!DOCTYPE html>

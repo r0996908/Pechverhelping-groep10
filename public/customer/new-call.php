@@ -10,30 +10,49 @@ require dirname(dirname(__DIR__)) . '/vendor/autoload.php';
 
 Auth::requireRole('customer');
 $userId = Auth::getUserId();
-$user = User::findById($userId);
-$billingAddress = Customer::findBillingAddress($userId);
+$user = null;
+$memberships = [];
+$billingAddress = null;
+$error = '';
 
-if ($billingAddress === null) {
-    header('Location: ../../billing-address.php', true, 303);
-    exit;
+try {
+    $user = User::findById($userId);
+    $billingAddress = Customer::findBillingAddress($userId);
+
+    if ($billingAddress === null) {
+        header('Location: ../../billing-address.php', true, 303);
+        exit;
+    }
+
+    Membership::expireOutdated();
+    $memberships = array_values(array_filter(
+        Membership::findByCustomer($userId),
+        static fn (array $membership): bool => $membership['status'] === 'active'
+    ));
+} catch (\PDOException | \RuntimeException $exception) {
+    error_log($exception->getMessage());
+    $error = 'Het formulier kon niet worden geladen. Probeer het later opnieuw.';
 }
 
-$memberships = array_values(array_filter(
-    Membership::findByCustomer($userId),
-    static fn (array $membership): bool => $membership['status'] === 'active'
-));
 $csrfToken = Csrf::getToken();
 
 $pageTitle = 'Pechhulp aanvragen';
 $basePath = '../../';
-$pageClass = 'page--narrow';
-$pageScript = 'public/js/new-call.js';
+$pageClass = 'page--narrow page--billing';
+$pageScript = $memberships === [] ? '' : 'public/js/new-call.js';
 $navItems = ['customer/index.php' => 'Overzicht', 'customer/memberships.php' => 'Mijn lidmaatschappen'];
 $showLogout = true;
 
 require dirname(dirname(__DIR__)) . '/includes/header.php';
 ?>
         <h1>Pechhulp aanvragen</h1>
+
+        <?php require dirname(dirname(__DIR__)) . '/includes/alert.php'; ?>
+
+        <?php if ($error === '' && $memberships === []): ?>
+            <p>Je hebt geen actief lidmaatschap. Daarom kun je nog geen pechhulp aanvragen.</p>
+            <p><a href="../../customer/memberships.php">Bekijk je lidmaatschappen</a></p>
+        <?php elseif ($error === ''): ?>
         <p>Vul je locatie en het probleem in. Je facturatieadres wordt alvast gebruikt.</p>
 
         <div class="alert alert--error" id="call-error" role="alert" hidden></div>
@@ -106,9 +125,9 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
                 </div>
             </div>
 
-            <div class="form__field" id="extra-call-warning" role="alert" hidden>
+            <div class="alert" id="extra-call-warning" role="alert" hidden>
                 <p id="extra-call-warning-text"></p>
-                <label>
+                <label class="form__check">
                     <input type="checkbox" name="warning_acknowledged" id="warning_acknowledged" value="1">
                     Ik bevestig dat ik deze extra oproep wil aanvragen en €80 (excl. btw) betaal.
                 </label>
@@ -116,5 +135,6 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
 
             <button class="btn btn--primary" id="submit-call" type="submit">Oproep versturen</button>
         </form>
+        <?php endif; ?>
 
 <?php require dirname(dirname(__DIR__)) . '/includes/footer.php'; ?>

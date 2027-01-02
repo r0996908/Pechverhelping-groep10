@@ -87,8 +87,10 @@ form.addEventListener('submit', async (event) => {
             return;
         }
 
-        successBox.innerHTML =
-            `Je oproep is verstuurd. Dossiernummer: <strong>${escapeHtml(result.dossier_number)}</strong>`;
+        const followLink = document.createElement('a');
+        followLink.href = `../../customer/call.php?id=${result.call_id}`;
+        followLink.textContent = 'Volg je oproep';
+        successBox.replaceChildren(`Je oproep is verstuurd. Dossiernummer: ${result.dossier_number}. `, followLink);
         successBox.hidden = false;
         form.reset();
         extraCallWarning.hidden = true;
@@ -100,9 +102,3 @@ form.addEventListener('submit', async (event) => {
         submitButton.disabled = false;
     }
 });
-
-function escapeHtml(value) {
-    const element = document.createElement('span');
-    element.textContent = value;
-    return element.innerHTML;
-}

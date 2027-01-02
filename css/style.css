@@ -513,6 +513,24 @@ a:hover {
     box-shadow: 0 0 0 2px var(--color-amber);
 }
 
+.form__hint {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-small);
+}
+
+/* Een vinkje met de tekst ernaast */
+.form .form__check {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    color: inherit;
+}
+
+.form .form__check input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
 .form__error {
     margin-bottom: var(--space-3);
     padding-left: var(--space-2);
@@ -912,6 +930,10 @@ a:hover {
     background: var(--color-amber-tint);
     color: var(--color-carbon);
     font-weight: 600;
+}
+
+#extra-call-warning {
+    margin-bottom: var(--space-5);
 }
 
 .alert--success {
